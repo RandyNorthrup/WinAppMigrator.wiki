@@ -1,0 +1,145 @@
+# Privacy and security
+
+This page sums up [SECURITY.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/SECURITY.md) in plain words. That document is the authority, and has the detail.
+
+Two things matter most:
+
+1. **Treat an installer as being as private as the PC it came from.** Do not post one, or send it to anyone you would not hand that PC to.
+2. **Only run installers you built yourself, or got from someone you trust.** An installer runs with full [administrator rights](Glossary#administrator-rights), and only a [signature](Glossary#signature) can prove who made it.
+
+## What an installer can hold
+
+An installer holds the app's files and settings, so it can hold anything the app keeps in them. The two options decide how much of you goes along.
+
+**With User data off**, which is the default, the build leaves out:
+
+- the app's data folders;
+- what the app remembers for you in the registry, such as recent files, saved sessions, and the servers you connected to;
+- your PC's name, and whose data it was, from what the installer says about itself, and your account's name, profile folder, and [SID](Glossary#sid) from its warnings and lists. Paths are not changed: an app installed for your account alone is in your profile folder, so its paths name that folder, with your account's name in it. The last look reports that;
+- personal shortcuts with their own arguments, and who wrote a scheduled task;
+- what else was in your `Path`, keeping only the app's entries;
+- the names and paths of data files that are not going in.
+
+**With License and activation data off**, which is also the default, license files and values are not captured at all, including a serial number typed into a setup. Only their names are noted.
+
+**With User data on**, the installer also records the name of the PC and of the account whose data it holds. The installer's window shows the PC's name as **Captured from**, and the account's beside the **User data** option, as "This holds the data of …".
+
+What the app keeps in its own program folder, and in its machine-wide settings, goes as it is, whatever the options. An app can keep the PC's name there, and nothing looks for it. See [What goes in an installer](What-Goes-in-an-Installer#how-the-options-change-what-goes-in) for the full list.
+
+## The last look
+
+With **User data** off, a build looks one last time through what the installer says about the app: its list of files and settings, and its registry settings, services, drivers, tasks, shortcuts, variables, reports, and restore plan. It looks for your account's name, your profile folder, the PC's name, and your account's SID. It looks in each way text is usually stored in a file, ignoring case, and for anyone's folder under `Users` and anyone's SID by their shape.
+
+If it finds any, the done screen says so right after its first message and tiles, before anything else, by kind and by where, and never what. For example: "This package mentions the PC's name in registry values (2)." It changes nothing and stops nothing, because what it found may be what makes the app work. You decide whether to share that installer.
+
+It does not see text stored in other ways, such as Base64, or a name on its own where nothing says it is one. It does not look in the app's own files, or in license files. A file it could not read is named, since it may say anything.
+
+## Secrets
+
+Values and files that look like a [credential](Glossary#credential) are never captured, whatever options you choose. That includes:
+
+- a registry value, a service setting, an environment variable, or a command-line option named for a secret, such as `Password`, `ApiKey`, `Token`, or `ClientSecret`;
+- a value holding a connection string or web address with a password in it;
+- a registry value that only Windows' own protection for a user's secrets ([DPAPI](Glossary#dpapi)) can read. Such data inside an app's own files is not recognised;
+- files named for what they hold, such as `.env`, `id_rsa`, `credentials.json`, `passwords.txt`, a browser's saved logins, `*.pfx`, `*.kdbx`, and `*.ovpn`;
+- a `.pem`, `.key`, `.crt`, or `.cer` that holds a private key, or a `.pem` or `.key` that cannot be read to tell.
+
+They are named when you build, and in the installer, never with what they hold. Since none of them is in the installer, nothing can overwrite what the new PC has. You may have to enter them again.
+
+### What the secret rules cannot catch
+
+The rules go by names and a few shapes of text. They cannot find every secret:
+
+- They do not look inside the app's own files. A password in a settings file, a database, or a format of the app's own is copied like the rest of the file. That goes for everything **User data** adds too.
+- A value whose name does not say what it holds, such as `Data` or `Blob1`, is captured unless its contents have one of the shapes the rules know.
+- Rules that caught more would break more apps, so names like `TokenizerPath` and `PasswordPolicyVersion` are kept, and so is a file called `tokens.txt`.
+- What is encrypted some other way than DPAPI is copied as it is.
+
+So the list of what was left out tells you what was found, and nothing about what was not. Handle the installer accordingly.
+
+## The installer is not proof of anything
+
+The installer checks its package by [hash](Glossary#hash) before anything else. That catches damage, and changes by anyone who does not also update the hashes. But the hashes travel inside the installer, so anyone who can change the package can change them too.
+
+What the installer does protect against:
+
+- **A package that asks for too much.** It refuses registry keys no app should write, and services, shortcuts, tasks, and startup items that run anything but the package's own files. Services, tasks, file types, and the like that belong to another app stay that app's, even with `--force`. Files are the exception: with `--force`, and always in the installer's window, a file of the same name in the install location is replaced, even if another app's service runs it. A setting can also change what another app does, which no rule looks for. And what counts as the app's own keys goes by the name, publisher, and folder the package gives itself. See [What the installer refuses](What-Goes-in-an-Installer#what-the-installer-refuses).
+- **A package from an odd or hostile drive.** The rules are applied when installing, not only when building.
+- **Saying one thing and doing another.** The list you agree to and the install go through one review. If what it would do has changed by the time you click **Install**, it installs nothing and shows the new list.
+- **Another program changing things mid-install.** It unpacks to a folder only administrators can use, holds its own file open, checks each file again as it copies it, and will not write through a [link](Glossary#link).
+
+What it cannot do: make a package safe. A package may run its own files with full rights, if it asks to. That is what installing an app is. So read the list in the installer's window before you click **Install**.
+
+## Signing
+
+| File | Signed? |
+| --- | --- |
+| The app, `winappmigrator.exe`, from 0.5.0 on | Yes, with publisher Randy Northrup. Earlier downloads are not signed. |
+| An installer you build | Only if you sign it yourself. Otherwise Windows shows "Unknown publisher". |
+| The data file of an installer in two files | No. The signature on the `.exe` covers it. See [Big apps](Big-Apps). |
+| The uninstaller an install leaves behind | Never, even when the installer was signed |
+
+The installer's window has a row, **Installer**, that says whether that file is signed and by whom, or "Not signed: publisher unknown". Trust that row, not the publisher name the package gives for the app.
+
+**Read the Installer row, not only the UAC prompt.** A program already running on the PC could swap the installer's file in the instant before the installer opens it. The window then shows the signature of the file it really read. A command-line install prints nothing about a signature, so check the file with `Get-AuthenticodeSignature` before running it, and remember the same swap can happen after that check.
+
+### Signing an installer you built
+
+You can sign a finished installer with the project's script, [`scripts/sign.ps1`](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/scripts/sign.ps1). It uses Azure Artifact Signing. Its defaults are this project's own signing account, which only works for its owner, so anyone else gives their own endpoint, account, and certificate profile. It needs the .NET 8 runtime. Sign the `.exe` only.
+
+Sign only installers of software you are allowed to pass on, because your name goes on them. A signature says what is in the package is what you built. It says nothing about what that package does. The details are in [docs/signing.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/signing.md#signing-an-installer-you-built).
+
+### Why the installer stub is never signed
+
+Every installer starts with the same program, the [installer stub](Glossary#installer-stub), which installs whatever package comes after it. Windows does not include a signature's own storage area in what the signature covers. So if the stub were ever signed, anyone could hide their own package in that area, and the signature would still read as valid. This weakness is [CVE-2013-3900](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2013-3900), and Microsoft's fix for it is off by default. The result would be malware showing "Verified publisher" with this project's name.
+
+So the stub is never signed, and three separate checks hold to that:
+
+1. The release workflow fails if the stub has a signature, and signs only the app.
+2. Building an installer refuses a signed stub.
+3. The stub only reads a package from where a signature would cover it, never from inside the signature's area, and refuses anything after it.
+
+The uninstaller is a copy of the stub, so it is never signed either, and its UAC prompt says "Unknown publisher". It is kept in a folder only administrators can change.
+
+## Installers built before 0.5.0
+
+**Treat any installer built by a version before 0.5.0 as private. Do not post it or pass it on.** With or without the **User data** option, those can hold:
+
+- the name of the PC they were built on, and of the account that built them;
+- what apps remember in the registry, such as recent files and the servers you connected to;
+- the names and paths of data files that were not even going in;
+- a serial number typed into a setup, even with the License option off;
+- all of your `Path`, and what other variables listed;
+- personal shortcuts with their arguments, and who wrote a scheduled task.
+
+Nothing can take those out of an installer that has already been built. If you want one to share, build it again with 0.5.0.
+
+## Licenses
+
+WinAppMigrator helps you move **your own** license. It reports whether each license looks tied to the old PC, and restores what can be restored. A license value in the machine-wide registry, and a license store tied to the hardware, are only named, never carried. It never decrypts license data, never gets around or imitates activation, and never imitates a hardware dongle. A license tied to the old machine may need activating again. Following the license terms of the software you move is up to you.
+
+## How the programs protect themselves
+
+Both programs run with administrator rights, which makes them a target for tricking them into loading someone else's code. So they:
+
+- load Windows' own libraries only from Windows' own folder;
+- run Windows' tools by their full path, with Windows' folder taken from a place only administrators can change;
+- take nothing about how a window is drawn from settings any program could change, except one that can only turn Direct3D 12 off;
+- check that a runtime installer is signed by Microsoft, when it is downloaded and again just before it runs.
+
+The full list is in [docs/signing.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/signing.md#other-protections-for-signed-elevated-executables).
+
+## Known gaps
+
+These matter most when deciding whether to run an installer. The detail is in [SECURITY.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/SECURITY.md#known-gaps).
+
+- **An install outside a protected folder stays changeable.** A folder such as `D:\Apps` can be changed later by other programs on the PC. For anything with a service or a driver, install under `C:\Program Files`.
+- **A program already on the PC could, in theory, win a race** against the installer's checks on such a folder, during the install. It has not been shown to be impossible.
+- **A file someone else can write to can be held open** to make an undo fail. It is reported, and can be tried again.
+- **The installer's own file could be swapped** in the instant before it opens it. That is why the **Installer** row matters.
+
+## Reporting a vulnerability
+
+Please report it privately, through [GitHub's security advisories](https://github.com/RandyNorthrup/WinAppMigrator/security/advisories/new), not in a public issue. Include the version and the steps to reproduce it.
+
+Only the latest release gets fixes.

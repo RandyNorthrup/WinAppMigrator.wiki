@@ -1,0 +1,68 @@
+# Requirements and testing
+
+This page says what WinAppMigrator needs, and, honestly, how far its testing goes. The testing part follows the README's own list, [What it has been tried on](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/README.md#what-it-has-been-tried-on).
+
+## What it needs
+
+| Need | The app (old PC) | An installer (new PC) |
+| --- | --- | --- |
+| **Windows** | Windows 10 or 11 is what it is for | The same |
+| **Processor** | x64, or Windows 11 on Arm through [emulation](Glossary#emulation). Not 32-bit Windows, and not Windows 10 on Arm, which cannot run x64 programs. | The same. The installer refuses an app whose programs cannot run on that PC. |
+| **[Administrator rights](Glossary#administrator-rights)** | Always. It asks when it starts. | Always. It asks when it starts. |
+| **[Direct3D 12](Glossary#direct3d-12)** | For its window. It has no other way to run. | For its window. Without it, use the [command line](Command-Line). |
+| **Internet** | Optional. Used to download [runtimes](Glossary#runtime) to put inside the installer. | Not needed for runtimes inside the installer. Needed for a runtime installed with winget, and maybe for .NET Framework 3.5. |
+| **Room** | For the installer and the build's working files. The screen says how much. | For the unpacked package and the app. The window says how much. |
+
+### Windows versions
+
+Windows 10 and 11 are what WinAppMigrator is for. But the tests on GitHub's machines run on **Windows Server 2022**, **Windows Server 2025**, and **Windows 11 on Arm**. Neither desktop Windows 10 nor desktop Windows 11 on an x64 PC has been run there.
+
+One thing differs on older Windows: a file named like a device, such as `aux.h`, cannot be installed before Windows 11, because older Windows opens that name as the device. An installer holding one stops and says so, before installing anything. This was run on Windows Server 2022, build 20348, where it is refused, and on builds 26100 and 26200, where the file installs. Windows 10 itself has not been run. WinAppMigrator assumes the change came with build 22000, the first Windows 11.
+
+An installer also compares the Windows it runs on with the one the app came from. If the new PC's Windows is older, it says so in the list before you install: the app's programs may start, and still rely on something the older Windows does not have.
+
+### Processors
+
+The app and the installers are x64 programs. On an Arm PC, Windows runs them through emulation. An installer checks what each of the app's programs is built for:
+
+- an x64 app on an Arm PC is listed as running through an emulator, which most programs are fine with;
+- installers do not start on 32-bit Windows at all, so nothing is installed there;
+- a driver built for another processor is refused, since a driver has to match exactly.
+
+## How it is tested
+
+Every push to the project's `main` branch, and every pull request, runs a set of tests on GitHub's own machines, called [runners](Glossary#runner). They are thrown away afterward, so the tests are free to change them. The full list is in [CI jobs](CI-Jobs).
+
+**Five real open-source apps are moved between machines on every push:** 7-Zip, PuTTY, Eclipse Mosquitto, windows_exporter, and Git LFS. They are installed by their publishers' own setups, which between them are a custom one, MSI, NSIS, and Inno Setup. The installers built from them go to fresh machines on Windows Server 2022, Windows Server 2025, and Windows 11 on Arm, both where each app was and in a folder of another name. Then Windows is asked to really use what was restored:
+
+- an archive is made and unpacked;
+- a [COM class](Glossary#com-class) is started;
+- a file type is opened;
+- a shortcut is started;
+- a service started by the install answers a real client.
+
+Each check is first shown to fail without the app. After an uninstall, the registry values, services, tasks, firewall rules, and folders it compares are as they were.
+
+Fake apps are also built, installed, and taken back out in three ways: by an uninstall, by a failure late in an install, and by killing an installer part-way.
+
+## What has not been tested
+
+Those are small, well-behaved apps on clean machines. This is how far that goes:
+
+| Area | What has been run | What has not |
+| --- | --- | --- |
+| **Which Windows** | Windows Server 2022 and 2025 on x64, and Windows 11 on Arm through emulation | Desktop Windows 10, and desktop Windows 11 on x64 |
+| **A drive from another PC** | A virtual drive ([VHD](Glossary#vhd)) built on the test machine, made to look like another PC's, including hostile on purpose | A real drive from another PC |
+| **Runtimes** | The x64 Visual C++ 2015 and later, installed for real, on a machine it was first taken off. Every other runtime is downloaded and checked as Microsoft's. | Installing any other runtime. The winget route and the Windows feature route. |
+| **Real windows** | The app, an installer, and an uninstaller opened on test machines that use a software renderer and a 1024x768 screen. Clicking through the screens is only done with no real window. | A real graphics card, display scaling, and more than one monitor |
+| **Uninstalling** | The quiet command an entry in Settings records, `QuietUninstallString`. The windowed uninstaller is only opened. | Clicking **Uninstall** in Settings, or in the uninstaller's window |
+| **Signing** | 0.5.0 is the first release whose app is signed. A certificate of your own on an installer, only with a throwaway test certificate. | A real certificate of your own on an installer |
+| **Anything at all** | | An app with online activation, a driver being loaded, an app the size of an office suite, an app's own updater after a move, and a restart afterward |
+
+**So try an installer before you rely on it.** Install it on a spare PC, or a virtual machine with Direct3D 12, and check the app works, before you wipe the old PC.
+
+## Other things worth knowing
+
+- A volume mounted on a folder, rather than given a drive letter, is allowed as an install location if Windows gives that folder as where it is. That has not been run on a real one. If it is refused, use its drive letter.
+- Reading a registry file that a plain read is refused, in Windows' backup mode, has only been run in tests that do not refuse a real one.
+- Some of the protections against other programs on the same PC are reasoned from what each place lets a program do, and not raced by a test. See [Privacy and security](Privacy-and-Security#known-gaps).
