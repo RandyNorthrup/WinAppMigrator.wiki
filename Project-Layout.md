@@ -85,10 +85,11 @@ Two design points run through all of it:
 | Folder | What is in it |
 | --- | --- |
 | `docs/` | Discovery, the interface, signing, and the plan with its open issues |
-| `docs/images/` | The README's screenshots, copied from the UI tests' previews |
+| `docs/images/` | The README's screenshots, copied from the UI tests' previews, which the website uses too |
+| `site/` | The website's landing page, the frame around each page of this wiki there, and its style. See [CI jobs](CI-Jobs#the-website) |
 | `scripts/` | `sign.ps1`, to sign a finished installer, `make-icon.ps1`, which makes the window and file icon, and `build-client.ps1`, which builds the client for Windows 7 and later |
-| `.github/workflows/` | `ci.yml` and `release.yml`. See [CI jobs](CI-Jobs) and [Releases and signing](Releases-and-Signing). |
-| `.github/scripts/` | The PowerShell scripts CI jobs run on fresh machines, the list of real apps they install, and the stand-in for planted code |
+| `.github/workflows/` | `ci.yml`, `release.yml`, and `pages.yml`, which builds the website. See [CI jobs](CI-Jobs) and [Releases and signing](Releases-and-Signing). |
+| `.github/scripts/` | The PowerShell scripts CI jobs run on fresh machines, the list of real apps they install, the stand-in for planted code, and `build-site.py`, which builds the website |
 | `.cargo/config.toml` | The `cargo quality` and `cargo typecheck` aliases, and static linking of the C runtime |
 | `rust-toolchain.toml` | Pins Rust 1.99.1, with clippy and rustfmt, for `x86_64-pc-windows-msvc` |
 | `deny.toml`, `about.toml`, `about.hbs` | Dependency policy for `cargo deny`, and the template for `THIRD-PARTY-LICENSES.md` |

@@ -1,6 +1,6 @@
 # CI jobs
 
-*For developers.* What [`.github/workflows/ci.yml`](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/.github/workflows/ci.yml) runs, where, and what each job proves. The release workflow is on [Releases and signing](Releases-and-Signing).
+*For developers.* What [`.github/workflows/ci.yml`](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/.github/workflows/ci.yml) runs, where, and what each job proves. The release workflow is on [Releases and signing](Releases-and-Signing), and the website's is [at the end of this page](#the-website).
 
 ## When it runs
 
@@ -102,6 +102,14 @@ Installs Mosquitto from its publisher, builds its installer with the Visual C++ 
 Downloads the app and a fake app's installers, and opens the app, an installer, and an uninstaller on each of the three images, whose logs show a software renderer and a 1024x768 screen. It clicks nothing: it takes a picture, checks each window fits what Windows says a window can use and is in the right light or dark mode, and closes it. It does the same with graphics forced not to start, to see what a person is told. It plants the stand-in `D3D12Core.dll` where the environment points Direct3D, and checks it never runs. The pictures are kept for a day.
 
 **Proves:** the real windows open, fit the screen, follow the chosen mode, and cannot be made to load planted code.
+
+## The website
+
+[`.github/workflows/pages.yml`](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/.github/workflows/pages.yml) is a workflow of its own. It builds the [website](https://randynorthrup.github.io/WinAppMigrator/) from the pages of this wiki and the files in `site/`, and publishes it with GitHub Pages. GitHub keeps a wiki out of search engines until its repository has 500 stars, so the website is where a search finds these pages.
+
+It runs when `site/`, `docs/images/`, the build script, or the workflow changes on `main`, when this wiki is edited, after a release is published, once a day, and when started by hand. So a change to a page here reaches the website by itself, within a day and usually in a minute or two. [`.github/scripts/build-site.py`](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/.github/scripts/build-site.py) sends each page to GitHub's own Markdown renderer, the one this wiki uses, so the website says what the wiki says. After publishing, it tells Bing, and the search engines that share its index, which pages are new or changed, through IndexNow. If that service is down, that is a warning, and the website is still published.
+
+**Proves:** every link and `#anchor` between the pages, and every picture the website holds itself, leads somewhere. The build fails on one that does not.
 
 ## What CI does not do
 
