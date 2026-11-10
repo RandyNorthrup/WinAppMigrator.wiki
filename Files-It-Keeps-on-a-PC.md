@@ -26,9 +26,9 @@ The app also removes, when it starts, a temporary folder older versions left in 
 
 | What | Where | Why | When it goes |
 | --- | --- | --- | --- |
-| A [snapshot](Glossary#snapshot) of the Windows drive | Where Windows keeps its shadow copies | What the app reads, so that nothing is locked or changing while it does | When you press Enter in the client's window. If the client ended any other way, when it next runs on that PC. |
+| A [snapshot](Glossary#snapshot) of the Windows drive | Where Windows keeps its shadow copies | What the app reads, so that nothing is locked or changing while it does | When you press Enter in the client's window, or close it. If the PC shut down while the client ran, when the client next runs on that PC. |
 | Two Windows Firewall rules, "WinAppMigrator Client (link)" and "WinAppMigrator Client (discovery)" | Windows Firewall | Let the client's own [ports](Glossary#port), TCP 47732 and UDP 47731, through, from the local network only | The same |
-| Its record | `%ProgramData%\WinAppMigrator Client\running.txt` | Names the snapshot, so that it and the rules can be removed even if the client was stopped part-way. Held open while the client runs, which is how a second one knows not to start. | When you press Enter. If the client ended any other way, the next run removes what it names, and starts a new record. The folder it is in stays, empty. |
+| Its record | `%ProgramData%\WinAppMigrator Client\running.txt` | Names the snapshot, so that it and the rules can be removed even if the client was stopped part-way. Held open while the client runs, which is how a second one knows not to start. | When you press Enter or close the window. If the PC shut down while the client ran, the next run removes what it names, and starts a new record. The folder it is in stays, empty. |
 
 ## An installer, on the new PC
 

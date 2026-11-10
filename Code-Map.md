@@ -174,10 +174,10 @@ The `elevated_*` tests do nothing unless `GITHUB_ACTIONS=true`, `RUNNER_ENVIRONM
 
 | File | What it does |
 | --- | --- |
-| `src/main.rs` | Takes the snapshot, opens the firewall, shows the code, answers discovery, and pairs and serves one builder at a time. Makes a new code after five wrong ones, ends a link that asks nothing for 30 minutes, and undoes everything when Enter is pressed. |
+| `src/main.rs` | Takes the snapshot, opens the firewall, shows the code, answers discovery, and pairs and serves one builder at a time. Makes a new code after five wrong ones, ends a link that asks nothing for 30 minutes, and undoes everything when Enter is pressed. Started with `--caretaker`, it is instead the copy each run starts with no window, which undoes what the run's record still names once the run has ended, however it ended, so closing the window leaves nothing behind. |
 | `src/lib.rs` | The client's modules, in a library so their tests run without elevation, and its version. |
 | `src/serve.rs` | Answering a paired builder: describe, list, and read paths below the snapshot's root, never following a link. |
-| `src/system.rs` | What the client does to the PC, and undoes: a shadow copy of the Windows drive, through WMI and PowerShell 2.0, and two Windows Firewall rules, through `netsh`. Each is noted in `%ProgramData%\WinAppMigrator Client\running.txt`, held open while it runs, so that the next run can undo what a run that was killed left, and a run still going is left alone. |
+| `src/system.rs` | What the client does to the PC, and undoes: a shadow copy of the Windows drive, through WMI and PowerShell 2.0, and two Windows Firewall rules, through `netsh`. Each is noted in `%ProgramData%\WinAppMigrator Client\running.txt`, held open while it runs, so that the run's caretaker (`start_caretaker`, `take_care`), or failing that the next run, can undo what a run that was closed or killed left, and a run still going is left alone. |
 | `build.rs` | Embeds a manifest that asks for elevation every time, and has imported DLLs load only from System32 (`/DEPENDENTLOADFLAG:0x800`), which Windows 7 ignores. |
 
 ## .github/scripts

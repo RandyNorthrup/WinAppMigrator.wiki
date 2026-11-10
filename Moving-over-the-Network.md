@@ -116,14 +116,14 @@ The client's window says what is happening, in its own words:
 
 ## Stopping it
 
-When the build is done, press Enter in the client's window. It says "Stopping: removing the snapshot and the firewall rules...", removes both, and its record, and stops. Stop it only when you are done, since the app reads from it while it looks at an app and while it builds.
+When the build is done, press Enter in the client's window, or close the window. Enter says "Stopping: removing the snapshot and the firewall rules...", removes both, and its record, and stops. Closing the window does the same out of sight: a copy of the client with no window, which it started for this, removes them as soon as the window is gone. Stop it only when you are done, since the app reads from it while it looks at an app and while it builds.
 
-If it ended any other way, for example its window was closed or the PC restarted, the snapshot, the firewall rules, and its record stay. The next time the client runs on that PC, it removes them first. To clean up without using it, run it, then press Enter.
+If the PC shut down or restarted while the client ran, the snapshot, the firewall rules, and its record stay. The next time the client runs on that PC, it removes them first. To clean up without using it, run it, then press Enter.
 
 Two more things:
 
 - **If the app asks it nothing for 30 minutes,** the client ends that link. It keeps running, with its snapshot and rules. To read the PC again, click **Disconnect** in the app, and pair again.
-- **Only one client runs on a PC at a time.** A second says "the client is already running on this PC. Use that one, or stop it first."
+- **Only one client runs on a PC at a time.** A second says "the client is already running on this PC, or is cleaning up after one that was closed. Use that one, or wait a moment and start this again."
 
 ## How it keeps the old PC safe
 
@@ -170,7 +170,7 @@ Windows 8 and 10 as the old PC have not been tried, and neither has a real netwo
 | --- | --- |
 | Windows asks to let a program from an unknown publisher make changes | That is expected: the client is not signed. Choose **Yes** only for a copy you saved from the app yourself. |
 | Windows asks for an administrator's password | The client needs administrator rights. Give an administrator's password, or sign in as one. |
-| "The client stopped: the client is already running on this PC. Use that one, or stop it first." | Find the other client's window, and use it, or press Enter there to stop it. |
+| "The client stopped: the client is already running on this PC, or is cleaning up after one that was closed. Use that one, or wait a moment and start this again." | Find the other client's window, and use it, or press Enter there to stop it. If you have just closed one, wait a few seconds and start it again. |
 | "The client stopped:" with "Windows did not make a snapshot of" the drive, or "Windows Firewall would not let the client listen:" | The reason after it is Windows' own. The client has undone what it did. Read the reason, and try again. |
 | "This PC will not show up by itself" | The client could not listen for the app looking for it. On the new PC, type this PC's name or address instead, as it says. |
 

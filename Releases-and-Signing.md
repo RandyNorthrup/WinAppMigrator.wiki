@@ -6,7 +6,7 @@
 
 Versions and tags have **three parts**, as in `v0.5.0`: `vX.Y.Z`. The two four-part tags from before that, `v0.4.2.0` and `v0.4.2.1`, stay as they are.
 
-The version is written in `Cargo.toml` as the workspace `version`, and again in each path dependency under `[workspace.dependencies]`: two in 0.5.0, and three from the next release, which adds `winappmigrator-link`. Every crate takes its version from the first.
+The version is written in `Cargo.toml` as the workspace `version`, and again in each path dependency under `[workspace.dependencies]`: two in 0.5.0, and four from the next release, which adds `winappmigrator-link` and `winappmigrator-client`. Every crate takes its version from the first.
 
 ## Cutting a release
 
