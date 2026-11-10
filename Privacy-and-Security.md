@@ -78,7 +78,7 @@ What it cannot do: make a package safe. A package may run its own files with ful
 | An installer you build | Only if you sign it yourself. Otherwise Windows shows "Unknown publisher". |
 | The data file of an installer in two files | No. The signature on the `.exe` covers it. See [Big apps](Big-Apps). |
 | The uninstaller an install leaves behind | Never, even when the installer was signed |
-| WinAppMigrator Client, from 0.6.0 on | Yes, with publisher Randy Northrup. On Windows 7 without its last updates, Windows cannot check a signature of this kind, and says the publisher is unknown. See [Another PC over the network](#another-pc-over-the-network). |
+| WinAppMigrator Client, from 0.6.0 on | Yes, with publisher Randy Northrup. On a Windows 7 without Microsoft's 2020 root certificate, Windows cannot check a signature of this kind, and says the publisher is unknown. See [Another PC over the network](#another-pc-over-the-network). |
 
 The installer's window has a row, **Installer**, that says whether that file is signed and by whom, or "Not signed: publisher unknown". Trust that row, not the publisher name the package gives for the app.
 
@@ -115,7 +115,7 @@ With **Network PC…**, the app reads another PC through [WinAppMigrator Client]
 - **The client only reads,** and only inside its [snapshot](Glossary#snapshot) of the Windows drive. It never follows a [link](Glossary#link). On the old PC, it writes only its own record, the snapshot, two firewall rules, and the copy of itself it runs from, and removes them when it stops, or on its next run.
 - **While it runs, anyone on your local network can reach it,** and see the PC's name and Windows. Only the code stands between them and the PC's files. Run it on a network you know, and stop it when the build is done.
 - **What the old PC says of itself is only shown,** never trusted.
-- **The client is signed,** as the app is, and its UAC prompt names Randy Northrup as its publisher. On Windows 7 without its last updates, Windows cannot check a signature of this kind and says the publisher is unknown, and then nothing but its file shows it is the one the app saved. Either way, save it from the app, to a drive or folder only you can write to.
+- **The client is signed,** as the app is, and its UAC prompt names Randy Northrup as its publisher. On a Windows 7 without Microsoft's 2020 root certificate, Windows cannot check a signature of this kind and says the publisher is unknown, and then nothing but its file shows it is the one the app saved. Either way, save it from the app, to a drive or folder only you can write to.
 - **A DLL put beside the client is not loaded into it.** It runs from a copy of itself in `%ProgramFiles%\WinAppMigrator Client`, which only an administrator can change, and starts Windows' tools with an environment of Windows' own, not yours.
 
 See [Moving from a PC over the network](Moving-over-the-Network#how-it-keeps-the-old-pc-safe), and the detail in [SECURITY.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/SECURITY.md#another-pc-over-the-network).

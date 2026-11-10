@@ -43,7 +43,7 @@ The client is one small program, the same for Windows 7, 8, 10, and 11, 32-bit o
 ## Step 2: Run the client on the old PC
 
 1. **Close the app you are moving.** The client reads a [snapshot](Glossary#snapshot) of the drive, taken when it starts, so closing the app first means its files are as it left them. What changes on the old PC after the client starts is not seen.
-2. **Double-click `WinAppMigrator Client.exe`.** Windows asks whether to let it make changes, and names Randy Northrup as its verified publisher. Choose **Yes**. On Windows 7 without its last updates, Windows cannot check a signature of this kind, and says the publisher is unknown instead. See [How it keeps the old PC safe](#how-it-keeps-the-old-pc-safe).
+2. **Double-click `WinAppMigrator Client.exe`.** Windows asks whether to let it make changes, and names Randy Northrup as its verified publisher. Choose **Yes**. On a Windows 7 without Microsoft's 2020 root certificate, Windows cannot check a signature of this kind, and says the publisher is unknown instead. See [How it keeps the old PC safe](#how-it-keeps-the-old-pc-safe).
 3. **Wait for the code.** It says "Taking a snapshot of the Windows drive...", then shows the PC's name, its Windows, and a six-digit [pairing code](Glossary#pairing-code).
 
 Leave its window open until the build is done.
@@ -130,7 +130,7 @@ Two more things:
 - **What crosses the network is encrypted and checked.** A message changed, replayed, or reordered on the way is refused, and the link ends.
 - **While it runs, anyone on your local network can reach it,** and see the PC's name and its Windows. Only the code stands between them and the PC's files. Run it on a network you know, and stop it when the build is done.
 - **What the old PC says of itself is only shown.** What the app reads from it is treated as a drive from another PC is, with the same rules. See [What the app does not touch](Moving-from-a-Connected-Drive#what-the-app-does-not-touch).
-- **The client is signed,** as the app is, and Windows names Randy Northrup as its publisher when it asks to let it make changes. On Windows 7 without its last updates, Windows cannot check a signature of this kind and says the publisher is unknown, and then nothing but the file itself shows it is the one the app saved. Either way, save it from the app, to a drive or folder only you can write to, and run the one you saved.
+- **The client is signed,** as the app is, and Windows names Randy Northrup as its publisher when it asks to let it make changes. On a Windows 7 without Microsoft's 2020 root certificate, Windows cannot check a signature of this kind and says the publisher is unknown, and then nothing but the file itself shows it is the one the app saved. Either way, save it from the app, to a drive or folder only you can write to, and run the one you saved.
 - **A DLL put beside the client is not loaded into it.** It runs from its copy in a folder only an administrator can change, and starts Windows' own tools, PowerShell, `netsh`, and `cmd`, with an environment of Windows' own, so that settings in your account cannot make them load something else.
 
 The methods it uses, and the detail, are in [SECURITY.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/SECURITY.md#another-pc-over-the-network). See also [Privacy and security](Privacy-and-Security#another-pc-over-the-network).
@@ -142,13 +142,13 @@ The methods it uses, and the detail, are in [SECURITY.md](https://github.com/Ran
 - **Data of an app installed for one account, kept outside that account's profile, stays behind.** Over the network, the app cannot tell which account owns a folder outside a profile.
 - **It finds the old PC only on the same local network.** Across a router, type its address.
 - **A firewall other than Windows' own** has to be told to let the client's ports, TCP 47732 and UDP 47731, through. The client only sets up Windows Firewall.
-- **On Windows 7 without its last updates, Windows cannot check the client's signature,** and says its publisher is unknown.
+- **On a Windows 7 without Microsoft's 2020 root certificate, Windows cannot check the client's signature,** and says its publisher is unknown.
 
 ## What has been tested
 
 Only by hand, away from GitHub's machines. The client was run on Windows 7 SP1 virtual machines, 32-bit and 64-bit, and on Windows 11 25H2. Five apps were built over the network from the 64-bit one, each in a few seconds, with the same files and settings as from that machine's disk image. Three of them, LegacyNotes, RetroBlocks, and Notepad++, were installed and run on Windows 11. With Windows' own DLLs planted beside the client, on Windows 7, 32-bit and 64-bit, none were loaded into it, before it copied itself or after, through pairing and a whole build.
 
-Windows 8 and 10 as the old PC have not been tried, and neither has a real network between two separate PCs: the virtual machines were on a network of their own, inside the PC that built. A signed client on Windows 7 SP1 without its last updates has not been tried. On GitHub's machines, the tests only pair the app with the client's own code on one machine. See [Requirements and testing](Requirements-and-Testing#network-pc-by-hand).
+Windows 8 and 10 as the old PC have not been tried, and neither has a real network between two separate PCs: the virtual machines were on a network of their own, inside the PC that built. The signed client was run on Windows 7 SP1 virtual machines, 32-bit and 64-bit, with none of its later updates. It worked, and Windows read its signature as untrusted, because they lacked Microsoft's 2020 root certificate. With that root added, the 64-bit one read it as valid. On GitHub's machines, the tests only pair the app with the client's own code on one machine. See [Requirements and testing](Requirements-and-Testing#network-pc-by-hand).
 
 ## If something goes wrong
 
@@ -168,7 +168,7 @@ Windows 8 and 10 as the old PC have not been tried, and neither has a real netwo
 
 | What you see | What to do |
 | --- | --- |
-| Windows asks to let a program from an unknown publisher make changes | That is expected only on Windows 7 without its last updates, which cannot check the client's signature. There, choose **Yes** only for a client you saved from the app yourself. Anywhere else, the prompt should name Randy Northrup as the publisher. If it does not, do not run that copy. |
+| Windows asks to let a program from an unknown publisher make changes | That is expected only on a Windows 7 without Microsoft's 2020 root certificate, which cannot check the client's signature. There, choose **Yes** only for a client you saved from the app yourself. Anywhere else, the prompt should name Randy Northrup as the publisher. If it does not, do not run that copy. |
 | Windows asks for an administrator's password | The client needs administrator rights. Give an administrator's password, or sign in as one. |
 | "WinAppMigrator Client could not start from a folder only administrators can change:" and a reason | The client could not copy itself into `%ProgramFiles%\WinAppMigrator Client`, or start that copy. The reason after it is Windows' own. Read it, and try again. |
 | "The client stopped: the client is already running on this PC, or is cleaning up after one that was closed. Use that one, or wait a moment and start this again." | Find the other client's window, and use it, or press Enter there to stop it. If you have just closed one, wait a few seconds and start it again. |

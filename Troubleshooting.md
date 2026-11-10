@@ -52,7 +52,7 @@ The full list, including what the client says on the old PC, is in [Moving from 
 | A name "was not found on the network" | Type the old PC's address instead. |
 | "the old PC could not be reached:" and a reason | Check the client is still running, and that the name or address is right. |
 | "that is not the code the old PC shows. Check it and try again." | Type the code the client shows now. After five wrong codes, it makes a new one. |
-| On the old PC, Windows says the client's publisher is unknown | That is expected only on Windows 7 without its last updates, which cannot check the client's signature. There, choose **Yes** only for a client you saved from the app yourself. Anywhere else, the prompt should name Randy Northrup. If it does not, do not run that copy. |
+| On the old PC, Windows says the client's publisher is unknown | That is expected only on a Windows 7 without Microsoft's 2020 root certificate, which cannot check the client's signature. There, choose **Yes** only for a client you saved from the app yourself. Anywhere else, the prompt should name Randy Northrup. If it does not, do not run that copy. |
 | The app cannot read the old PC any more, after a long pause | The client ends a link the app has asked nothing of for 30 minutes. Click **Disconnect**, and pair again. |
 
 ### Looking at the app

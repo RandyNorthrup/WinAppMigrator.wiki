@@ -63,7 +63,7 @@ Those are small, well-behaved apps on clean machines. This is how far that goes:
 | **Runtimes** | The x64 Visual C++ 2015 and later, installed for real, on a machine it was first taken off. Every other runtime is downloaded and checked as Microsoft's. | Installing any other runtime. The winget route and the Windows feature route. |
 | **Real windows** | The app, an installer, and an uninstaller opened on test machines that use a software renderer and a 1024x768 screen. Clicking through the screens is only done with no real window. | A real graphics card, display scaling, and more than one monitor |
 | **Uninstalling** | The quiet command an entry in Settings records, `QuietUninstallString`. The windowed uninstaller is only opened. | Clicking **Uninstall** in Settings, or in the uninstaller's window |
-| **Signing** | 0.5.0 is the first release whose app is signed, and 0.6.0 the first whose client is. A certificate of your own on an installer, only with a throwaway test certificate. | A signed client on Windows 7 SP1, 32-bit or 64-bit, without its last updates. A real certificate of your own on an installer. |
+| **Signing** | 0.5.0 is the first release whose app is signed, and 0.6.0 the first whose client is, run on Windows 7 SP1 with none of its later updates. A certificate of your own on an installer, only with a throwaway test certificate. | The UAC prompt for the signed client on Windows 7. A real certificate of your own on an installer. |
 | **Anything at all** | | An app with online activation, a driver being loaded, an app the size of an office suite, an app's own updater after a move, and a restart afterward |
 
 **So try an installer before you rely on it.** Install it on a spare PC, or a virtual machine with Direct3D 12, and check the app works, before you wipe the old PC.
@@ -82,7 +82,7 @@ This was also run by hand, away from GitHub's machines.
 
 [WinAppMigrator Client](Glossary#winappmigrator-client) was run on the same Windows 7 virtual machines, 32-bit and 64-bit, and on Windows 11 25H2. All five apps were built over the network from the 64-bit machine, each in a few seconds, with the same files and settings as from its disk image. LegacyNotes, RetroBlocks, and Notepad++ from those installers were installed and run on Windows 11, as above. The client was also run on Windows 7, 32-bit and 64-bit, with Windows' own DLLs planted beside it: none were loaded into it, before it copied itself to a folder only an administrator can change or after, through pairing and a whole build.
 
-Windows 8 and 10 as the old PC have not been run, and neither has a real network between two PCs: the virtual machines were on a network of their own, inside the PC that built. A signed client on Windows 7 SP1 without its last updates has not been tried. See [Moving from a PC over the network](Moving-over-the-Network).
+Windows 8 and 10 as the old PC have not been run, and neither has a real network between two PCs: the virtual machines were on a network of their own, inside the PC that built. The signed client was run on Windows 7 SP1 virtual machines, 32-bit and 64-bit, with none of its later updates. It worked, and Windows read its signature as untrusted, because they lacked Microsoft's 2020 root certificate. With that root added, the 64-bit one read it as valid. See [Moving from a PC over the network](Moving-over-the-Network).
 
 ## Other things worth knowing
 

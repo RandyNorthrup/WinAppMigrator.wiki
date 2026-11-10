@@ -67,7 +67,7 @@ See [Moving from a PC over the network](Moving-over-the-Network).
 - **The old PC is found only on the same local network.** Across a router, type its address.
 - **A firewall other than Windows' own has to be told** to let the client's [ports](Glossary#port), TCP 47732 and UDP 47731, through.
 - **While the client runs, anyone on the local network can reach it.** Only the [pairing code](Glossary#pairing-code) keeps them out. Stop it when the build is done.
-- **On Windows 7 without its last updates, Windows cannot check the client's signature,** and says its publisher is unknown. Save the client from the app to a drive or folder only you can write to. A signed client on such a Windows 7 has not been tried.
+- **On a Windows 7 without Microsoft's 2020 root certificate, Windows cannot check the client's signature,** and says its publisher is unknown. Save the client from the app to a drive or folder only you can write to. Windows 7 SP1 with none of its later updates lacks that root.
 - **It has only been tried by hand,** with the client on Windows 7 virtual machines and on Windows 11. Windows 8 and 10 as the old PC have not been tried, and neither has a real network between two separate PCs. See [Requirements and testing](Requirements-and-Testing#network-pc-by-hand).
 
 ## Apps from Windows 7, Vista, 8, and 8.1
