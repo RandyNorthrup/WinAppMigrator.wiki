@@ -78,7 +78,7 @@ What it cannot do: make a package safe. A package may run its own files with ful
 | An installer you build | Only if you sign it yourself. Otherwise Windows shows "Unknown publisher". |
 | The data file of an installer in two files | No. The signature on the `.exe` covers it. See [Big apps](Big-Apps). |
 | The uninstaller an install leaves behind | Never, even when the installer was signed |
-| WinAppMigrator Client (next release) | No. It travels inside the signed app, and is not signed once the app saves it. Its UAC prompt says the publisher is unknown. See [Another PC over the network](#another-pc-over-the-network). |
+| WinAppMigrator Client, from 0.6.0 on | Yes, with publisher Randy Northrup. On Windows 7 without its last updates, Windows cannot check a signature of this kind, and says the publisher is unknown. See [Another PC over the network](#another-pc-over-the-network). |
 
 The installer's window has a row, **Installer**, that says whether that file is signed and by whom, or "Not signed: publisher unknown". Trust that row, not the publisher name the package gives for the app.
 
@@ -96,22 +96,27 @@ Every installer starts with the same program, the [installer stub](Glossary#inst
 
 So the stub is never signed, and three separate checks hold to that:
 
-1. The release workflow fails if the stub has a signature, and signs only the app.
+1. The release workflow fails if the stub has a signature, and signs only the app and WinAppMigrator Client.
 2. Building an installer refuses a signed stub.
 3. The stub only reads a package from where a signature would cover it, never from inside the signature's area, and refuses anything after it.
 
 The uninstaller is a copy of the stub, so it is never signed either, and its UAC prompt says "Unknown publisher". It is kept in a folder only administrators can change.
 
+### Why the client may be signed
+
+WinAppMigrator Client is signed, unlike the stub, because it never runs anything its own file carries. Whatever someone hid in its signature's storage area would never be looked at. What a signature could still be used for is to hand out the signed client beside a DLL of someone's own, for Windows to load into it under this project's name. So the client imports only DLLs Windows always loads from its own folder, and runs from a copy of itself in a folder only an administrator can change. See [Releases and signing](Releases-and-Signing#why-the-client-may-be-signed).
+
 ## Another PC over the network
 
-**Next release.** With **Network PC…**, the app reads another PC through [WinAppMigrator Client](Glossary#winappmigrator-client), which runs there with administrator rights. What the app reads from it is treated as a drive from another PC is, with the same rules. The link adds this:
+With **Network PC…**, the app reads another PC through [WinAppMigrator Client](Glossary#winappmigrator-client), which runs there with administrator rights. What the app reads from it is treated as a drive from another PC is, with the same rules. The link adds this:
 
 - **Only a PC with the code can read anything.** The six-digit [pairing code](Glossary#pairing-code) is never sent over the network, and what is sent gives anyone listening nothing to work it out from. Anyone else on the network gets one guess each time they connect, and the client makes a new code after five wrong ones.
 - **What crosses the network is encrypted and checked.** A message changed, replayed, or reordered on the way is refused, and the link ends.
-- **The client only reads,** and only inside its [snapshot](Glossary#snapshot) of the Windows drive. It never follows a [link](Glossary#link). On the old PC, it writes only its own record, the snapshot, and two firewall rules, and removes them when it stops, or on its next run.
+- **The client only reads,** and only inside its [snapshot](Glossary#snapshot) of the Windows drive. It never follows a [link](Glossary#link). On the old PC, it writes only its own record, the snapshot, two firewall rules, and the copy of itself it runs from, and removes them when it stops, or on its next run.
 - **While it runs, anyone on your local network can reach it,** and see the PC's name and Windows. Only the code stands between them and the PC's files. Run it on a network you know, and stop it when the build is done.
 - **What the old PC says of itself is only shown,** never trusted.
-- **The client is not signed.** Nothing but its file shows it is the one the app saved. Save it from the app, to a drive or folder only you can write to.
+- **The client is signed,** as the app is, and its UAC prompt names Randy Northrup as its publisher. On Windows 7 without its last updates, Windows cannot check a signature of this kind and says the publisher is unknown, and then nothing but its file shows it is the one the app saved. Either way, save it from the app, to a drive or folder only you can write to.
+- **A DLL put beside the client is not loaded into it.** It runs from a copy of itself in `%ProgramFiles%\WinAppMigrator Client`, which only an administrator can change, and starts Windows' tools with an environment of Windows' own, not yours.
 
 See [Moving from a PC over the network](Moving-over-the-Network#how-it-keeps-the-old-pc-safe), and the detail in [SECURITY.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/SECURITY.md#another-pc-over-the-network).
 
@@ -126,7 +131,7 @@ See [Moving from a PC over the network](Moving-over-the-Network#how-it-keeps-the
 - all of your `Path`, and what other variables listed;
 - personal shortcuts with their arguments, and who wrote a scheduled task.
 
-Nothing can take those out of an installer that has already been built. If you want one to share, build it again with 0.5.0.
+Nothing can take those out of an installer that has already been built. If you want one to share, build it again with 0.5.0 or later.
 
 ## Licenses
 
@@ -134,7 +139,7 @@ WinAppMigrator helps you move **your own** license. It reports whether each lice
 
 ## How the programs protect themselves
 
-Both programs run with administrator rights, which makes them a target for tricking them into loading someone else's code. So they:
+The app and the installer run with administrator rights, which makes them a target for tricking them into loading someone else's code. So they:
 
 - load Windows' own libraries only from Windows' own folder;
 - run Windows' tools by their full path, with Windows' folder taken from a place only administrators can change;
@@ -142,6 +147,8 @@ Both programs run with administrator rights, which makes them a target for trick
 - check that a runtime installer is signed by Microsoft, when it is downloaded and again just before it runs.
 
 The full list is in [docs/signing.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/signing.md#other-protections-for-signed-elevated-executables).
+
+WinAppMigrator Client runs with administrator rights too, started from a USB drive or a shared folder. It imports only libraries Windows always loads from its own folder, runs from a copy of itself in a folder only an administrator can change, and starts Windows' tools by their full path, with an environment of Windows' own. See [Why the client may be signed](#why-the-client-may-be-signed).
 
 ## Known gaps
 

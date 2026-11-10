@@ -33,15 +33,15 @@ Every job except **Windows quality gates** and **Move between PCs, install** set
 
 ### Windows quality gates
 
-Runs every check a change has to pass: `cargo fmt --check`, `cargo check` and `cargo clippy` with `--all-targets`, `cargo test --workspace --all-features`, `cargo audit`, `cargo deny check`, then a release build of the stub, a release build of the client for Windows 7 with `scripts/build-client.ps1` (next release), and a release build of everything. It then checks the app holds the stub it just built, byte for byte. Its toolchain has `rust-src` as well, which the client's build needs.
+Runs every check a change has to pass: `cargo fmt --check`, `cargo check` and `cargo clippy` with `--all-targets`, `cargo test --workspace --all-features`, `cargo audit`, `cargo deny check`, then a release build of the stub, a release build of the client for Windows 7 with `scripts/build-client.ps1`, and a release build of everything. It then checks the app holds the stub and the client it just built, byte for byte, with `check-stub-embedded.ps1`, which takes `-Name client` for the client. Its toolchain has `rust-src` as well, which the client's build needs.
 
-From the next release, its tests include **Network PC…**: the app's real link code pairs with the client's own serving code over the runner's loopback, and reads through it. Nothing there runs the client program itself, takes a snapshot, or opens the firewall.
+Its tests include **Network PC…**: the app's real link code pairs with the client's own serving code over the runner's loopback, and reads through it. Nothing there runs the client program itself, takes a snapshot, or opens the firewall.
 
 Here the end-to-end test installs for real, and fails rather than skipping if it cannot.
 
 It also builds a harmless stand-in for planted code, a `D3D12Core.dll` that only says it ran, and hands it and the app on, for a day, to the **Real windows** jobs.
 
-**Proves:** the code is formatted, lint-free, tested, free of known advisories, within dependency policy, and that the release build carries its stub.
+**Proves:** the code is formatted, lint-free, tested, free of known advisories, within dependency policy, and that the release build carries its stub and its client.
 
 ### Elevated round trip
 
@@ -107,7 +107,7 @@ Downloads the app and a fake app's installers, and opens the app, an installer, 
 
 - run on desktop Windows 10, or desktop Windows 11 on x64;
 - use a real drive from another PC;
-- run WinAppMigrator Client on Windows 7, or pair two PCs over a real network (next release);
+- run WinAppMigrator Client on Windows 7, or pair two PCs over a real network;
 - load a driver, since one that is not signed must never start;
 - sign in, so Run values and Startup shortcuts are checked but not run;
 - click in a real window, or click **Uninstall** in Settings;

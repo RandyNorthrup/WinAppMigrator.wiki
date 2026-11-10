@@ -1,6 +1,6 @@
 # Runtimes
 
-Many apps rely on shared pieces from Microsoft that are installed separately, such as the Visual C++ runtime or .NET. These are [runtimes](Glossary#runtime). An app copied without them will not start. WinAppMigrator finds which runtimes an app needs, and makes sure the installer can provide them on the new PC, even with no internet there. From the next release, there is one exception, the [DirectX End-User Runtime](#the-directx-end-user-runtime), which needs internet there.
+Many apps rely on shared pieces from Microsoft that are installed separately, such as the Visual C++ runtime or .NET. These are [runtimes](Glossary#runtime). An app copied without them will not start. WinAppMigrator finds which runtimes an app needs, and makes sure the installer can provide them on the new PC, even with no internet there. There is one exception, the [DirectX End-User Runtime](#the-directx-end-user-runtime), which needs internet there.
 
 ## Which runtimes it knows
 
@@ -10,7 +10,7 @@ Many apps rely on shared pieces from Microsoft that are installed separately, su
 | [.NET](Glossary#net-and-net-framework) 6, 7, 8, 9, and 10, including the Desktop and ASP.NET Core runtimes | Downloaded from Microsoft when you build, and put inside the installer |
 | .NET Framework 3.5 | Turned on as a [Windows feature](Glossary#windows-feature) on the new PC. That can need internet, or Windows install media. |
 | .NET Framework 4 | Part of Windows 10 and 11, so nothing is installed. It is listed so you know. The installer checks for 4.8. On an older Windows 10 without it, it only notes that you need to install it. |
-| [DirectX End-User Runtime](Glossary#directx-end-user-runtime) (June 2010), from the next release | Microsoft's web installer for it is downloaded when you build, and put inside the installer. On the new PC, that fetches the runtime from Microsoft, so it needs internet there. See [below](#the-directx-end-user-runtime). |
+| [DirectX End-User Runtime](Glossary#directx-end-user-runtime) (June 2010) | Microsoft's web installer for it is downloaded when you build, and put inside the installer. On the new PC, that fetches the runtime from Microsoft, so it needs internet there. See [below](#the-directx-end-user-runtime). |
 
 The app reads what the main program needs, and up to 64 of the app's other programs, nearest the top of its folder first. If there are more, the screen says how many were not looked at. One app can have a .NET launcher and a Visual C++ engine, or a 32-bit program beside a 64-bit one, and each needs its own runtime. Programs that only exist to install or update the app are not counted.
 
@@ -61,11 +61,9 @@ If a runtime asks for a restart, the result says "A dependency needs a reboot to
 | One marked **Installed with winget** | No. winget needs internet, and has to be on the PC. If it cannot install the runtime, the install fails and is put back. Install the runtime yourself first, or build the installer again on a PC with internet so that the runtime goes inside. |
 | .NET Framework 3.5 | Maybe not. Windows may need to download it, or need install media. If Windows cannot turn it on, the install fails and is put back. |
 | .NET Framework 4 | Nothing to install |
-| The DirectX End-User Runtime (next release) | No. What is inside the installer only fetches the runtime from Microsoft. |
+| The DirectX End-User Runtime | No. What is inside the installer only fetches the runtime from Microsoft. |
 
 ## The DirectX End-User Runtime
-
-**Next release.** 0.5.0 does not have this yet.
 
 Many games, and some other apps, made for Windows XP and Windows 7, use parts of DirectX that no Windows has ever come with, such as `d3dx9_43.dll`, `xinput1_3.dll`, and `xaudio2_7.dll`. Microsoft's DirectX End-User Runtime of June 2010 put them on a PC, usually from a game's setup, so most Windows 7 PCs had them. Newer ones, such as `xinput1_4.dll` and `d3dcompiler_47.dll`, come with Windows 8 and later, and are not counted.
 

@@ -4,7 +4,7 @@
 
 ## What you need
 
-- **Windows.** The project builds for `x86_64-pc-windows-msvc`. From the next release, the client is the one exception: see [The client](#the-client).
+- **Windows.** The project builds for `x86_64-pc-windows-msvc`. The client is the one exception: see [The client](#the-client).
 - **Rust through [rustup](https://rustup.rs).** `rust-toolchain.toml` pins Rust 1.99.1, with clippy and rustfmt, and rustup picks it by itself. The client also needs the `rust-src` component, which its script adds.
 - **The Visual Studio C++ build tools,** for the MSVC linker.
 - For the last two checks: `cargo install cargo-audit cargo-deny --locked`.
@@ -27,13 +27,13 @@ How the app's build script finds the stub:
 
 **A release build of the app with no stub to embed fails.** A debug build with none embeds nothing, and at run time takes a `winappmigrator-installer.exe` beside it, so a development build can come before the stub does. A release never looks beside itself, since whatever is beside it in a Downloads folder could be anything.
 
-`cargo build --workspace` alone can leave the app holding the stub from the build before. CI checks the app holds the exact bytes of the stub it just built, with `.github/scripts/check-stub-embedded.ps1`.
+`cargo build --workspace` alone can leave the app holding the stub from the build before. CI checks the app holds the exact bytes of the stub and the client it just built, with `.github/scripts/check-stub-embedded.ps1`.
 
 The release profile uses link-time optimization, one codegen unit, and stripped symbols. The C runtime is linked statically, set in `.cargo/config.toml`, so an installer can start on a PC that has no Visual C++ runtime, which may be the very runtime it is about to install.
 
 ### The client
 
-**Next release.** The app also carries WinAppMigrator Client, which it saves for the old PC. Build it before the app, with the stub:
+The app also carries WinAppMigrator Client, which it saves for the old PC. Build it before the app, with the stub:
 
 ```powershell
 cargo build --release -p winappmigrator-installer
@@ -51,6 +51,8 @@ How the app's build script finds the client:
 
 **A release build of the app with no client fails,** as one with no stub does. A debug build with none embeds nothing, and **Network PC…** then says the build "does not carry the client" when you try to save it.
 
+A release builds the client in a job of its own, has it signed in another, and builds the app around the signed client, with `WINAPPMIGRATOR_CLIENT`. See [Releases and signing](Releases-and-Signing#what-the-release-workflow-does).
+
 ## The checks
 
 Every change has to pass these, in this order:
@@ -65,8 +67,6 @@ cargo build --workspace --release
 cargo audit
 cargo deny check
 ```
-
-`scripts/build-client.ps1` comes with the next release.
 
 | Check | What it proves |
 | --- | --- |
@@ -129,11 +129,11 @@ The README's screenshots in `docs/images` are copies of those previews, in both 
 | `footprint-left-out-folder-` | `app-choose-` |
 | `done-` | `app-done-` |
 | `installer-ready-` | `installer-` |
-| `network-found-` (next release) | `network-pair-` |
+| `network-found-` | `network-pair-` |
 
 Each comes as `-dark` and `-light`. They tell one story, of an app built with both options off, so the sample data has to agree with itself.
 
-From the next release, `docs/images` also holds images for the docs and this wiki that are not on the README's first screen: `windows-7-drive-` as `source-windows7-`, and `network-steps-` and `network-paired-` under their own names. `client-windows7.png` is the client itself, taken from a Windows 7 virtual machine's screen, not from a preview.
+`docs/images` also holds images for the docs and this wiki that are not on the README's first screen: `windows-7-drive-` as `source-windows7-`, and `network-steps-` and `network-paired-` under their own names. `client-windows7.png` is the client itself, taken from a Windows 7 virtual machine's screen, not from a preview.
 
 For a visual check of the real window, launch the app and take a single screenshot. Setting `__COMPAT_LAYER=RunAsInvoker` starts it without the UAC prompt, for that only. The conventions for screens are in [docs/gui.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/gui.md#conventions).
 

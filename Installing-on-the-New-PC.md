@@ -39,7 +39,7 @@ The first card has the app's name, with the publisher and version under it, such
 | --- | --- |
 | **Captured from** | The name of the PC the app came from. It only appears when the installer was built with the **User data** option on. |
 | **Installer** | Whether this installer file is [signed](Glossary#signature): "Checking its signature…", then "Not signed: publisher unknown", or "Signed by" and the signer's name. A signature that does not hold up shows a red message instead: "This installer's signature is not valid", with Windows' reason, and "It may have been changed since it was signed." |
-| **Install location** | The folder the app goes into, with **Browse** to pick one. It starts as the folder the app was in on the old PC. From the next release, an app from a 32-bit Windows starts in `Program Files (x86)` instead, where 64-bit Windows keeps a 32-bit app. If that cannot be used here, a hint under it says why. |
+| **Install location** | The folder the app goes into, with **Browse** to pick one. It starts as the folder the app was in on the old PC. An app from a 32-bit Windows starts in `Program Files (x86)` instead, where 64-bit Windows keeps a 32-bit app. If that cannot be used here, a hint under it says why. |
 | **Room needed** | How much room the install needs on that drive, and how much is free, such as "up to 824.0 MB on C: (356.0 GB free)". It counts the package unpacked as well as the app's files. |
 
 The publisher name on the first line comes from the package, so anyone could have written it. The **Installer** row comes from Windows, and is the one to trust.

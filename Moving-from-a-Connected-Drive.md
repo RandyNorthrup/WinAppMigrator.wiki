@@ -1,12 +1,12 @@
 # Moving from a connected drive or a disk image
 
-If the old PC will not start, you can still build an installer from an app on its drive. Take the drive out, connect it to a working PC, and point the app at it. From the next release, you can also point it at a [disk image](Glossary#disk-image) of that drive. This page explains how, what the app does and does not touch, and what happens to an app from Windows 7, Vista, 8, or 8.1.
+If the old PC will not start, you can still build an installer from an app on its drive. Take the drive out, connect it to a working PC, and point the app at it. You can also point it at a [disk image](Glossary#disk-image) of that drive. This page explains how, what the app does and does not touch, and what happens to an app from Windows 7, Vista, 8, or 8.1.
 
-If the old PC still starts, and is on the same network as a PC with Windows 10 or 11, you may not need to take anything out. From the next release, the app can read it over the network instead, through a small program you run on it. See [Moving from a PC over the network](Moving-over-the-Network).
+If the old PC still starts, and is on the same network as a PC with Windows 10 or 11, you may not need to take anything out. The app can read it over the network instead, through a small program you run on it. See [Moving from a PC over the network](Moving-over-the-Network).
 
 ## Before you start
 
-- **If the drive is failing, make a copy of it first.** Reading a failing drive can finish it off. Copy the whole drive to a [disk image](Glossary#disk-image) on a healthy drive, and use the image instead of the drive. From the next release, the app opens a `.vhd` or `.vhdx` image itself: see [Pick a disk image](#pick-a-disk-image). With 0.5.0, mount the image so it has a drive letter, and pick that as a connected drive.
+- **If the drive is failing, make a copy of it first.** Reading a failing drive can finish it off. Copy the whole drive to a [disk image](Glossary#disk-image) on a healthy drive, and use the image instead of the drive. From 0.6.0, the app opens a `.vhd` or `.vhdx` image itself: see [Pick a disk image](#pick-a-disk-image). With 0.5.0, mount the image so it has a drive letter, and pick that as a connected drive.
 - **Connect it to a PC you can afford to lose,** if you do not know who has had that drive. Windows itself reads the drive's registry files when the app loads them, and a drive made on purpose to attack Windows could do so without any fault in this project. The same goes for an image.
 - **Run the app on the working PC.** It needs Windows 10 or 11, and administrator rights, which it asks for when it starts. The drive or image can have an older Windows: see [Apps from Windows 7, Vista, 8, or 8.1](#apps-from-windows-7-vista-8-or-81).
 
@@ -16,13 +16,11 @@ If the old PC still starts, and is on the same network as a PC with Windows 10 o
 2. In the app, under **Scan source**, click **Connected drive…**.
 3. A folder picker opens, titled "Select the connected drive's root (e.g. E:\)". Pick the top of the drive, such as `E:\`, not a folder on it.
 4. The app checks that the drive has a `Windows` folder and a `Users` folder, which a drive with Windows on it has. If it does not, it says the drive "does not look like a Windows system drive (no \Windows and \Users). Pick the root of the drive from the other PC."
-5. The list now shows the apps installed on that drive's Windows. The drive's letter shows beside the buttons, with **Change…** to pick another. From the next release, it shows on a line under them, with which Windows the drive has, such as "E:\ · Windows 7 Professional Service Pack 1, 32-bit". **This PC** goes back to the apps on the working PC.
+5. The list now shows the apps installed on that drive's Windows. The drive shows on a line under the buttons, with which Windows it has, such as "E:\ · Windows 7 Professional Service Pack 1, 32-bit", and **Change…** to pick another. **This PC** goes back to the apps on the working PC.
 
 From here, everything works as in [Building an installer](Building-an-Installer).
 
 ## Pick a disk image
-
-**Next release.** 0.5.0 does not have this yet.
 
 A disk image is a whole drive saved as one file. The app reads an image of another PC's drive just as it reads a connected drive. It takes a `.vhd` or `.vhdx` file, the kinds Windows itself can open. These make one:
 
@@ -57,12 +55,12 @@ If you turn on **User data**, the app reads one account's data from the drive. I
 
 Paths on the drive are read as the old PC called them. So if an app was in `C:\Program Files\Fabrikam Data Sync` on the old PC, and the drive is `E:` here, the installer still offers `C:\Program Files\Fabrikam Data Sync` as the install location on the new PC, not `E:\...`.
 
-From the next release, an app from a 32-bit Windows is the exception. The installer offers `C:\Program Files (x86)\Fabrikam Data Sync` for it, which is where 64-bit Windows keeps a 32-bit app. See [Apps from Windows 7, Vista, 8, or 8.1](#apps-from-windows-7-vista-8-or-81).
+An app from a 32-bit Windows is the exception. The installer offers `C:\Program Files (x86)\Fabrikam Data Sync` for it, which is where 64-bit Windows keeps a 32-bit app. See [Apps from Windows 7, Vista, 8, or 8.1](#apps-from-windows-7-vista-8-or-81).
 
 ## What the app does not touch
 
 - **It does not write to the drive.** To read the drive's registry, the app copies the registry files, which Windows calls [hives](Glossary#hive), into a folder only administrators can open, `%ProgramData%\WinAppMigrator\hives`, and reads the copies. Loading a hive where it is could write to it, which is why it uses copies. The copies are removed afterward, or, if another program is holding them, the next time the app starts. If the app is stopped part-way, it removes what is left the next time it starts.
-- **It does not write to a disk image either** (next release). It opens the image read-only, with no drive letter. Each volume on it is opened on a folder inside `%ProgramData%\WinAppMigrator\images`, which only administrators can open, and that folder is removed when the image is detached. See [Files it keeps on a PC](Files-It-Keeps-on-a-PC).
+- **It does not write to a disk image either.** It opens the image read-only, with no drive letter. Each volume on it is opened on a folder inside `%ProgramData%\WinAppMigrator\images`, which only administrators can open, and that folder is removed when the image is detached. See [Files it keeps on a PC](Files-It-Keeps-on-a-PC).
 - **Windows itself may still write a little.** Like any drive Windows mounts, it can update when files were last opened, and its own records of the drive.
 - **It never follows anything off the drive.** A setting on the drive that names another drive letter, a network path, or a path that starts in the wrong place could lead to the working PC's own files, or to the network. None of those are followed. The build lists what it did not follow.
 - **It never follows a [link](Glossary#link) on the drive.** A link on another PC's drive would lead to the working PC's files once connected here.
@@ -74,12 +72,10 @@ The app runs with administrator rights and reads a drive it has no reason to tru
 - **What was on another drive of the old PC.** Only what is on the connected drive can be read. An app or its data kept on the old PC's `D:` drive, for example, stays behind, and the build says so.
 - **What was reached through a link.** It stays behind, for the reason above.
 - **The apps' state as the old PC last saw it.** The app cannot ask the old PC's Windows anything, so whether a runtime was installed there, for example, is unknown.
-- **Some shortcuts.** A shortcut that an MSI setup made in a special form, with no file path in it, cannot be read without the old Windows' help. It is counted, and left out. From the next release, a shortcut that names its target only with a variable, as Windows 7's own do, is read.
+- **Some shortcuts.** A shortcut that an MSI setup made in a special form, with no file path in it, cannot be read without the old Windows' help. It is counted, and left out. A shortcut that names its target only with a variable, as Windows 7's own do, is read.
 - **Variables only the old PC knew.** A setting that uses a variable, such as `%Fabrikam_Home%`, is read as that PC would read it only for the folders every Windows has. Others match nothing.
 
 ## Apps from Windows 7, Vista, 8, or 8.1
-
-**Next release.** 0.5.0 does not have this yet.
 
 The app itself runs only on Windows 10 or 11. The drive or image it reads, or a PC it reads [over the network](Moving-over-the-Network), can have an older Windows. Installers built from it are made for Windows 10 and 11. Windows 7 keeps apps in the same places Windows 11 does, so they are found the same way.
 

@@ -6,7 +6,7 @@
 
 Versions and tags have **three parts**, as in `v0.5.0`: `vX.Y.Z`. The two four-part tags from before that, `v0.4.2.0` and `v0.4.2.1`, stay as they are.
 
-The version is written in `Cargo.toml` as the workspace `version`, and again in each path dependency under `[workspace.dependencies]`: two in 0.5.0, and four from the next release, which adds `winappmigrator-link` and `winappmigrator-client`. Every crate takes its version from the first.
+The version is written in `Cargo.toml` as the workspace `version`, and again in each path dependency under `[workspace.dependencies]`: two in 0.5.0, and four from 0.6.0, which adds `winappmigrator-link` and `winappmigrator-client`. Every crate takes its version from the first.
 
 ## Cutting a release
 
@@ -22,7 +22,15 @@ To retry a run that failed before publishing, start the workflow by hand from th
 
 ## What the release workflow does
 
-`release.yml` has one job, **Build, sign, and publish Windows x64 release**, on `windows-latest`. Only one release run per tag goes at a time. In order:
+`release.yml` has three jobs, each on `windows-latest`, and each waits for the one before. Only one release run per tag goes at a time.
+
+| Job | Name in GitHub | What it does |
+| --- | --- | --- |
+| `client` | Build the client for Windows 7 and later | Runs `scripts/build-client.ps1`, which builds WinAppMigrator Client for Windows 7 and later, and hands the client on, unsigned, for a day. See [Building and testing](Building-and-Testing#the-client). |
+| `sign-client` | Sign the client | Signs the client with Azure Artifact Signing, and hands it on, signed. It uses the `release` environment, and runs only pinned actions: nothing from the repository or crates.io runs once it can sign, and the client itself is not run. See [why the client may be signed](#why-the-client-may-be-signed). |
+| `release` | Build, sign, and publish Windows x64 release | Everything else, below. |
+
+The `release` job, in order:
 
 | Step | What it checks or does |
 | --- | --- |
@@ -32,16 +40,16 @@ To retry a run that failed before publishing, start the workflow by hand from th
 | Generate third-party license attribution | Installs `cargo-about` and regenerates `THIRD-PARTY-LICENSES.md` from the dependencies really compiled in. This installs a tool from crates.io, so it runs before anything can sign in to Azure. |
 | Build installer stub (release) | `cargo build --locked --release -p winappmigrator-installer` |
 | Check the stub is unsigned | Stops if `Get-AuthenticodeSignature` says the stub is anything but `NotSigned`. |
-| Build the client for Windows 7 and later | *Next release.* Runs `scripts/build-client.ps1`, which builds WinAppMigrator Client for Windows 7 and later. See [Building and testing](Building-and-Testing#building-it). |
-| Build app with embedded stub (release) | Builds the app with `WINAPPMIGRATOR_INSTALLER_STUB` pointing at that stub. From the next release, the app also embeds the client, from where the script left it, and this step fails without it. |
-| Check the app embeds the stub | Stops unless the app holds that stub byte for byte. |
-| Sign in to Azure, and sign the app | Signs `winappmigrator.exe` only, with Azure Artifact Signing. |
-| Check the signature | Stops unless the signature is `Valid`, the signer is `CN=Randy Northrup`, and it has a timestamp. |
+| Take the signed client, and check its signature | Takes the client the `sign-client` job signed, and stops unless its signature is `Valid`, the signer is `CN=Randy Northrup`, and it has a timestamp. It is checked here too, as what this job takes from another. |
+| Build app with embedded stub and client (release) | Builds the app with `WINAPPMIGRATOR_INSTALLER_STUB` pointing at that stub, and `WINAPPMIGRATOR_CLIENT` at the signed client. A release build fails without either. |
+| Check the app embeds the stub, and the signed client | Stops unless the app holds that stub, and that signed client, byte for byte. |
+| Sign in to Azure, and sign the app | Signs `winappmigrator.exe` with Azure Artifact Signing. It is the only file this job signs. |
+| Check the signature | Stops unless the app's signature is `Valid`, the signer is `CN=Randy Northrup`, and it has a timestamp. |
 | Stage release artifacts | Makes the zip, with the app, README, changelog, license, and third-party licenses, and a copy of the app named for the version. Checksums are made last, so they describe the signed files. |
 | Record where the downloads were built | Makes a build-provenance [attestation](Glossary#attestation) for the zip and the exe. |
-| Publish GitHub Release | Publishes the zip, the exe, and `SHA256SUMS.txt`. |
+| Publish GitHub Release | Publishes the zip, the exe, and `SHA256SUMS.txt`. Its notes say the app, and WinAppMigrator Client inside it, are signed. |
 
-The release has three files: `WinAppMigrator-vX.Y.Z.exe`, `WinAppMigrator-vX.Y.Z-windows-x64.zip`, and `SHA256SUMS.txt`. The stub is never published on its own.
+The release has three files: `WinAppMigrator-vX.Y.Z.exe`, `WinAppMigrator-vX.Y.Z-windows-x64.zip`, and `SHA256SUMS.txt`. Neither the stub nor the client is published on its own.
 
 ## Signing
 
@@ -51,11 +59,11 @@ The release has three files: `WinAppMigrator-vX.Y.Z.exe`, `WinAppMigrator-vX.Y.Z
 | --- | --- | --- |
 | `winappmigrator.exe`, the app | Yes, by the release workflow | It is what people download. The UAC prompt shows the publisher. |
 | `winappmigrator-installer.exe`, the stub | **Never** | See below. It is inside the app and never published alone. |
+| `WinAppMigrator Client.exe`, the client | Yes, by the release workflow, before the app is built around it | It runs elevated on the old PC, where the UAC prompt then shows the publisher. It is inside the app and never published alone. See [below](#why-the-client-may-be-signed). |
 | An installer someone builds | Only if they sign it | They are its publisher, not this project. |
 | The loader of a two-file installer | Only if its builder signs it | It is the `.exe` of that installer. Its footer holds the data file's hash, so its signature covers the data file too. |
 | The data file of a two-file installer | No | It is not a program. |
 | The uninstaller an install leaves | Never | It is a bare copy of the stub. |
-| `WinAppMigrator Client.exe`, the client (next release) | No | It is built into the app, so it travels inside the signed app, but the release workflow signs only the app, and the copy the app saves for the old PC is not signed. It is never published on its own. |
 
 ### How release signing works
 
@@ -65,18 +73,18 @@ Signing uses Azure Artifact Signing, with **no stored password or certificate**:
 - That identity may do one thing: sign with one certificate profile.
 - The GitHub environment `release` can be used only from `v*` tags. It holds two values that identify the Azure app and tenant, which do not authenticate anything by themselves.
 
-So only a `v*` tag can reach the signing step. A fork does not have this set up. The exact setup is in [docs/signing.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/signing.md#how-release-signing-is-set-up).
+So only a `v*` tag can reach either signing step. A fork does not have this set up. The exact setup is in [docs/signing.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/signing.md#how-release-signing-is-set-up).
 
-Releases before `v0.5.0` were not signed. `v0.5.0` is the first release this path ran for.
+Releases before `v0.5.0` were not signed. `v0.5.0` is the first release this path ran for, and `v0.6.0` the first whose client it signed.
 
 ### Checking a release
 
 ```powershell
-gh attestation verify .\WinAppMigrator-v0.5.0.exe --repo RandyNorthrup/WinAppMigrator
-(Get-AuthenticodeSignature .\WinAppMigrator-v0.5.0.exe).SignerCertificate.Subject
+gh attestation verify .\WinAppMigrator-v0.6.0.exe --repo RandyNorthrup/WinAppMigrator
+(Get-AuthenticodeSignature .\WinAppMigrator-v0.6.0.exe).SignerCertificate.Subject
 ```
 
-The same `gh attestation verify` works for the zip. See [Getting started](Getting-Started#check-the-download).
+The same `gh attestation verify` works for the zip. See [Getting started](Getting-Started#check-the-download). The client the app saves, `WinAppMigrator Client.exe`, can be checked with `Get-AuthenticodeSignature` the same way. It has no attestation of its own, as it is published only inside the app.
 
 ### The stub is never signed
 
@@ -84,11 +92,25 @@ The stub installs whatever package comes after it, with administrator rights, an
 
 Three independent layers stop that:
 
-1. **The release workflow** fails if the stub carries a signature, signs only the app, and fails unless the app holds that unsigned stub byte for byte.
+1. **The release workflow** fails if the stub carries a signature, signs only the app and the client, and fails unless the app holds that unsigned stub byte for byte.
 2. **Building refuses a signed stub** (`refuse_signed_stub` in `archive.rs`).
 3. **The stub only trusts what a signature would cover.** It reads its package, or the footer that vouches for a data file, from directly before the certificate table, never from inside it, and refuses anything after it. So even a stub signed by mistake could not be abused this way.
 
 The uninstaller an install leaves is cut from the installer, with the package or footer and any certificate table removed, and the certificate table's location and the checksum field in the program's headers cleared. It comes out byte for byte the stub the installer was built from, and Windows reports it as `NotSigned`. The elevated tests check that, for an installer and for a loader given a valid signature from a throwaway certificate. So the uninstaller's UAC prompt says "Unknown publisher". That is the price of the rule. What makes it safe is where the uninstaller is: a folder only administrators can write to.
+
+### Why the client may be signed
+
+What makes a signed stub dangerous is that it runs what its own file carries. WinAppMigrator Client reads nothing from its own file. Whatever someone hid in its certificate table would never be looked at, so it would still only do what the client does. Its signature says the program is this project's, as the app's does.
+
+What a signature does change is that someone could hand out the signed client beside a DLL of their own, for Windows to load into it under this project's name. So, besides what the app and the stub do ([below](#other-protections-in-both-executables)):
+
+- **It imports only DLLs Windows always loads from System32:** `kernel32`, `advapi32`, `ws2_32`, and `ntdll`. That matters on Windows 7, which ignores `/DEPENDENTLOADFLAG`. Its randomness for pairing comes through `RtlGenRandom` in `advapi32`, not `bcrypt.dll`, which is not one of them.
+- **It runs from a folder only an administrator can change.** Windows loads some DLLs only when they are first needed, by name, and looks beside the program first, whatever the program asks. On 32-bit Windows 7, `RtlGenRandom` loads `cryptbase.dll` that way, and a copy planted beside the client was loaded into it. So the client first copies itself into `%ProgramFiles%\WinAppMigrator Client`, before it has done anything that loads a DLL, runs the copy in the same window, and removes it when it stops. Its caretaker removes it after a closed window or a kill, and the next run removes any left.
+- **Every Windows tool it starts, PowerShell, `netsh`, and `cmd`, gets an environment of Windows' own,** not the person's.
+
+This was tried on Windows 7, 32-bit and 64-bit, with Windows' own DLLs planted beside the client: none were loaded, before the copy or after, through pairing and a whole build. A signed client on Windows 7 SP1 without its last updates has not been tried. On such a Windows 7, Windows cannot check a signature of this kind, and its UAC prompt says the publisher is unknown.
+
+The release workflow signs the client in a job of its own, which runs nothing from the repository or crates.io. The job after it checks the client's signature, and that the app carries it byte for byte. See [docs/signing.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/signing.md#why-the-client-may-be-signed).
 
 ### Signing an installer you built
 
@@ -117,4 +139,4 @@ A signed program that runs elevated is a target for loading someone else's code 
 
 See [docs/signing.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/signing.md#other-protections-for-signed-elevated-executables).
 
-From the next release, WinAppMigrator Client also runs elevated, from a USB drive or a shared folder. It too loads the DLLs it imports only from System32 (`/DEPENDENTLOADFLAG:0x800`, which Windows 7 ignores), links the C runtime statically, and runs Windows' tools by full path, with Windows' folder read from the registry.
+WinAppMigrator Client also runs elevated, is signed, and is started from a USB drive or a shared folder. It too loads the DLLs it imports only from System32 (`/DEPENDENTLOADFLAG:0x800`, which Windows 7 ignores), links the C runtime statically, and runs Windows' tools by full path, with Windows' folder read from the registry, and with an environment of Windows' own. What else it does is [above](#why-the-client-may-be-signed).

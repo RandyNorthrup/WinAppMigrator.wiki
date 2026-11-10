@@ -18,13 +18,13 @@ If nothing here helps, see [Getting help](#getting-help) at the end.
 
 - Update the PC's graphics driver.
 - For an installer or an uninstaller, use the command line. See [Command line](Command-Line).
-- The app has no command line. Build on another PC: you can connect the old PC's drive to that one. See [Moving from a connected drive](Moving-from-a-Connected-Drive). From the next release, that PC can also read the old one over the network. See [Moving from a PC over the network](Moving-over-the-Network).
+- The app has no command line. Build on another PC: you can connect the old PC's drive to that one. See [Moving from a connected drive](Moving-from-a-Connected-Drive). That PC can also read the old one over the network. See [Moving from a PC over the network](Moving-over-the-Network).
 
 ## Starting the app
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
-| The UAC prompt says "Unknown publisher" for the app | Version 0.5.0 of the app is signed. An unsigned app is not the release file, or is from before 0.5.0. | Download it again from the [latest release](https://github.com/RandyNorthrup/WinAppMigrator/releases/latest), and [check it](Getting-Started#check-the-download). |
+| The UAC prompt says "Unknown publisher" for the app | From 0.5.0 on, the app is signed. An unsigned app is not the release file, or is from before 0.5.0. | Download it again from the [latest release](https://github.com/RandyNorthrup/WinAppMigrator/releases/latest), and [check it](Getting-Started#check-the-download). |
 | SmartScreen says "Windows protected your PC" | SmartScreen has not seen that file often | Choose **More info**, check the publisher is Randy Northrup, then **Run anyway**. |
 | The label at the top says **Load failed**, and the list says "Could not list applications" | The list of apps could not be read | Click the circular arrow to reload. For a connected drive, check it is still connected. |
 | The app you want is not in the list | It is a Microsoft Store app, a hidden part of another app, or it has no entry in Settings at all, such as a portable app | Store apps cannot be moved. A hidden part may be offered under **Might also be part of it** when you pick the main app. An app with no entry in Settings cannot be picked. |
@@ -44,7 +44,7 @@ If nothing here helps, see [Getting help](#getting-help) at the end.
 
 ### Reading a PC over the network
 
-**Next release.** The full list, including what the client says on the old PC, is in [Moving from a PC over the network](Moving-over-the-Network#if-something-goes-wrong).
+The full list, including what the client says on the old PC, is in [Moving from a PC over the network](Moving-over-the-Network#if-something-goes-wrong).
 
 | What you see | What to do |
 | --- | --- |
@@ -52,7 +52,7 @@ If nothing here helps, see [Getting help](#getting-help) at the end.
 | A name "was not found on the network" | Type the old PC's address instead. |
 | "the old PC could not be reached:" and a reason | Check the client is still running, and that the name or address is right. |
 | "that is not the code the old PC shows. Check it and try again." | Type the code the client shows now. After five wrong codes, it makes a new one. |
-| On the old PC, Windows says the client's publisher is unknown | That is expected: the client is not signed. Choose **Yes** only for a copy you saved from the app yourself. |
+| On the old PC, Windows says the client's publisher is unknown | That is expected only on Windows 7 without its last updates, which cannot check the client's signature. There, choose **Yes** only for a client you saved from the app yourself. Anywhere else, the prompt should name Randy Northrup. If it does not, do not run that copy. |
 | The app cannot read the old PC any more, after a long pause | The client ends a link the app has asked nothing of for 30 minutes. Click **Disconnect**, and pair again. |
 
 ### Looking at the app
@@ -61,7 +61,7 @@ If nothing here helps, see [Getting help](#getting-help) at the end.
 | --- | --- | --- |
 | "This app could not be looked at." and a reason | The look failed. One common reason is an entry with no program to it at all, such as a driver package. | Click **Try again**. If it fails the same way, the entry may not be an app WinAppMigrator can move. |
 | "Stopped. An installer can be built once this app has been looked at." | You clicked **Stop** | Click **Look again**. |
-| The look takes a long time | A large app, a slow or failing drive, or many accounts | If the drive may be failing, click **Stop**, make a [disk image](Glossary#disk-image) of it, and pick that instead, since reading a failing drive can finish it off. From the next release, pick it with **Disk image…**. With 0.5.0, mount it and pick its drive. Otherwise, wait. You can pick another app meanwhile. |
+| The look takes a long time | A large app, a slow or failing drive, or many accounts | If the drive may be failing, click **Stop**, make a [disk image](Glossary#disk-image) of it, and pick that instead, since reading a failing drive can finish it off. From 0.6.0, pick it with **Disk image…**. With 0.5.0, mount it and pick its drive. Otherwise, wait. You can pick another app meanwhile. |
 | A row you want is greyed and ticked | It holds the main program, or what it needs to start | It always goes in. See [the rows you cannot untick](Building-an-Installer#the-groups). |
 | A row says "Left out too:" | Something you unticked took it along | Tick that thing back in, if you want this. |
 | "What is left would not make a package" | What you unticked leaves nothing that can be built | Tick something back in. |

@@ -22,14 +22,14 @@ The examples use a made-up app, Fabrikam Data Sync, as the screenshots do.
 
 ## Where the apps come from
 
-**Scan source** has two buttons in 0.5.0, and four from the next release:
+**Scan source** has four buttons:
 
 - **This PC**: the apps installed on the PC the app is running on. This is where it starts.
-- **Connected drive…**: the apps on a drive taken out of another PC and connected to this one. A folder picker opens, titled "Select the connected drive's root (e.g. E:\)". Pick the top of that drive. The drive letter then shows beside the buttons, with **Change…** to pick another. See [Moving from a connected drive](Moving-from-a-Connected-Drive).
-- **Disk image…** (next release): the apps on a `.vhd` or `.vhdx` [disk image](Glossary#disk-image) of another PC's drive. A file picker opens, titled "Select a disk image of the other PC (.vhd or .vhdx)". The app attaches the image read-only, saying "Attaching the image, read-only…" meanwhile, and detaches it when you pick another source or close the app. See [Pick a disk image](Moving-from-a-Connected-Drive#pick-a-disk-image).
-- **Network PC…** (next release): the apps on another PC on your network, Windows 7 or later, read through [WinAppMigrator Client](Glossary#winappmigrator-client), which you run there. Until that PC is paired, three steps take the place of the list of apps: put the client on the old PC, pick the old PC, and type the code it shows. See [Moving from a PC over the network](Moving-over-the-Network).
+- **Connected drive…**: the apps on a drive taken out of another PC and connected to this one. A folder picker opens, titled "Select the connected drive's root (e.g. E:\)". Pick the top of that drive. It then shows under the buttons, with **Change…** to pick another. See [Moving from a connected drive](Moving-from-a-Connected-Drive).
+- **Disk image…**: the apps on a `.vhd` or `.vhdx` [disk image](Glossary#disk-image) of another PC's drive. A file picker opens, titled "Select a disk image of the other PC (.vhd or .vhdx)". The app attaches the image read-only, saying "Attaching the image, read-only…" meanwhile, and detaches it when you pick another source or close the app. See [Pick a disk image](Moving-from-a-Connected-Drive#pick-a-disk-image).
+- **Network PC…**: the apps on another PC on your network, Windows 7 or later, read through [WinAppMigrator Client](Glossary#winappmigrator-client), which you run there. Until that PC is paired, three steps take the place of the list of apps: put the client on the old PC, pick the old PC, and type the code it shows. See [Moving from a PC over the network](Moving-over-the-Network).
 
-From the next release, a drive or an image shows on a line under the buttons, with which Windows it has, such as "E:\ · Windows 11 Pro, 64-bit", and **Change…**. A long one is cut short, so that **Change…** stays in sight. A PC over the network shows as its name "over the network", with its address, and **Disconnect** in place of **Change…**. For a Windows older than 10, a note under it says what becomes of its apps. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
+A drive or an image shows on a line under the buttons, with which Windows it has, such as "E:\ · Windows 11 Pro, 64-bit", and **Change…**. A long one is cut short, so that **Change…** stays in sight. A PC over the network shows as its name "over the network", with its address, and **Disconnect** in place of **Change…**. For a Windows older than 10, a note under it says what becomes of its apps. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
 
 ## Finding an app
 

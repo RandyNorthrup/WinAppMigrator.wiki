@@ -2,7 +2,7 @@
 
 Installers and uninstallers can run with no window, for scripts, for installing on many PCs, or on a PC without [Direct3D 12](Glossary#direct3d-12). The app itself has no command line: it always opens its window.
 
-Everything on this page is taken from the code at version 0.5.0. The README has the same in [Automating the installer](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/README.md#automating-the-installer).
+Everything on this page is taken from the code at version 0.6.0. The README has the same in [Automating the installer](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/README.md#automating-the-installer).
 
 ## Before you start
 
@@ -20,7 +20,7 @@ Fabrikam_Data_Sync_installer.exe [--target-root <DIR>] [--dry-run | --apply] [--
 
 | Flag | What it does |
 | --- | --- |
-| `--target-root <DIR>` | Where to install, as a full path. Without it, `--apply` and `--dry-run` use where the app was on the old PC, if the same checks the window makes allow that. If they do not, it stops and asks for a `--target-root`. |
+| `--target-root <DIR>` | Where to install, as a full path. Without it, `--apply` and `--dry-run` use where the app was on the old PC, or for an app from a 32-bit Windows, the same folder under `Program Files (x86)`, if the same checks the window makes allow that. If they do not, it stops and asks for a `--target-root`. |
 | `--apply` | Install for real. Without it, nothing is installed: the package is unpacked to a temporary folder, the changes are worked out and printed, and the folder is removed. |
 | `--dry-run` | Preview, said plainly. This is what happens anyway without `--apply`. It cannot be used together with `--apply`. |
 | `--force` | Use a folder that has files in it and no install on record, and replace files, registry values, services, tasks, shortcuts, and environment variables that are already there. See [What `--force` does](#what---force-does). |

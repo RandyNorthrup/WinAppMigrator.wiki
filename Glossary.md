@@ -76,11 +76,11 @@ A piece of a program that other programs can ask Windows to start, by an id. For
 
 ### Connected drive
 
-A drive taken out of another PC and connected to this one, for example with a USB adapter. From the next release, a [disk image](#disk-image) of one can be read the same way. See [Moving from a connected drive or a disk image](Moving-from-a-Connected-Drive).
+A drive taken out of another PC and connected to this one, for example with a USB adapter. A [disk image](#disk-image) of one can be read the same way. See [Moving from a connected drive or a disk image](Moving-from-a-Connected-Drive).
 
 ### Crate
 
-A Rust package: a library or a program. This project has four, and six from the next release.
+A Rust package: a library or a program. This project has six.
 
 ### crates.io
 
@@ -108,11 +108,11 @@ The part of Windows that draws graphics. WinAppMigrator's windows need it. Windo
 
 ### DirectX End-User Runtime
 
-A Microsoft [runtime](#runtime) from June 2010, with files such as `d3dx9_43.dll` and `xinput1_3.dll`, that many games and other apps of the Windows XP and Windows 7 era need. No Windows comes with it. From the next release, an installer installs it for an app that needs it, which takes internet. See [Runtimes](Runtimes#the-directx-end-user-runtime).
+A Microsoft [runtime](#runtime) from June 2010, with files such as `d3dx9_43.dll` and `xinput1_3.dll`, that many games and other apps of the Windows XP and Windows 7 era need. No Windows comes with it. An installer installs it for an app that needs it, which takes internet. See [Runtimes](Runtimes#the-directx-end-user-runtime).
 
 ### Disk image
 
-A copy of a whole drive, saved as a file. Windows can open, or **attach**, a [VHD](#vhd) or VHDX as if it were a drive. It cannot attach a VMware `.vmdk` or a VirtualBox `.vdi`. Sysinternals Disk2vhd makes one of a PC that still runs. From the next release, the app reads a `.vhd` or `.vhdx` with **Disk image…**. See [Pick a disk image](Moving-from-a-Connected-Drive#pick-a-disk-image).
+A copy of a whole drive, saved as a file. Windows can open, or **attach**, a [VHD](#vhd) or VHDX as if it were a drive. It cannot attach a VMware `.vmdk` or a VirtualBox `.vdi`. Sysinternals Disk2vhd makes one of a PC that still runs. The app reads a `.vhd` or `.vhdx` with **Disk image…**. See [Pick a disk image](Moving-from-a-Connected-Drive#pick-a-disk-image).
 
 ### DISM
 
@@ -280,7 +280,7 @@ Two families of Microsoft [runtimes](#runtime) that many apps are written for. .
 
 ### Network share
 
-A folder on another computer, reached over the network, with a path such as `\\server\folder`. WinAppMigrator does not read from or install to one. From the next release, it can save [WinAppMigrator Client](#winappmigrator-client) to one, for the old PC to run it from there.
+A folder on another computer, reached over the network, with a path such as `\\server\folder`. WinAppMigrator does not read from or install to one. It can save [WinAppMigrator Client](#winappmigrator-client) to one, for the old PC to run it from there.
 
 ### NSIS
 
@@ -416,7 +416,7 @@ A Windows safety check that can warn about a downloaded program it has not seen 
 
 ### Snapshot
 
-A copy of a whole drive as it was at one moment, which Windows keeps, and calls a **shadow copy**. Reading from it, nothing is locked or changing. From the next release, [WinAppMigrator Client](#winappmigrator-client) takes one of the old PC's Windows drive when it starts, and removes it when it stops.
+A copy of a whole drive as it was at one moment, which Windows keeps, and calls a **shadow copy**. Reading from it, nothing is locked or changing. [WinAppMigrator Client](#winappmigrator-client) takes one of the old PC's Windows drive when it starts, and removes it when it stops.
 
 ### Software renderer
 
@@ -468,7 +468,7 @@ The program that takes an app back off a PC. For an app installed by WinAppMigra
 
 ### User data
 
-What an app keeps for one person: its settings and history in the registry, and its folders in AppData, Documents, and Saved Games. With the **User data** option, the app's folders in ProgramData and Public Documents come too, and, from the next release, what Windows kept for the app in that person's [VirtualStore](#virtualstore).
+What an app keeps for one person: its settings and history in the registry, and its folders in AppData, Documents, and Saved Games. With the **User data** option, the app's folders in ProgramData and Public Documents come too, and so does what Windows kept for the app in that person's [VirtualStore](#virtualstore).
 
 ### VHD
 
@@ -476,7 +476,7 @@ Virtual hard disk: a file that Windows can open as if it were a drive. It ends i
 
 ### VirtualStore
 
-Where Windows Vista and later keep, in an account's own profile, what an older 32-bit app believed it wrote to its folder under `Program Files`, or to the PC's part of the registry, where only administrators may write. Files go in the account's `AppData\Local\VirtualStore`, and registry values in its own part of the registry, under `Software\Classes\VirtualStore`. Windows gives them back when the app reads, so the app never knows. Apps made for Windows XP often keep their settings there. From the next release, **User data** brings them, and puts them in the app's own folder and registry key. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
+Where Windows Vista and later keep, in an account's own profile, what an older 32-bit app believed it wrote to its folder under `Program Files`, or to the PC's part of the registry, where only administrators may write. Files go in the account's `AppData\Local\VirtualStore`, and registry values in its own part of the registry, under `Software\Classes\VirtualStore`. Windows gives them back when the app reads, so the app never knows. Apps made for Windows XP often keep their settings there. **User data** brings them, and puts them in the app's own folder and registry key. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
 
 ### Visual C++ runtime
 
@@ -488,7 +488,7 @@ The Web Content Accessibility Guidelines. Their AA level sets how much contrast 
 
 ### WinAppMigrator Client
 
-A small program, `WinAppMigrator Client.exe`, coming in the next release, that you run on an old PC with Windows 7 or later, so the app on another PC can read it over the network. It captures nothing and builds nothing: it takes a [snapshot](#snapshot) of the Windows drive, and lets the PC that typed its [pairing code](#pairing-code) read from it, encrypted. The app carries it, and saves it for you. It is not [signed](#signature). See [Moving from a PC over the network](Moving-over-the-Network).
+A small program, `WinAppMigrator Client.exe`, that you run on an old PC with Windows 7 or later, so the app on another PC can read it over the network. It captures nothing and builds nothing: it takes a [snapshot](#snapshot) of the Windows drive, and lets the PC that typed its [pairing code](#pairing-code) read from it, encrypted. The app carries it, and saves it for you. It is [signed](#signature), as the app is. See [Moving from a PC over the network](Moving-over-the-Network).
 
 ### Windows feature
 
@@ -508,7 +508,7 @@ A set of Rust [crates](#crate) built together, sharing one `Cargo.lock` and one 
 
 ### WOW6432Node
 
-The part of the registry where 64-bit Windows keeps 32-bit programs' machine-wide settings, `HKLM\Software\WOW6432Node`. Their files go in `Program Files (x86)`. A 32-bit Windows has neither: a 32-bit app's settings are in `HKLM\Software` itself. From the next release, an app from 32-bit Windows is laid out the 64-bit way for the new PC.
+The part of the registry where 64-bit Windows keeps 32-bit programs' machine-wide settings, `HKLM\Software\WOW6432Node`. Their files go in `Program Files (x86)`. A 32-bit Windows has neither: a 32-bit app's settings are in `HKLM\Software` itself. An app from 32-bit Windows is laid out the 64-bit way for the new PC.
 
 ### x64, x86, Arm64
 
