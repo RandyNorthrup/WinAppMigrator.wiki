@@ -1,8 +1,8 @@
 # Project layout
 
-*For developers.* WinAppMigrator is a Rust workspace of four [crates](Glossary#crate), for Windows only. This page says what each crate is, how they depend on each other, and the rules that keep them apart. [Code map](Code-Map) goes file by file. The project's own rules are in [CONTRIBUTING.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/CONTRIBUTING.md#the-rules-that-shape-this-project).
+*For developers.* WinAppMigrator is a Rust workspace of four [crates](Glossary#crate) in 0.5.0, and six from the next release, for Windows only. This page says what each crate is, how they depend on each other, and the rules that keep them apart. [Code map](Code-Map) goes file by file. The project's own rules are in [CONTRIBUTING.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/CONTRIBUTING.md#the-rules-that-shape-this-project).
 
-## The four crates
+## The crates
 
 | Crate | Builds | What it is |
 | --- | --- | --- |
@@ -10,6 +10,8 @@
 | [`winappmigrator-ui`](https://github.com/RandyNorthrup/WinAppMigrator/tree/main/crates/winappmigrator-ui) | A library | The shared design system and widgets, how every window opens, and process hardening |
 | [`winappmigrator-gui`](https://github.com/RandyNorthrup/WinAppMigrator/tree/main/crates/winappmigrator-gui) | `winappmigrator.exe`, the app | The single screen that builds an installer. Never restores anything. |
 | [`winappmigrator-installer`](https://github.com/RandyNorthrup/WinAppMigrator/tree/main/crates/winappmigrator-installer) | `winappmigrator-installer.exe`, the stub | The program at the front of every installer, and every uninstaller. The only program that calls the restore code. |
+| [`winappmigrator-link`](https://github.com/RandyNorthrup/WinAppMigrator/tree/main/crates/winappmigrator-link) (next release) | A library | The encrypted link between the app and the client: finding clients, pairing by the code, the encrypted channel, what is asked and answered, and which paths may be asked about. Builds for Windows 7 as well as 10 and 11. |
+| [`winappmigrator-client`](https://github.com/RandyNorthrup/WinAppMigrator/tree/main/crates/winappmigrator-client) (next release) | `winappmigrator-client.exe`, which the app saves as `WinAppMigrator Client.exe` | Runs on the PC an app is moving off, Windows 7 or later. Captures nothing: takes a snapshot of the Windows drive, and answers the app's requests to describe, list, and read paths in it, read-only. One 32-bit program, built for Windows 7. |
 
 ```mermaid
 flowchart TD
@@ -18,9 +20,15 @@ flowchart TD
     INST["winappmigrator-installer (the stub)"] --> CORE
     INST --> UI
     GUI -.->|carries the built stub| INST
+    CORE --> LINK["winappmigrator-link"]
+    GUI --> LINK
+    CLIENT["winappmigrator-client"] --> LINK
+    GUI -.->|carries the built client| CLIENT
 ```
 
 The app carries the stub inside itself. Its build script embeds the stub's compiled bytes, so the app is one portable `.exe`, and building an installer means writing the stub, then the package, then a footer. That is why the stub must be built before the app. See [Building and testing](Building-and-Testing#building-it).
+
+From the next release, the app carries the client the same way, built first by `scripts/build-client.ps1`, for a target the rest of the workspace is not built for. Of the project's crates, the client uses only `winappmigrator-link`.
 
 ## The strict split
 
@@ -39,7 +47,7 @@ These are the project's rules, and the layout follows from them.
 
 ## Why the executables are thin
 
-Both executables embed a manifest that demands administrator rights (`requireAdministrator`), in every build. A test harness linked into such an executable could not start from a normal shell. So each executable's `main.rs` only hardens the process and calls into a library, and all their logic, and its tests, live in `lib.rs` and the modules under it. That is also why `cargo test` is never run with `--all-targets`. See [Building and testing](Building-and-Testing#why-not---all-targets).
+Both executables embed a manifest that demands administrator rights (`requireAdministrator`), in every build. A test harness linked into such an executable could not start from a normal shell. So each executable's `main.rs` only hardens the process and calls into a library, and all their logic, and its tests, live in `lib.rs` and the modules under it. That is also why `cargo test` is never run with `--all-targets`. See [Building and testing](Building-and-Testing#why-not---all-targets). The client, from the next release, demands administrator rights too, so its tests are in its library, and its program is never built as a test harness (`test = false`).
 
 ## The two front ends of the stub
 
@@ -60,6 +68,7 @@ Roughly, by stage. [Code map](Code-Map) lists every file.
 | Stage | Main files |
 | --- | --- |
 | Listing apps | `app_inventory.rs`, `profile_survey.rs`, `system_context.rs`, and, from the next release, `disk_image.rs` |
+| Reading another PC over the network (next release) | `remote.rs`, `source_fs.rs` |
 | Scanning | `scan.rs`, `install_source.rs`, `file_discovery.rs`, `product_match.rs`, `near_match.rs`, `registry_scan.rs`, `integration_scan.rs`, and the other `*_scan.rs` files |
 | Choosing | `footprint.rs` |
 | Packaging | `package.rs`, `packer.rs`, `zip_stream.rs`, `archive.rs` |
@@ -69,7 +78,7 @@ Roughly, by stage. [Code map](Code-Map) lists every file.
 Two design points run through all of it:
 
 - **One review.** `restore_review.rs` applies the rules in `restore_policy.rs` to a whole package. The app's screen, the installer's list, the install itself, and verification all go through that same review, so what a person is shown is what happens.
-- **One place for another PC's paths.** `system_context.rs` is the single way scanners read the registry and known folders, whether from this PC, a connected drive, or a disk image, and `VolumeMap` is the one place a path recorded on another PC becomes a path that can be read here.
+- **One place for another PC's paths.** `system_context.rs` is the single way scanners read the registry and known folders, whether from this PC, a connected drive, or a disk image, and `VolumeMap` is the one place a path recorded on another PC becomes a path that can be read here. From the next release, a PC over the network is read the same way: it gets a root of its own, `\\?\WAMLINK-<id>\`, and `source_fs.rs` sends what is read below that root to its client.
 
 ## Other folders
 
@@ -77,7 +86,7 @@ Two design points run through all of it:
 | --- | --- |
 | `docs/` | Discovery, the interface, signing, and the plan with its open issues |
 | `docs/images/` | The README's screenshots, copied from the UI tests' previews |
-| `scripts/` | `sign.ps1`, to sign a finished installer, and `make-icon.ps1`, which makes the window and file icon |
+| `scripts/` | `sign.ps1`, to sign a finished installer, `make-icon.ps1`, which makes the window and file icon, and, from the next release, `build-client.ps1`, which builds the client for Windows 7 and later |
 | `.github/workflows/` | `ci.yml` and `release.yml`. See [CI jobs](CI-Jobs) and [Releases and signing](Releases-and-Signing). |
 | `.github/scripts/` | The PowerShell scripts CI jobs run on fresh machines, the list of real apps they install, and the stand-in for planted code |
 | `.cargo/config.toml` | The `cargo quality` and `cargo typecheck` aliases, and static linking of the C runtime |

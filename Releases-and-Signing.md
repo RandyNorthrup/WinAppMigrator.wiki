@@ -6,11 +6,11 @@
 
 Versions and tags have **three parts**, as in `v0.5.0`: `vX.Y.Z`. The two four-part tags from before that, `v0.4.2.0` and `v0.4.2.1`, stay as they are.
 
-The version is written three times in `Cargo.toml`: the workspace `version`, and the two path dependencies under `[workspace.dependencies]`. Every crate takes its version from the first.
+The version is written in `Cargo.toml` as the workspace `version`, and again in each path dependency under `[workspace.dependencies]`: two in 0.5.0, and three from the next release, which adds `winappmigrator-link`. Every crate takes its version from the first.
 
 ## Cutting a release
 
-1. In `Cargo.toml`, set the workspace `version` and the two path dependencies under `[workspace.dependencies]`. Let `Cargo.lock` follow with a `cargo build`.
+1. In `Cargo.toml`, set the workspace `version` and each path dependency under `[workspace.dependencies]`. Let `Cargo.lock` follow with a `cargo build`.
 2. In `CHANGELOG.md`, turn `## Unreleased` into `## X.Y.Z — YYYY-MM-DD`.
 3. From the repository's root, run `cargo about generate about.hbs -o THIRD-PARTY-LICENSES.md`. A release makes its own for the zip, and this keeps the one in the repository the same.
 4. Run the [checks](Building-and-Testing#the-checks), push `main`, and wait for CI to pass on that commit.
@@ -32,7 +32,8 @@ To retry a run that failed before publishing, start the workflow by hand from th
 | Generate third-party license attribution | Installs `cargo-about` and regenerates `THIRD-PARTY-LICENSES.md` from the dependencies really compiled in. This installs a tool from crates.io, so it runs before anything can sign in to Azure. |
 | Build installer stub (release) | `cargo build --locked --release -p winappmigrator-installer` |
 | Check the stub is unsigned | Stops if `Get-AuthenticodeSignature` says the stub is anything but `NotSigned`. |
-| Build app with embedded stub (release) | Builds the app with `WINAPPMIGRATOR_INSTALLER_STUB` pointing at that stub. |
+| Build the client for Windows 7 and later | *Next release.* Runs `scripts/build-client.ps1`, which builds WinAppMigrator Client for Windows 7 and later. See [Building and testing](Building-and-Testing#building-it). |
+| Build app with embedded stub (release) | Builds the app with `WINAPPMIGRATOR_INSTALLER_STUB` pointing at that stub. From the next release, the app also embeds the client, from where the script left it, and this step fails without it. |
 | Check the app embeds the stub | Stops unless the app holds that stub byte for byte. |
 | Sign in to Azure, and sign the app | Signs `winappmigrator.exe` only, with Azure Artifact Signing. |
 | Check the signature | Stops unless the signature is `Valid`, the signer is `CN=Randy Northrup`, and it has a timestamp. |
@@ -54,6 +55,7 @@ The release has three files: `WinAppMigrator-vX.Y.Z.exe`, `WinAppMigrator-vX.Y.Z
 | The loader of a two-file installer | Only if its builder signs it | It is the `.exe` of that installer. Its footer holds the data file's hash, so its signature covers the data file too. |
 | The data file of a two-file installer | No | It is not a program. |
 | The uninstaller an install leaves | Never | It is a bare copy of the stub. |
+| `WinAppMigrator Client.exe`, the client (next release) | No | It is built into the app, so it travels inside the signed app, but the release workflow signs only the app, and the copy the app saves for the old PC is not signed. It is never published on its own. |
 
 ### How release signing works
 
@@ -114,3 +116,5 @@ A signed program that runs elevated is a target for loading someone else's code 
 - write the embedded stub straight into an installer, never through `%TEMP%`.
 
 See [docs/signing.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/signing.md#other-protections-for-signed-elevated-executables).
+
+From the next release, WinAppMigrator Client also runs elevated, from a USB drive or a shared folder. It too loads the DLLs it imports only from System32 (`/DEPENDENTLOADFLAG:0x800`, which Windows 7 ignores), links the C runtime statically, and runs Windows' tools by full path, with Windows' folder read from the registry.

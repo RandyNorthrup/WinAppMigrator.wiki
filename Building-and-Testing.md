@@ -4,8 +4,8 @@
 
 ## What you need
 
-- **Windows.** The project builds for `x86_64-pc-windows-msvc` only.
-- **Rust through [rustup](https://rustup.rs).** `rust-toolchain.toml` pins Rust 1.99.1, with clippy and rustfmt, and rustup picks it by itself.
+- **Windows.** The project builds for `x86_64-pc-windows-msvc`. From the next release, the client is the one exception: see [The client](#the-client).
+- **Rust through [rustup](https://rustup.rs).** `rust-toolchain.toml` pins Rust 1.99.1, with clippy and rustfmt, and rustup picks it by itself. The client also needs the `rust-src` component, which its script adds.
 - **The Visual Studio C++ build tools,** for the MSVC linker.
 - For the last two checks: `cargo install cargo-audit cargo-deny --locked`.
 
@@ -31,6 +31,26 @@ How the app's build script finds the stub:
 
 The release profile uses link-time optimization, one codegen unit, and stripped symbols. The C runtime is linked statically, set in `.cargo/config.toml`, so an installer can start on a PC that has no Visual C++ runtime, which may be the very runtime it is about to install.
 
+### The client
+
+**Next release.** The app also carries WinAppMigrator Client, which it saves for the old PC. Build it before the app, with the stub:
+
+```powershell
+cargo build --release -p winappmigrator-installer
+scripts/build-client.ps1
+$env:WINAPPMIGRATOR_INSTALLER_STUB = "$PWD\target\release\winappmigrator-installer.exe"
+cargo build --release -p winappmigrator-gui
+```
+
+The client has to run on Windows 7, and Rust's own Windows targets stopped running there at 1.78. So the script builds it for `i686-win7-windows-msvc`, one 32-bit program for every Windows from 7 on. That target needs the standard library built for it (`-Zbuild-std`), which the script lets the pinned compiler do with `RUSTC_BOOTSTRAP=1`, so the client is built by the same compiler as the rest. It also links the C runtime in, since Windows 7 has no Universal C runtime of its own, and builds into `target\win7`.
+
+How the app's build script finds the client:
+
+1. `WINAPPMIGRATOR_CLIENT`, if it names a file;
+2. otherwise `target\win7\i686-win7-windows-msvc\release\winappmigrator-client.exe`.
+
+**A release build of the app with no client fails,** as one with no stub does. A debug build with none embeds nothing, and **Network PC…** then says the build "does not carry the client" when you try to save it.
+
 ## The checks
 
 Every change has to pass these, in this order:
@@ -40,17 +60,20 @@ cargo fmt --check
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace --all-features
 cargo build --release -p winappmigrator-installer
+scripts/build-client.ps1
 cargo build --workspace --release
 cargo audit
 cargo deny check
 ```
+
+`scripts/build-client.ps1` comes with the next release.
 
 | Check | What it proves |
 | --- | --- |
 | `cargo fmt --check` | The code is formatted. |
 | `cargo clippy ... -D warnings` | No lint warnings, in any target. The workspace denies `unwrap`, `expect`, `todo`, `unimplemented`, `dbg!`, unused `must_use` results, and `unsafe` outside `hardening.rs`. Dead code fails it too. |
 | `cargo test --workspace --all-features` | The unit tests, the headless UI tests, the end-to-end test, and `log_has_no_secrets.rs`. The `elevated_*` tests are built and skip. |
-| The two release builds | The stub, then everything, in release. |
+| The release builds | The stub, the client for Windows 7, then everything, in release. |
 | `cargo audit` | No dependency has a known security advisory. |
 | `cargo deny check` | Dependencies meet the policy in `deny.toml`. |
 
@@ -106,8 +129,11 @@ The README's screenshots in `docs/images` are copies of those previews, in both 
 | `footprint-left-out-folder-` | `app-choose-` |
 | `done-` | `app-done-` |
 | `installer-ready-` | `installer-` |
+| `network-found-` (next release) | `network-pair-` |
 
 Each comes as `-dark` and `-light`. They tell one story, of an app built with both options off, so the sample data has to agree with itself.
+
+From the next release, `docs/images` also holds images for the docs and this wiki that are not on the README's first screen: `windows-7-drive-` as `source-windows7-`, and `network-steps-` and `network-paired-` under their own names. `client-windows7.png` is the client itself, taken from a Windows 7 virtual machine's screen, not from a preview.
 
 For a visual check of the real window, launch the app and take a single screenshot. Setting `__COMPAT_LAYER=RunAsInvoker` starts it without the UAC prompt, for that only. The conventions for screens are in [docs/gui.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/gui.md#conventions).
 

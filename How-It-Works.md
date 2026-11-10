@@ -17,7 +17,7 @@ flowchart TD
 
 ## On the old PC: the app
 
-**1. List the apps.** The app reads the same list of installed apps that Windows keeps for Settings. It leaves out entries Windows itself hides, which are parts of other apps, and it does not list Microsoft Store apps. It can read this list from the PC it runs on, or from a drive taken out of another PC, or, from the next release, an image of one. From the next release, that PC can also have an older Windows, such as Windows 7. See [Moving from a connected drive or a disk image](Moving-from-a-Connected-Drive).
+**1. List the apps.** The app reads the same list of installed apps that Windows keeps for Settings. It leaves out entries Windows itself hides, which are parts of other apps, and it does not list Microsoft Store apps. It can read this list from the PC it runs on, or from a drive taken out of another PC, or, from the next release, an image of one. From the next release, that PC can also have an older Windows, such as Windows 7. See [Moving from a connected drive or a disk image](Moving-from-a-Connected-Drive). Also from the next release, it can read an old PC that still runs, over your network, through a small program you run there, WinAppMigrator Client. See [Moving from a PC over the network](Moving-over-the-Network).
 
 **2. Look at one app.** When you click an app, the app looks at it in the background. This is called a [scan](Glossary#scan). It reads:
 
@@ -45,7 +45,7 @@ You get one `.exe`, or for a very big app an `.exe` and a `.wamdata` file. See [
 
 ## Between the PCs
 
-**5. Copy it over.** Use a USB drive, a network folder, or anything else. If there is a `.wamdata` file, copy it too, into the same folder, with the same name. Treat an installer as private. It can hold more than you expect. See [Privacy and security](Privacy-and-Security).
+**5. Copy it over.** Use a USB drive, a network folder, or anything else. If there is a `.wamdata` file, copy it too, into the same folder, with the same name. If you built it on the new PC, reading the old one over the network, it is already there. Treat an installer as private. It can hold more than you expect. See [Privacy and security](Privacy-and-Security).
 
 ## On the new PC: the installer
 
@@ -75,5 +75,7 @@ The two pieces never do each other's job:
 
 - **The app builds, and never installs.** It reads the old PC and writes one installer. It never restores anything, on any PC.
 - **The installer installs, and never builds.** Everything that changes a PC lives in the installer.
+
+WinAppMigrator Client, from the next release, does neither. It only lets the app read the old PC over the network, and builds nothing there.
 
 For how this is laid out in the code, see [Project layout](Project-Layout).

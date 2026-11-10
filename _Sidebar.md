@@ -16,6 +16,7 @@
 **Special cases**
 
 - [Moving from a drive or a disk image](Moving-from-a-Connected-Drive)
+- [Moving from a PC over the network](Moving-over-the-Network)
 - [Big apps](Big-Apps)
 - [Runtimes](Runtimes)
 - [Command line](Command-Line)

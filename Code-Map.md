@@ -2,7 +2,7 @@
 
 *For developers.* Every source file, one line each, grouped by the stage it belongs to. The words come from each file's own `//!` comment where it has one. For how the crates fit together, see [Project layout](Project-Layout). For how discovery works in depth, see [docs/discovery.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/discovery.md), and for the screens, [docs/gui.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/gui.md).
 
-All paths are under `crates/`. What is said here of disk images, VirtualStore, 32-bit Windows, and the DirectX End-User Runtime comes with the next release, not 0.5.0.
+All paths are under `crates/`. What is said here of disk images, VirtualStore, 32-bit Windows, the DirectX End-User Runtime, and another PC over the network comes with the next release, not 0.5.0.
 
 ## winappmigrator-core
 
@@ -14,6 +14,15 @@ All paths are under `crates/`. What is said here of disk images, VirtualStore, 3
 | `profile_survey.rs` | Which accounts on a PC or drive have data for an app, for choosing whose goes in an installer. Loads each account's registry once, when the list is read. |
 | `system_context.rs` | Where a scan reads from: the live PC, or a drive from another PC, whose hives it copies and loads. `VolumeMap` is the one place a path recorded on the other PC becomes one that can be read here. A drive is not trusted. `SourceIdentity` says which Windows a PC or drive has, in words, and whether it is older than 10 or 32-bit. |
 | `disk_image.rs` | *Next release.* A disk image of another PC (`.vhd` or `.vhdx`), attached read-only with no drive letter for as long as it is read, and read as a connected drive. Its volumes are mounted on folders under `%ProgramData%\WinAppMigrator\images`. `sweep_leaked_images` detaches what a run that ended without doing so left attached. |
+
+### Another PC over the network
+
+*Next release.*
+
+| File | What it does |
+| --- | --- |
+| `remote.rs` | Another PC, read through its client. Finds clients by asking each network this PC is on, pairs with one by its code, and gives it a root of its own, `\\?\WAMLINK-<id>\`, that is a `ScanSource::OfflineVolume` like any connected drive. No path of this PC can start with that root, and Windows refuses to open one that does. Each request waits up to two minutes for its answer. |
+| `source_fs.rs` | Reading what a scan and a build read: for a path of this PC or a connected drive, what `std::fs` does; for a path below a paired PC's root, what its client answers. A link there is never followed. So the capture is the one a drive gets, and only what it reads crosses the network. |
 
 ### Scanning
 
@@ -105,11 +114,13 @@ All paths are under `crates/`. What is said here of disk images, VirtualStore, 3
 | `src/main.rs` | Hardens the process, then runs the app. Shows a message if the window cannot open. |
 | `src/lib.rs` | The app's state and its background workers: the list of apps, attaching a disk image, the scan of the selected app, what goes with a choice, how much room a drive has, and the build. |
 | `src/views.rs` | The screen: the header, the scan source with which Windows a drive or image has (and `older_windows_note` for one older than 10), the list of apps, the selected app, the output folder, the build's progress, and the result. |
+| `src/network_view.rs` | *Next release.* **Network PC…**: until a PC is paired, the three steps in place of the list of apps. Saves the client and its note to a USB drive or a folder, asks the network who is there every five seconds, and pairs on a worker thread. |
 | `src/footprint_view.rs` | The part of the screen that says what goes in the installer, before anything is built. |
 | `src/worker.rs` | One job at a time, on a thread of its own, and only ever the newest. |
 | `src/ui_tests.rs` | Drives the real screen with no window. With `WAM_UI_PREVIEW_DIR` set, writes a picture of each state. |
 | `src/ui_tests_footprint.rs` | The screen as it shows what goes in an installer, from a fake scan and the real view code. |
-| `build.rs` | Embeds the elevation manifest, the icon and file details, and the installer stub, and has imported DLLs load only from System32 (`/DEPENDENTLOADFLAG:0x800`). A release build with no stub fails. |
+| `src/ui_tests_network.rs` | *Next release.* The **Network PC…** steps, driven with no window, and a real pairing with the client's own code over this PC's loopback. |
+| `build.rs` | Embeds the elevation manifest, the icon and file details, and the installer stub, and has imported DLLs load only from System32 (`/DEPENDENTLOADFLAG:0x800`). A release build with no stub fails. From the next release, it also embeds the client, from `WINAPPMIGRATOR_CLIENT` or where `scripts/build-client.ps1` builds it, and a release build with no client fails too. |
 
 ## winappmigrator-installer (the stub)
 
@@ -144,6 +155,30 @@ The `elevated_*` tests do nothing unless `GITHUB_ACTIONS=true`, `RUNNER_ENVIRONM
 | `src/window.rs` | How every window opens: fitting the screen, and in the mode chosen in the app or else Windows' own. |
 | `src/hardening.rs` | Restricts where DLLs load from, first thing in both executables. The one place `unsafe` is allowed. |
 | `assets/` | The window and file icon. |
+
+## winappmigrator-link
+
+*Next release.* The encrypted link between the app (the builder) and its client. It builds for Windows 7 as well as 10 and 11, so it uses nothing newer than both have.
+
+| File | What it does |
+| --- | --- |
+| `src/lib.rs` | The ports, TCP 47732 for the link and UDP 47731 for finding clients, the six-digit code length, and the link's errors. |
+| `src/discovery.rs` | How the builder finds clients: a query to each network's broadcast address, answered by each client with its PC's name, Windows, and architecture. Nothing here is secret or trusted: it only says where to connect. |
+| `src/channel.rs` | Pairing by the code with SPAKE2, so the code never crosses the network, then one key each way from HKDF-SHA256, and each message sealed with ChaCha20-Poly1305 with a count as its nonce, so a message changed, replayed, reordered, or sent back is refused. |
+| `src/protocol.rs` | What the builder asks and the client answers: describe a path, list a folder, or read up to 1 MiB of a file. Each message is a JSON header, then for a read, the bytes. |
+| `src/paths.rs` | Which paths may be asked about at all: below the snapshot's root, in ordinary names, and nothing else. The client checks every path, and the builder checks before it asks. |
+
+## winappmigrator-client
+
+*Next release.* WinAppMigrator Client, which the app carries and saves for the PC an app is moving off. One 32-bit program for Windows 7 and later, built by `scripts/build-client.ps1`.
+
+| File | What it does |
+| --- | --- |
+| `src/main.rs` | Takes the snapshot, opens the firewall, shows the code, answers discovery, and pairs and serves one builder at a time. Makes a new code after five wrong ones, ends a link that asks nothing for 30 minutes, and undoes everything when Enter is pressed. |
+| `src/lib.rs` | The client's modules, in a library so their tests run without elevation, and its version. |
+| `src/serve.rs` | Answering a paired builder: describe, list, and read paths below the snapshot's root, never following a link. |
+| `src/system.rs` | What the client does to the PC, and undoes: a shadow copy of the Windows drive, through WMI and PowerShell 2.0, and two Windows Firewall rules, through `netsh`. Each is noted in `%ProgramData%\WinAppMigrator Client\running.txt`, held open while it runs, so that the next run can undo what a run that was killed left, and a run still going is left alone. |
+| `build.rs` | Embeds a manifest that asks for elevation every time, and has imported DLLs load only from System32 (`/DEPENDENTLOADFLAG:0x800`), which Windows 7 ignores. |
 
 ## .github/scripts
 

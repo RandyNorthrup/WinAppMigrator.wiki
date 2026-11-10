@@ -80,7 +80,7 @@ A drive taken out of another PC and connected to this one, for example with a US
 
 ### Crate
 
-A Rust package: a library or a program. This project has four.
+A Rust package: a library or a program. This project has four, and six from the next release.
 
 ### crates.io
 
@@ -280,7 +280,7 @@ Two families of Microsoft [runtimes](#runtime) that many apps are written for. .
 
 ### Network share
 
-A folder on another computer, reached over the network, with a path such as `\\server\folder`. WinAppMigrator does not read from or install to one.
+A folder on another computer, reached over the network, with a path such as `\\server\folder`. WinAppMigrator does not read from or install to one. From the next release, it can save [WinAppMigrator Client](#winappmigrator-client) to one, for the old PC to run it from there.
 
 ### NSIS
 
@@ -306,6 +306,10 @@ Microsoft's cloud storage, built into Windows. It can keep a file online only, w
 
 What an installer carries: the app's files, settings, and runtimes, with a [manifest](#manifest), in one compressed file.
 
+### Pairing code
+
+The six digits [WinAppMigrator Client](#winappmigrator-client) shows on the old PC, which you type into the app to pair the two PCs. The code itself is never sent over the network. After five wrong codes, the client makes a new one. See [Moving from a PC over the network](Moving-over-the-Network).
+
 ### Path variable
 
 The [environment variable](#environment-variable) that lists the folders Windows looks in for a program you name by itself. An installer only ever adds the app's own folders to it.
@@ -313,6 +317,10 @@ The [environment variable](#environment-variable) that lists the folders Windows
 ### Per-user and per-machine
 
 A **per-user** app was installed for one Windows account, usually in that account's folders. A **per-machine** app was installed for everyone on the PC, usually in `C:\Program Files`.
+
+### Port
+
+A numbered door a program listens at for other PCs on the network. A [firewall rule](#firewall-rule) can let a port through, or block it. [WinAppMigrator Client](#winappmigrator-client) uses two: TCP 47732, where the app connects to it, and UDP 47731, where the app asks who is there.
 
 ### PowerShell
 
@@ -406,6 +414,10 @@ A digital seal on a program file that says who made it, and that it has not chan
 
 A Windows safety check that can warn about a downloaded program it has not seen often.
 
+### Snapshot
+
+A copy of a whole drive as it was at one moment, which Windows keeps, and calls a **shadow copy**. Reading from it, nothing is locked or changing. From the next release, [WinAppMigrator Client](#winappmigrator-client) takes one of the old PC's Windows drive when it starts, and removes it when it stops.
+
 ### Software renderer
 
 Drawing a window's graphics with the processor instead of a graphics card. GitHub's test machines have no graphics card, so their windows are drawn this way.
@@ -473,6 +485,10 @@ A Microsoft [runtime](#runtime) that apps written in C or C++ need. There are se
 ### WCAG
 
 The Web Content Accessibility Guidelines. Their AA level sets how much contrast text needs to be easy to read.
+
+### WinAppMigrator Client
+
+A small program, `WinAppMigrator Client.exe`, coming in the next release, that you run on an old PC with Windows 7 or later, so the app on another PC can read it over the network. It captures nothing and builds nothing: it takes a [snapshot](#snapshot) of the Windows drive, and lets the PC that typed its [pairing code](#pairing-code) read from it, encrypted. The app carries it, and saves it for you. It is not [signed](#signature). See [Moving from a PC over the network](Moving-over-the-Network).
 
 ### Windows feature
 

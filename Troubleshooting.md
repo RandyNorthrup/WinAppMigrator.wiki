@@ -18,7 +18,7 @@ If nothing here helps, see [Getting help](#getting-help) at the end.
 
 - Update the PC's graphics driver.
 - For an installer or an uninstaller, use the command line. See [Command line](Command-Line).
-- The app has no command line. Build on another PC: you can connect the old PC's drive to that one. See [Moving from a connected drive](Moving-from-a-Connected-Drive).
+- The app has no command line. Build on another PC: you can connect the old PC's drive to that one. See [Moving from a connected drive](Moving-from-a-Connected-Drive). From the next release, that PC can also read the old one over the network. See [Moving from a PC over the network](Moving-over-the-Network).
 
 ## Starting the app
 
@@ -41,6 +41,19 @@ If nothing here helps, see [Getting help](#getting-help) at the end.
 | An image "could not be attached: Windows already has it attached, and whatever attached it may be writing to it." | It is open somewhere else, for example mounted in File Explorer. Pick its drive under **Connected drive…** instead, or detach it, then pick it again. |
 | An image "has no volume with Windows on it that could be read. A volume encrypted with BitLocker has to be unlocked first." | Check it is an image of the drive Windows was installed on. If it is locked with [BitLocker](Glossary#bitlocker), mount it in Windows yourself, unlock it, and pick its drive under **Connected drive…**. |
 | An image "could not be attached:" and another reason | The reason is Windows' own. Read it, check nothing else is using the image, and try again. |
+
+### Reading a PC over the network
+
+**Next release.** The full list, including what the client says on the old PC, is in [Moving from a PC over the network](Moving-over-the-Network#if-something-goes-wrong).
+
+| What you see | What to do |
+| --- | --- |
+| The old PC is not listed under **2. Pick the old PC** | Check the client is running there and shows a code, and that both PCs are on the same network. Then type its name or address. Across a router, type its address. A firewall other than Windows' own has to let TCP 47732 and UDP 47731 through. |
+| A name "was not found on the network" | Type the old PC's address instead. |
+| "the old PC could not be reached:" and a reason | Check the client is still running, and that the name or address is right. |
+| "that is not the code the old PC shows. Check it and try again." | Type the code the client shows now. After five wrong codes, it makes a new one. |
+| On the old PC, Windows says the client's publisher is unknown | That is expected: the client is not signed. Choose **Yes** only for a copy you saved from the app yourself. |
+| The app cannot read the old PC any more, after a long pause | The client ends a link the app has asked nothing of for 30 minutes. Click **Disconnect**, and pair again. |
 
 ### Looking at the app
 

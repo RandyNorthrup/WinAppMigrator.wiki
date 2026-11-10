@@ -33,7 +33,9 @@ Every job except **Windows quality gates** and **Move between PCs, install** set
 
 ### Windows quality gates
 
-Runs every check a change has to pass: `cargo fmt --check`, `cargo check` and `cargo clippy` with `--all-targets`, `cargo test --workspace --all-features`, `cargo audit`, `cargo deny check`, then a release build of the stub and a release build of everything. It then checks the app holds the stub it just built, byte for byte.
+Runs every check a change has to pass: `cargo fmt --check`, `cargo check` and `cargo clippy` with `--all-targets`, `cargo test --workspace --all-features`, `cargo audit`, `cargo deny check`, then a release build of the stub, a release build of the client for Windows 7 with `scripts/build-client.ps1` (next release), and a release build of everything. It then checks the app holds the stub it just built, byte for byte. Its toolchain has `rust-src` as well, which the client's build needs.
+
+From the next release, its tests include **Network PC…**: the app's real link code pairs with the client's own serving code over the runner's loopback, and reads through it. Nothing there runs the client program itself, takes a snapshot, or opens the firewall.
 
 Here the end-to-end test installs for real, and fails rather than skipping if it cannot.
 
@@ -105,6 +107,7 @@ Downloads the app and a fake app's installers, and opens the app, an installer, 
 
 - run on desktop Windows 10, or desktop Windows 11 on x64;
 - use a real drive from another PC;
+- run WinAppMigrator Client on Windows 7, or pair two PCs over a real network (next release);
 - load a driver, since one that is not signed must never start;
 - sign in, so Run values and Startup shortcuts are checked but not run;
 - click in a real window, or click **Uninstall** in Settings;

@@ -8,8 +8,11 @@ No. WinAppMigrator works from what is installed. That is what it is for.
 **Does the old PC have to work?**
 No. You can take its drive out, connect it to a working PC, and build from there. From the next release, you can also build from a disk image of that drive. See [Moving from a connected drive or a disk image](Moving-from-a-Connected-Drive).
 
+**Can I build from the old PC without taking anything out of it?**
+From the next release, yes, if it still starts, has Windows 7 or later, and is on the same network as a PC with Windows 10 or 11. Choose **Network PC…** in the app, save WinAppMigrator Client to a USB drive or a shared folder, run it on the old PC, and type the code it shows. Only what the build reads crosses the network, encrypted. See [Moving from a PC over the network](Moving-over-the-Network).
+
 **Does it change anything on the old PC?**
-It does not change the app or its settings. It only reads them. It keeps a log, your light or dark choice, and the installers you build, and while reading another account or a connected drive, temporary copies of registry files. While it reads a disk image, it keeps folders the image is opened on. See [Files it keeps on a PC](Files-It-Keeps-on-a-PC). It never writes to a connected drive, or to a disk image.
+It does not change the app or its settings. It only reads them. It keeps a log, your light or dark choice, and the installers you build, and while reading another account or a connected drive, temporary copies of registry files. While it reads a disk image, it keeps folders the image is opened on. See [Files it keeps on a PC](Files-It-Keeps-on-a-PC). It never writes to a connected drive, or to a disk image. Over the network (next release), the client keeps a snapshot of the old PC's drive, two firewall rules, and a record of them there while it runs, and removes them when you stop it.
 
 **Can I move several apps at once?**
 One installer holds one app. Build one for each app.
@@ -39,7 +42,7 @@ Often, yes. The installer checks what each of the app's programs says it needs, 
 From the next release, yes, onto Windows 10 or 11, and off Vista, 8, and 8.1 too. Connect the old PC's drive to a PC with Windows 10 or 11, or pick an image of it, and the app says which Windows it has. It takes care of what was different there: settings Windows kept aside for older apps, apps from 32-bit Windows, and the DirectX 9 runtime. Some things cannot work on Windows 11 at all, such as a 16-bit program. This has been tried by hand from Windows 7 virtual machines onto Windows 11, not in the project's tests. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
 
 **Does it run on Windows 7?**
-No. The app and the installers run on Windows 10 and 11 only. Run the app on a Windows 10 or 11 PC, and have it read the Windows 7 PC's drive, or an image of it. If the Windows 7 PC still runs, Sysinternals Disk2vhd can make that image while it does.
+No. The app and the installers run on Windows 10 and 11 only. Run the app on a Windows 10 or 11 PC, and have it read the Windows 7 PC's drive, or an image of it. If the Windows 7 PC still runs, Sysinternals Disk2vhd can make that image while it does. From the next release, a PC that still runs can also be read over the network: the small WinAppMigrator Client does run on Windows 7. See [Moving from a PC over the network](Moving-over-the-Network).
 
 **Can it read a disk image, such as a `.vhdx`?**
 From the next release, yes: a `.vhd` or `.vhdx`, with **Disk image…**. The app attaches it read-only itself, and detaches it afterward. With 0.5.0, mount the image in Windows so it has a drive letter, and pick that drive with **Connected drive…**. See [Pick a disk image](Moving-from-a-Connected-Drive#pick-a-disk-image).
@@ -60,7 +63,7 @@ The screen shows **Up to**, the most it could be before compressing. It is usual
 Not to build, and not to install, as long as the runtimes the app needs were downloaded into the installer when you built it, and the app does not need .NET Framework 3.5, which Windows may have to download. That download needs internet on the PC you build on. From the next release, an app that needs the DirectX End-User Runtime, as many games from Windows 7's time do, needs internet on the new PC too, because Microsoft's installer for it fetches it from Microsoft. See [Runtimes](Runtimes).
 
 **Does it send anything anywhere?**
-The programs' own code only goes online to download runtimes from Microsoft when you build. On the new PC, winget, Windows turning on .NET Framework 3.5, or Microsoft's DirectX installer may go online for a runtime that is not inside the installer.
+The programs' own code only goes online to download runtimes from Microsoft when you build. Over the network (next release), what the build reads from the old PC goes to the PC that paired with it, on your local network, encrypted, and the old PC needs no internet. On the new PC, winget, Windows turning on .NET Framework 3.5, or Microsoft's DirectX installer may go online for a runtime that is not inside the installer.
 
 ## About the installer
 
@@ -111,7 +114,7 @@ The original of a file the install replaced, kept because you had changed the re
 Nothing. It is open source, under the [MIT license](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/LICENSE).
 
 **Which version does this wiki describe?**
-0.5.0, and two things coming in the next release, which are marked where they come up: reading a disk image, and moving apps off Windows 7, Vista, 8, or 8.1. The repository's documents are the authority. See [Home](Home#which-version-this-describes).
+0.5.0, and three things coming in the next release, which are marked where they come up: reading a disk image, moving apps off Windows 7, Vista, 8, or 8.1, and reading another PC over the network. The repository's documents are the authority. See [Home](Home#which-version-this-describes).
 
 **Where do I report a problem?**
 In [the issues](https://github.com/RandyNorthrup/WinAppMigrator/issues). Never attach an installer. A security problem goes privately, through [GitHub's security advisories](https://github.com/RandyNorthrup/WinAppMigrator/security/advisories/new). See [Troubleshooting](Troubleshooting#getting-help).

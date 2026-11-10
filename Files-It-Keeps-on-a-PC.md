@@ -1,6 +1,6 @@
 # Files it keeps on a PC
 
-This page lists every folder and file the app, an installer, and an uninstaller create, and why. Paths use Windows' usual short forms: `%ProgramData%` is normally `C:\ProgramData`, `%LOCALAPPDATA%` is `C:\Users\You\AppData\Local`, and `%USERPROFILE%` is `C:\Users\You`.
+This page lists every folder and file the app, an installer, an uninstaller, and, from the next release, WinAppMigrator Client create, and why. Paths use Windows' usual short forms: `%ProgramData%` is normally `C:\ProgramData`, `%LOCALAPPDATA%` is `C:\Users\You\AppData\Local`, and `%USERPROFILE%` is `C:\Users\You`.
 
 Most of it lives in one folder, `%ProgramData%\WinAppMigrator`, which only administrators can open. That matters, because what is kept there decides what runs with full rights later, and can hold secrets.
 
@@ -14,10 +14,21 @@ The app needs no install. It does not add itself to Settings, the Start menu, or
 | A log of each run | `%ProgramData%\WinAppMigrator\logs\app-<date>-<time>-<number>.log` | What the app did, for when something goes wrong. Paths and key names only. | Only the last 20 logs, of all kinds, are kept. Each stops growing at 16 MiB. |
 | The installer you built | The output folder, by default `%USERPROFILE%\WinAppMigrator\<app name>` | What you asked for. A big app adds a `.wamdata` file beside it. | Stays until you delete it |
 | The build's working folder | A folder named `.winappmigrator-build-` and some random letters, beside the output folder on the same drive. On a FAT32 or exFAT drive, in Windows' temp folder instead. | Reports, the package's manifest, license files, drivers, and downloaded runtimes, while the installer is being written. Only administrators can open it. | Removed when the build ends, whether it worked, failed, or was cancelled |
-| Copies of registry files | `%ProgramData%\WinAppMigrator\hives` | Made when reading a connected drive, or another account that is not signed in. Reading copies keeps the drive untouched. They can hold secrets. | Removed when the look is done. If the app was stopped part-way, it removes them the next time it starts. |
+| Copies of registry files | `%ProgramData%\WinAppMigrator\hives` | Made when reading a connected drive, another PC over the network (next release), or another account that is not signed in. Reading copies keeps the drive untouched. They can hold secrets. | Removed when the look is done. If the app was stopped part-way, it removes them the next time it starts. |
 | Where a disk image is opened (next release) | A folder named `i-` and some random letters, in `%ProgramData%\WinAppMigrator\images` | Made when reading a [disk image](Glossary#disk-image). Each volume on the image is opened on a folder inside it. It also holds a note of which image it is, and a lock file that says the app is still using it. Only administrators can open it. | Removed when the image is detached, which is when you pick another source or close the app. If the app was stopped part-way, it detaches the image and removes the folder the next time it starts. A restart of Windows detaches the image anyway. |
+| The client, when you save it (next release) | The USB drive or folder you chose under **Network PC…** | `WinAppMigrator Client.exe`, and `WinAppMigrator Client - start here.txt`, which says how to use it. Saving again there replaces them. | Stays until you delete it |
 
 The app also removes, when it starts, a temporary folder older versions left in `%TEMP%`, named `winappmigrator-stub-` and a number.
+
+## WinAppMigrator Client, on the old PC
+
+**Next release.** The client needs no install, and adds nothing to Settings or the Start menu. While it runs, it keeps three things on the old PC. See [Moving from a PC over the network](Moving-over-the-Network).
+
+| What | Where | Why | When it goes |
+| --- | --- | --- | --- |
+| A [snapshot](Glossary#snapshot) of the Windows drive | Where Windows keeps its shadow copies | What the app reads, so that nothing is locked or changing while it does | When you press Enter in the client's window. If the client ended any other way, when it next runs on that PC. |
+| Two Windows Firewall rules, "WinAppMigrator Client (link)" and "WinAppMigrator Client (discovery)" | Windows Firewall | Let the client's own [ports](Glossary#port), TCP 47732 and UDP 47731, through, from the local network only | The same |
+| Its record | `%ProgramData%\WinAppMigrator Client\running.txt` | Names the snapshot, so that it and the rules can be removed even if the client was stopped part-way. Held open while the client runs, which is how a second one knows not to start. | When you press Enter. If the client ended any other way, the next run removes what it names, and starts a new record. The folder it is in stays, empty. |
 
 ## An installer, on the new PC
 

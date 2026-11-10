@@ -1,0 +1,177 @@
+# Moving from a PC over the network
+
+**Next release.** 0.5.0 does not have this yet.
+
+If the old PC still starts, you do not have to take anything out of it. WinAppMigrator, on a PC with Windows 10 or 11, can read the old PC over your network, through a small program you run there, [WinAppMigrator Client](Glossary#winappmigrator-client). The old PC can have Windows 7 or later. This page explains how, what the client does and does not do, and what to do if something goes wrong.
+
+## Which way to use
+
+| Your old PC | Use |
+| --- | --- |
+| Still starts, has Windows 7 or later, and is on the same network as a PC with Windows 10 or 11 | **Network PC…**, on this page |
+| Will not start, or is not on a network | **Connected drive…**: take its drive out and connect it. See [Moving from a connected drive or a disk image](Moving-from-a-Connected-Drive). |
+| Has a drive that may be failing | Make a [disk image](Glossary#disk-image) of it first, and pick that with **Disk image…**. See [Before you start](Moving-from-a-Connected-Drive#before-you-start). |
+| Has Windows 10 or 11, and you will build on it | **This PC**, in the app on the old PC. See [Building an installer](Building-an-Installer). |
+
+Over the network, nothing is unplugged, and no copy of the whole drive is made. Only what the build reads crosses the network: an app's files and settings, never the whole drive. The app runs on the PC you build on, usually the new one, and the installer is written there.
+
+## Before you start
+
+- **On the PC you build on:** WinAppMigrator, on Windows 10 or 11, as for any build. See [Getting started](Getting-Started).
+- **On the old PC:** Windows 7, 8, 10, or 11, 32-bit or 64-bit, and an administrator's account or password, since the client asks for administrator rights. It needs no internet.
+- **Both PCs on the same local network,** such as the same home router. Across a router, you type the old PC's name or address instead of picking it.
+- **A USB drive, or a folder the old PC can reach,** such as a shared folder, to carry the client over.
+
+## Step 1: Put the client on the old PC
+
+In the app, under **Scan source**, click **Network PC…**. Three steps take the place of the list of apps, and the right side says "Pair with the old PC".
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyNorthrup/WinAppMigrator/main/docs/images/network-steps-dark.png">
+    <img alt="Network PC chosen, with three steps in place of the list of apps: save the client to a USB drive or a folder, pick the old PC, which the app is still looking for, and type the code it shows" src="https://raw.githubusercontent.com/RandyNorthrup/WinAppMigrator/main/docs/images/network-steps-light.png" width="860">
+  </picture>
+</p>
+
+Under **1. Put the client on the old PC**:
+
+- **Save to USB drive**, such as "Save to USB drive E:\ (KINGSTON)", saves it to a USB drive that is plugged in. There is one button for each. If you plug one in now, click **Look for USB drives again**.
+- **Save to a folder…** opens a folder picker, titled "Save WinAppMigrator Client in…". Pick a folder the old PC can reach, such as a shared folder on your network.
+
+The app saves two files there: `WinAppMigrator Client.exe`, and `WinAppMigrator Client - start here.txt`, which says what to do on the old PC. A client saved there before is replaced. A green message then says where it went, such as "Saved as E:\WinAppMigrator Client.exe. On the old PC, close the app you are moving, then double-click it and let it make changes. It shows a code."
+
+The client is one small program, the same for Windows 7, 8, 10, and 11, 32-bit or 64-bit. The app carries it, so there is nothing else to download.
+
+## Step 2: Run the client on the old PC
+
+1. **Close the app you are moving.** The client reads a [snapshot](Glossary#snapshot) of the drive, taken when it starts, so closing the app first means its files are as it left them. What changes on the old PC after the client starts is not seen.
+2. **Double-click `WinAppMigrator Client.exe`.** Windows asks whether to let it make changes, and says its publisher is unknown, because the client is not signed. Choose **Yes**. See [How it keeps the old PC safe](#how-it-keeps-the-old-pc-safe).
+3. **Wait for the code.** It says "Taking a snapshot of the Windows drive...", then shows the PC's name, its Windows, and a six-digit [pairing code](Glossary#pairing-code).
+
+Leave its window open until the build is done.
+
+<p align="center">
+  <img alt="WinAppMigrator Client in a console window on Windows 7, showing the PC's name, its Windows, the pairing code, and that the new PC paired, read what it needed, and is done" src="https://raw.githubusercontent.com/RandyNorthrup/WinAppMigrator/main/docs/images/client-windows7.png" width="640">
+</p>
+
+## Step 3: Pick the old PC, and type the code
+
+Back in the app:
+
+1. Under **2. Pick the old PC**, the app looks on your network for PCs running the client, every five seconds, and says "Looking on your network for PCs running the client…" until it finds one. Each is listed with its name, its Windows, and its address, such as "OLD-PC · Windows 7 Professional Service Pack 1 · 192.168.1.20". Pick yours. If only one is found, it is picked for you. If yours is not listed, type its name or address in **Or type its name or address**.
+2. Under **3. Type the code it shows**, type the code into **Pairing code**, and click **Connect**. It is greyed out until a PC is picked or typed in, and the code has six digits. The app says "Pairing…" while it pairs.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyNorthrup/WinAppMigrator/main/docs/images/network-pair-dark.png">
+    <img alt="Network PC: the client saved to a USB drive, two PCs found on the network with their Windows and addresses, the old one picked, and its pairing code typed in" src="https://raw.githubusercontent.com/RandyNorthrup/WinAppMigrator/main/docs/images/network-pair-light.png" width="860">
+  </picture>
+</p>
+
+Once paired, the old PC's apps are listed, as this PC's are. The line under **Scan source** names the PC "over the network", with its address and its Windows, such as "OLD-PC over the network (192.168.1.20) · Windows 7 Professional Service Pack 1, 64-bit". For a Windows older than 10, a note under it says what becomes of its apps, as it does for a drive.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyNorthrup/WinAppMigrator/main/docs/images/network-paired-dark.png">
+    <img alt="Paired with the old PC: the scan source says OLD-PC over the network, Windows 7 Professional Service Pack 1, 64-bit, with Disconnect beside it, a note on what becomes of its apps, and its apps listed" src="https://raw.githubusercontent.com/RandyNorthrup/WinAppMigrator/main/docs/images/network-paired-light.png" width="860">
+  </picture>
+</p>
+
+From here, everything works as in [Building an installer](Building-an-Installer). The rest is as for a [connected drive](Moving-from-a-Connected-Drive): the same rules, the same things left behind, and the same choice of [whose data](Moving-from-a-Connected-Drive#whose-data) goes. An app from Windows 7 is handled as on that page: see [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
+
+**Disconnect**, where a drive has **Change…**, ends the link and goes back to the three steps, to pair with that PC again or another. Picking another source ends it too.
+
+## What the client does, and does not do
+
+The client is a go-between, and nothing more. The app, on the other PC, does all the work of looking at an app and building its installer.
+
+What it does, while it runs:
+
+- **It runs with [administrator rights](Glossary#administrator-rights),** which it asks for when it starts.
+- **It takes a snapshot of the Windows drive,** so nothing it reads is locked or changing while it is read.
+- **It lets its own two [ports](Glossary#port) through Windows Firewall,** TCP 47732 and UDP 47731, from your local network only.
+- **It answers the app looking for it,** with the PC's name, its Windows, and its [architecture](Glossary#architecture).
+- **Once paired, it answers the app's requests** to describe, list, and read files and folders in the snapshot.
+- **It keeps a record** of the snapshot and the firewall rules, in `%ProgramData%\WinAppMigrator Client\running.txt`, so they can be removed even if it is stopped part-way.
+
+What it does not do:
+
+- **It does not capture or build anything.** It only lets the other PC read this one.
+- **It changes nothing else on the old PC.** It does not install itself, and does not touch the apps. It only reads, only inside its snapshot, and never follows a [link](Glossary#link).
+- **It does not send the whole drive.** Only what the build reads crosses the network.
+- **It does not need the internet.**
+
+## What you see on the old PC
+
+The client's window says what is happening, in its own words:
+
+| What it says | What it means |
+| --- | --- |
+| "This PC:", "Windows:", and "Pairing code:" | The code to type in the app, and which PC this is |
+| "Paired with" an address, and "It is reading what it needs..." | The app has paired, and is looking at an app or building |
+| That address "is done", with how many requests it answered | The app closed the link: you clicked **Disconnect**, picked another source, or closed the app |
+| That address "tried a code that is not this one." | A wrong code was tried from that address |
+| "Too many wrong codes. The new pairing code is:" and a code | Five wrong codes were tried, so a new code has replaced the old one |
+| "The link to" an address "ended:" and a reason | The link was lost, or the app asked nothing for 30 minutes. The client keeps running. |
+
+## Stopping it
+
+When the build is done, press Enter in the client's window. It says "Stopping: removing the snapshot and the firewall rules...", removes both, and its record, and stops. Stop it only when you are done, since the app reads from it while it looks at an app and while it builds.
+
+If it ended any other way, for example its window was closed or the PC restarted, the snapshot, the firewall rules, and its record stay. The next time the client runs on that PC, it removes them first. To clean up without using it, run it, then press Enter.
+
+Two more things:
+
+- **If the app asks it nothing for 30 minutes,** the client ends that link. It keeps running, with its snapshot and rules. To read the PC again, click **Disconnect** in the app, and pair again.
+- **Only one client runs on a PC at a time.** A second says "the client is already running on this PC. Use that one, or stop it first."
+
+## How it keeps the old PC safe
+
+- **Only a PC with the code can read anything.** The code is never sent over the network, and what is sent gives anyone listening nothing to work it out from. Anyone else on the network gets one guess each time they connect, and after five wrong guesses the client makes a new code, which it shows. The code is new each time the client runs, unless a script starts it with `--code` and six digits of its own.
+- **What crosses the network is encrypted and checked.** A message changed, replayed, or reordered on the way is refused, and the link ends.
+- **While it runs, anyone on your local network can reach it,** and see the PC's name and its Windows. Only the code stands between them and the PC's files. Run it on a network you know, and stop it when the build is done.
+- **What the old PC says of itself is only shown.** What the app reads from it is treated as a drive from another PC is, with the same rules. See [What the app does not touch](Moving-from-a-Connected-Drive#what-the-app-does-not-touch).
+- **The client is not signed.** Windows says its publisher is unknown when it asks to let it make changes, and nothing but the file itself shows it is the one the app saved. So save it from the app, to a drive or folder only you can write to, and run that copy.
+
+The methods it uses, and the detail, are in [SECURITY.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/SECURITY.md#another-pc-over-the-network). See also [Privacy and security](Privacy-and-Security#another-pc-over-the-network).
+
+## What it cannot do
+
+- **It reads only the old PC's Windows drive,** as a snapshot. An app or its data kept on another of that PC's drives stays behind.
+- **A file only its own account may read is left out.** Its permissions let no one else read it, and the client does not get around that.
+- **Data of an app installed for one account, kept outside that account's profile, stays behind.** Over the network, the app cannot tell which account owns a folder outside a profile.
+- **It finds the old PC only on the same local network.** Across a router, type its address.
+- **A firewall other than Windows' own** has to be told to let the client's ports, TCP 47732 and UDP 47731, through. The client only sets up Windows Firewall.
+- **The client is not signed.**
+
+## What has been tested
+
+Only by hand, away from GitHub's machines. The client was run on Windows 7 SP1 virtual machines, 32-bit and 64-bit, and on Windows 11 25H2. Five apps were built over the network from the 64-bit one, each in a few seconds, with the same files and settings as from that machine's disk image. Three of them, LegacyNotes, RetroBlocks, and Notepad++, were installed and run on Windows 11.
+
+Windows 8 and 10 as the old PC have not been tried, and neither has a real network between two separate PCs: the virtual machines were on a network of their own, inside the PC that built. On GitHub's machines, the tests only pair the app with the client's own code on one machine. See [Requirements and testing](Requirements-and-Testing#network-pc-by-hand).
+
+## If something goes wrong
+
+### In the app
+
+| What you see | What to do |
+| --- | --- |
+| "No USB drive is plugged in." | Plug one in and click **Look for USB drives again**, or click **Save to a folder…** and pick a folder the old PC can reach. |
+| "the client could not be saved in" a folder, with a reason | Pick a folder you can write to, or another drive. |
+| The old PC is not listed under **2. Pick the old PC** | Check the client is running there and shows a code, and that both PCs are on the same network. Then type its name or address. Across a router, type its address. A firewall other than Windows' own has to let TCP 47732 and UDP 47731 through. |
+| A name "was not found on the network" | Type the old PC's address instead. On the old PC, `ipconfig`, in a command prompt, shows it as "IPv4 Address". |
+| "the old PC could not be reached:" and a reason | Check the client is still running, that the name or address is right, and that no other firewall blocks TCP 47732. |
+| "that is not the code the old PC shows. Check it and try again." | Type the code the client shows now. After five wrong codes it makes a new one, and shows it. |
+| The app cannot read the old PC any more, after a long pause | The client ends a link the app has asked nothing of for 30 minutes. Click **Disconnect**, and pair again with the code it shows. |
+
+### On the old PC
+
+| What you see | What to do |
+| --- | --- |
+| Windows asks to let a program from an unknown publisher make changes | That is expected: the client is not signed. Choose **Yes** only for a copy you saved from the app yourself. |
+| Windows asks for an administrator's password | The client needs administrator rights. Give an administrator's password, or sign in as one. |
+| "The client stopped: the client is already running on this PC. Use that one, or stop it first." | Find the other client's window, and use it, or press Enter there to stop it. |
+| "The client stopped:" with "Windows did not make a snapshot of" the drive, or "Windows Firewall would not let the client listen:" | The reason after it is Windows' own. The client has undone what it did. Read the reason, and try again. |
+| "This PC will not show up by itself" | The client could not listen for the app looking for it. On the new PC, type this PC's name or address instead, as it says. |
+
+For anything else, see [Troubleshooting](Troubleshooting#getting-help).

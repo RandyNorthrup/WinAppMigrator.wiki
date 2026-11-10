@@ -13,6 +13,8 @@ This page says what WinAppMigrator needs, and, honestly, how far its testing goe
 | **Internet** | Optional. Used to download [runtimes](Glossary#runtime) to put inside the installer. | Not needed for runtimes inside the installer. Needed for a runtime installed with winget, for the DirectX End-User Runtime, and maybe for .NET Framework 3.5. |
 | **Room** | For the installer and the build's working files. The screen says how much. | For the unpacked package and the app. The window says how much. |
 
+From the next release, reading an old PC over the network needs [WinAppMigrator Client](Glossary#winappmigrator-client) running there. It needs Windows 7, 8, 10, or 11, 32-bit or 64-bit, administrator rights, which it asks for, and the same local network as the PC the app runs on. It needs no internet. See [Moving from a PC over the network](Moving-over-the-Network).
+
 ### Windows versions
 
 Windows 10 and 11 are what WinAppMigrator is for. But the tests on GitHub's machines run on **Windows Server 2022**, **Windows Server 2025**, and **Windows 11 on Arm**. Neither desktop Windows 10 nor desktop Windows 11 on an x64 PC has been run there.
@@ -21,7 +23,7 @@ One thing differs on older Windows: a file named like a device, such as `aux.h`,
 
 An installer also compares the Windows it runs on with the one the app came from. If the new PC's Windows is older, it says so in the list before you install: the app's programs may start, and still rely on something the older Windows does not have.
 
-The PC an app comes from can have an older Windows than 10. From the next release, a drive or an image from Windows 7, Vista, 8, or 8.1 is read as such, and installers built from it are made for Windows 10 and 11. The app itself still runs only on Windows 10 or 11. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
+The PC an app comes from can have an older Windows than 10. From the next release, a drive or an image from Windows 7, Vista, 8, or 8.1 is read as such, and so is a PC with Windows 7 or later read over the network. Installers built from them are made for Windows 10 and 11. The app itself still runs only on Windows 10 or 11. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
 
 ### Processors
 
@@ -57,6 +59,7 @@ Those are small, well-behaved apps on clean machines. This is how far that goes:
 | **A drive from another PC** | A virtual drive ([VHD](Glossary#vhd)) built on the test machine, made to look like another PC's, including hostile on purpose | A real drive from another PC |
 | **A disk image** (next release) | Nothing on GitHub's machines. By hand, `.vhdx` images of Windows 7 virtual machines: see [below](#windows-7-by-hand). | Any image on GitHub's machines. A `.vhd`, and an image made by Disk2vhd or by Windows 7's own backup. |
 | **Windows 7, Vista, 8, and 8.1** (next release) | Nothing on GitHub's machines. By hand, Windows 7 SP1, 32-bit and 64-bit: see [below](#windows-7-by-hand). | Any of it on GitHub's machines. A real Windows 7 PC, rather than a virtual machine. Vista, 8, and 8.1. |
+| **Another PC over the network** (next release) | On GitHub's machines, only the app paired with the client's own code on one machine. By hand, the client on Windows 7 SP1 virtual machines and on Windows 11 25H2: see [below](#network-pc-by-hand). | Windows 8 and 10 as the old PC. A real network between two separate PCs. |
 | **Runtimes** | The x64 Visual C++ 2015 and later, installed for real, on a machine it was first taken off. Every other runtime is downloaded and checked as Microsoft's. | Installing any other runtime. The winget route and the Windows feature route. |
 | **Real windows** | The app, an installer, and an uninstaller opened on test machines that use a software renderer and a 1024x768 screen. Clicking through the screens is only done with no real window. | A real graphics card, display scaling, and more than one monitor |
 | **Uninstalling** | The quiet command an entry in Settings records, `QuietUninstallString`. The windowed uninstaller is only opened. | Clicking **Uninstall** in Settings, or in the uninstaller's window |
@@ -72,6 +75,14 @@ Those are small, well-behaved apps on clean machines. This is how far that goes:
 Two Windows 7 SP1 virtual machines, one 32-bit and one 64-bit, had 7-Zip 9.20, Notepad++, VLC 2.2.8, and two small test apps of the Windows XP era installed. One test app, LegacyNotes, keeps its settings beside itself, so Windows 7 kept them in its [VirtualStore](Glossary#virtualstore). The other, RetroBlocks, uses DirectX 9. Each machine's disk was exported as a `.vhdx`, read with the code behind **Disk image…**, and built into installers that passed their checks.
 
 LegacyNotes, RetroBlocks, and Notepad++ were installed on Windows 11 25H2, run as a person would, and uninstalled. Each started with what it had on Windows 7. 7-Zip and VLC were built but not installed, as that PC has newer ones. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
+
+### Network PC, by hand
+
+**Next release.** This was also run by hand, away from GitHub's machines.
+
+[WinAppMigrator Client](Glossary#winappmigrator-client) was run on the same Windows 7 virtual machines, 32-bit and 64-bit, and on Windows 11 25H2. All five apps were built over the network from the 64-bit machine, each in a few seconds, with the same files and settings as from its disk image. LegacyNotes, RetroBlocks, and Notepad++ from those installers were installed and run on Windows 11, as above.
+
+Windows 8 and 10 as the old PC have not been run, and neither has a real network between two PCs: the virtual machines were on a network of their own, inside the PC that built. See [Moving from a PC over the network](Moving-over-the-Network).
 
 ## Other things worth knowing
 

@@ -2,6 +2,8 @@
 
 If the old PC will not start, you can still build an installer from an app on its drive. Take the drive out, connect it to a working PC, and point the app at it. From the next release, you can also point it at a [disk image](Glossary#disk-image) of that drive. This page explains how, what the app does and does not touch, and what happens to an app from Windows 7, Vista, 8, or 8.1.
 
+If the old PC still starts, and is on the same network as a PC with Windows 10 or 11, you may not need to take anything out. From the next release, the app can read it over the network instead, through a small program you run on it. See [Moving from a PC over the network](Moving-over-the-Network).
+
 ## Before you start
 
 - **If the drive is failing, make a copy of it first.** Reading a failing drive can finish it off. Copy the whole drive to a [disk image](Glossary#disk-image) on a healthy drive, and use the image instead of the drive. From the next release, the app opens a `.vhd` or `.vhdx` image itself: see [Pick a disk image](#pick-a-disk-image). With 0.5.0, mount the image so it has a drive letter, and pick that as a connected drive.
@@ -79,7 +81,16 @@ The app runs with administrator rights and reads a drive it has no reason to tru
 
 **Next release.** 0.5.0 does not have this yet.
 
-The app itself runs only on Windows 10 or 11. The drive or image it reads can have an older Windows, and installers built from it are made for Windows 10 and 11. Windows 7 keeps apps in the same places Windows 11 does, so they are found the same way. What was different on the older Windows is taken care of like this:
+The app itself runs only on Windows 10 or 11. The drive or image it reads, or a PC it reads [over the network](Moving-over-the-Network), can have an older Windows. Installers built from it are made for Windows 10 and 11. Windows 7 keeps apps in the same places Windows 11 does, so they are found the same way.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyNorthrup/WinAppMigrator/main/docs/images/source-windows7-dark.png">
+    <img alt="A connected drive with Windows 7 Professional Service Pack 1, 32-bit, and a note that installers built from it are made for Windows 10 and 11, and that its 32-bit apps go to Program Files (x86)" src="https://raw.githubusercontent.com/RandyNorthrup/WinAppMigrator/main/docs/images/source-windows7-light.png" width="860">
+  </picture>
+</p>
+
+What was different on the older Windows is taken care of like this:
 
 - **Which Windows it is.** Beside the drive or image, the app says which Windows it has, such as "Windows 7 Professional Service Pack 1, 32-bit". For a Windows older than 10, a note under it says what becomes of its apps. (0.5.0 read an older Windows' version wrongly, as 10.0.)
 - **Settings Windows kept aside.** On Windows Vista and later, an older 32-bit app that tried to save its settings in its own folder under `Program Files`, or in the PC's part of the registry, where only administrators may write, was quietly given a place in the account's own profile instead. Windows calls this the [VirtualStore](Glossary#virtualstore), and gives the settings back when the app reads them, so the app never knows. That is where the settings of most apps made for Windows XP are. With **User data** on, they come along, and go into the app's own folder and its own registry key on the new PC, in place of the ones it came with, so the app finds them there. They are not put back in a VirtualStore, because Windows 11 ignores one an installer makes. That was tried on a real Windows 11. A program found there is left out and named, since Windows never puts one there. With **User data** off, these settings stay behind, as other user data does.
