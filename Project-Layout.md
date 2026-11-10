@@ -59,7 +59,7 @@ Roughly, by stage. [Code map](Code-Map) lists every file.
 
 | Stage | Main files |
 | --- | --- |
-| Listing apps | `app_inventory.rs`, `profile_survey.rs`, `system_context.rs` |
+| Listing apps | `app_inventory.rs`, `profile_survey.rs`, `system_context.rs`, and, from the next release, `disk_image.rs` |
 | Scanning | `scan.rs`, `install_source.rs`, `file_discovery.rs`, `product_match.rs`, `near_match.rs`, `registry_scan.rs`, `integration_scan.rs`, and the other `*_scan.rs` files |
 | Choosing | `footprint.rs` |
 | Packaging | `package.rs`, `packer.rs`, `zip_stream.rs`, `archive.rs` |
@@ -69,7 +69,7 @@ Roughly, by stage. [Code map](Code-Map) lists every file.
 Two design points run through all of it:
 
 - **One review.** `restore_review.rs` applies the rules in `restore_policy.rs` to a whole package. The app's screen, the installer's list, the install itself, and verification all go through that same review, so what a person is shown is what happens.
-- **One place for another PC's paths.** `system_context.rs` is the single way scanners read the registry and known folders, whether from this PC or a connected drive, and `VolumeMap` is the one place a path recorded on another PC becomes a path that can be read here.
+- **One place for another PC's paths.** `system_context.rs` is the single way scanners read the registry and known folders, whether from this PC, a connected drive, or a disk image, and `VolumeMap` is the one place a path recorded on another PC becomes a path that can be read here.
 
 ## Other folders
 

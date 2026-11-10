@@ -51,11 +51,22 @@ Please read this before you rely on WinAppMigrator, especially for a one-way mov
 - **If part of it is on a drive that is not connected,** the entry in Settings stays. Connect the drive and uninstall again.
 - **The uninstaller's UAC prompt says "Unknown publisher",** even for an installer you signed, because it must never be signed. See [Privacy and security](Privacy-and-Security#why-the-installer-stub-is-never-signed).
 
-## Connected drives
+## Connected drives and disk images
 
 - **A connected drive only gives what is on it.** Nothing it names off the drive is followed, and no link on it is followed at all. An app or data kept on another of the old PC's drives, or reached through a link, stays behind, and the build says so.
 - **A build cannot check that a drive is what it says.** Build only from a drive you have reason to trust, and read what the screen lists.
-- **The app does not write to a connected drive.** Windows itself can still update when files were last opened, and its own records of the drive.
+- **The app does not write to a connected drive,** nor, from the next release, to a disk image, which it attaches read-only. Windows itself can still update when files were last opened, and its own records of the drive.
+- **A disk image has to be a `.vhd` or `.vhdx`** (next release). Windows cannot attach a VMware or VirtualBox disk, so save it as one of those first. A Hyper-V checkpoint, `.avhdx`, is not read: export the disk instead. An image Windows already has attached is refused, and a volume locked with [BitLocker](Glossary#bitlocker) has to be unlocked first. See [Pick a disk image](Moving-from-a-Connected-Drive#pick-a-disk-image).
+
+## Apps from Windows 7, Vista, 8, and 8.1
+
+**Next release.** 0.5.0 does not have this yet. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
+
+- **Some things from then do not work on Windows 11 at all:** a 16-bit program, a driver signed in a way Windows 11 refuses with Secure Boot or Memory integrity on, and anything that used Windows 7's Sidebar, Media Center, or Internet Explorer itself.
+- **The DirectX End-User Runtime needs internet on the new PC,** for an app that needs it, and stays after the app is uninstalled. See [Runtimes](Runtimes#the-directx-end-user-runtime).
+- **A DLL from the old Windows' own folders that Windows 10 and 11 lack is named, not brought.** It is not the app's. Install whatever provided it.
+- **Installers are made for 64-bit Windows 10 and 11.** An app from 32-bit Windows is laid out as 64-bit Windows keeps a 32-bit app, and installers do not run on 32-bit Windows at all.
+- **It has only been tried by hand,** from Windows 7 virtual machines onto Windows 11, not on GitHub's machines, and not from Vista, 8, or 8.1. See [Requirements and testing](Requirements-and-Testing#what-has-not-been-tested).
 
 ## Accounts and their data
 

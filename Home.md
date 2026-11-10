@@ -12,7 +12,8 @@ WinAppMigrator turns an app that is installed on one Windows PC into a single in
 ## Who it is for
 
 - **Anyone moving to a new PC** who wants an app to come along without hunting for its setup file.
-- **Anyone rescuing an app from a dying PC.** You can take the drive out, connect it to a working PC, and build an installer from the app on that drive. If the drive may be failing, make an image of it first and build from the image, since reading a failing drive can finish it off. A real disk from another PC has not been run in the project's tests. See [Moving from a connected drive](Moving-from-a-Connected-Drive).
+- **Anyone rescuing an app from a dying PC.** You can take the drive out, connect it to a working PC, and build an installer from the app on that drive. If the drive may be failing, make an image of it first and build from the image, since reading a failing drive can finish it off. A real disk from another PC has not been run in the project's tests. See [Moving from a connected drive or a disk image](Moving-from-a-Connected-Drive).
+- **Anyone leaving Windows 7, Vista, 8, or 8.1.** From the next release, an app on such a PC's drive, or on an image of it, can be built into an installer for Windows 10 or 11. The app itself runs on Windows 10 or 11. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
 - **People who look after several PCs** and want to install the same app by script. See [Command line](Command-Line).
 
 You do not need to know how Windows works inside. The app shows you, in plain words, what it found and what it will do, before it does anything.
@@ -23,7 +24,7 @@ It is only for software you are allowed to move. It does not get around licenses
 
 | Piece | Where it runs | What it does |
 | --- | --- | --- |
-| **The app**, `winappmigrator.exe` | The old PC, or any PC with the old PC's drive connected | Lists the installed apps, shows what would go into an installer for the one you pick, and builds that installer. It never installs anything itself. |
+| **The app**, `winappmigrator.exe` | The old PC, or any PC with the old PC's drive connected, or, from the next release, an image of it | Lists the installed apps, shows what would go into an installer for the one you pick, and builds that installer. It never installs anything itself. |
 | **The installer it builds**, such as `Fabrikam_Data_Sync_installer.exe` | The new PC | Shows what it will set up, installs the app, checks every file it wrote, puts back what it changed if something goes wrong, except runtimes, and says if anything could not be, and leaves an uninstaller in Settings. |
 
 Each installer is one [self-extracting installer](Glossary#self-extracting-installer) file. A very big app comes as two files that must stay together. See [Big apps](Big-Apps).
@@ -40,7 +41,10 @@ Before you rely on it, especially for a one-way move off a failing PC, read [Lim
 
 ## Which version this describes
 
-This wiki describes **WinAppMigrator 0.5.0**, the first release whose app is signed. Everything here is meant to match that release.
+This wiki describes **WinAppMigrator 0.5.0**, the first release whose app is signed. Everything here is meant to match that release, except two things that come in the next release, which are marked "next release" where they come up:
+
+- reading a [disk image](Moving-from-a-Connected-Drive#pick-a-disk-image) of another PC's drive, a `.vhd` or `.vhdx`, with **Disk image…**;
+- moving [apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81) to Windows 10 or 11.
 
 The documents in the repository are the authority. This wiki explains them in plainer words and links to them for detail:
 

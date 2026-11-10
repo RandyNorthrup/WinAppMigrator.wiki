@@ -48,7 +48,8 @@ With **User data** on, these come along, for one account:
 - what that account keeps for the app in the registry: settings, recent files, saved sessions, and the like;
 - the app's folders in that account's AppData (Roaming, Local, and LocalLow);
 - the app's folders in ProgramData and Public Documents, which are shared by everyone on the PC;
-- the app's folders in Documents, including `My Games`, and in Saved Games.
+- the app's folders in Documents, including `My Games`, and in Saved Games;
+- from the next release, what Windows kept aside for the app in that account's [VirtualStore](Glossary#virtualstore). It goes into the app's own folder and registry key, in place of what the app came with, so the app finds it there. Apps made for Windows XP often kept their settings this way. A program found there is left out and named.
 
 Files that OneDrive keeps online only are listed but not copied, so a build never downloads them, or fails on them. To bring them, make them available offline in OneDrive before you build. Folders of temporary files, caches, crash dumps, and logs inside data folders are skipped too.
 

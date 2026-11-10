@@ -22,10 +22,13 @@ The examples use a made-up app, Fabrikam Data Sync, as the screenshots do.
 
 ## Where the apps come from
 
-**Scan source** has two buttons:
+**Scan source** has two buttons in 0.5.0, and three from the next release:
 
 - **This PC**: the apps installed on the PC the app is running on. This is where it starts.
 - **Connected drive…**: the apps on a drive taken out of another PC and connected to this one. A folder picker opens, titled "Select the connected drive's root (e.g. E:\)". Pick the top of that drive. The drive letter then shows beside the buttons, with **Change…** to pick another. See [Moving from a connected drive](Moving-from-a-Connected-Drive).
+- **Disk image…** (next release): the apps on a `.vhd` or `.vhdx` [disk image](Glossary#disk-image) of another PC's drive. A file picker opens, titled "Select a disk image of the other PC (.vhd or .vhdx)". The app attaches the image read-only, saying "Attaching the image, read-only…" meanwhile, and detaches it when you pick another source or close the app. See [Pick a disk image](Moving-from-a-Connected-Drive#pick-a-disk-image).
+
+From the next release, a drive or an image shows on a line under the buttons, with which Windows it has, such as "E:\ · Windows 11 Pro, 64-bit", and **Change…**. A long one is cut short, so that **Change…** stays in sight. For a Windows older than 10, a note under it says what becomes of its apps. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
 
 ## Finding an app
 

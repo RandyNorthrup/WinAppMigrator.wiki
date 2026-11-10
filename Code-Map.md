@@ -2,7 +2,7 @@
 
 *For developers.* Every source file, one line each, grouped by the stage it belongs to. The words come from each file's own `//!` comment where it has one. For how the crates fit together, see [Project layout](Project-Layout). For how discovery works in depth, see [docs/discovery.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/discovery.md), and for the screens, [docs/gui.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/gui.md).
 
-All paths are under `crates/`.
+All paths are under `crates/`. What is said here of disk images, VirtualStore, 32-bit Windows, and the DirectX End-User Runtime comes with the next release, not 0.5.0.
 
 ## winappmigrator-core
 
@@ -10,9 +10,10 @@ All paths are under `crates/`.
 
 | File | What it does |
 | --- | --- |
-| `app_inventory.rs` | Reads the Uninstall keys of the machine (64- and 32-bit views) and of an account into the list of installed apps, leaving out hidden entries (`SystemComponent=1`), and guesses each app's main program. |
+| `app_inventory.rs` | Reads the Uninstall keys of the machine (64- and 32-bit views) and of an account into the list of installed apps, leaving out hidden entries (`SystemComponent=1`), and guesses each app's main program. On a drive from 32-bit Windows, which has one view, every app is 32-bit. |
 | `profile_survey.rs` | Which accounts on a PC or drive have data for an app, for choosing whose goes in an installer. Loads each account's registry once, when the list is read. |
-| `system_context.rs` | Where a scan reads from: the live PC, or a drive from another PC, whose hives it copies and loads. `VolumeMap` is the one place a path recorded on the other PC becomes one that can be read here. A drive is not trusted. |
+| `system_context.rs` | Where a scan reads from: the live PC, or a drive from another PC, whose hives it copies and loads. `VolumeMap` is the one place a path recorded on the other PC becomes one that can be read here. A drive is not trusted. `SourceIdentity` says which Windows a PC or drive has, in words, and whether it is older than 10 or 32-bit. |
+| `disk_image.rs` | *Next release.* A disk image of another PC (`.vhd` or `.vhdx`), attached read-only with no drive letter for as long as it is read, and read as a connected drive. Its volumes are mounted on folders under `%ProgramData%\WinAppMigrator\images`. `sweep_leaked_images` detaches what a run that ended without doing so left attached. |
 
 ### Scanning
 
@@ -20,18 +21,18 @@ All paths are under `crates/`.
 | --- | --- |
 | `scan.rs` | Runs a scan of one app from start to finish: folds the install record into discovery, gathers every scanner's findings, and records them in a `ScanReport`. Also detects runtimes from the app's programs. Writes nothing. |
 | `install_source.rs` | Works out how an app was installed, and reads the record that setup kept: the MSI component database, Inno Setup's `unins000.dat`, NSIS's `uninstall.log`, and App Paths. |
-| `file_discovery.rs` | Walks an app's folders, classifies each file (app, per-user data, machine-wide data, driver), and decides where each lands on restore. Holds the checks that keep an install or an uninstall from going through a link. |
+| `file_discovery.rs` | Walks an app's folders, classifies each file (app, per-user data, machine-wide data, driver), and decides where each lands on restore. Holds the checks that keep an install or an uninstall from going through a link. With User data, puts an account's own copies of the app's files, which Windows kept in its VirtualStore, in place of the app's (`put_what_windows_kept_aside_in_place`). |
 | `product_match.rs` | Decides from a folder or key name whether it is an app's, by whole names, never substrings. Also says what is close without being it. |
 | `near_match.rs` | What exact names leave out and may still be the app's, offered for a person to choose from. Never takes anything itself. |
-| `registry_scan.rs` | Captures the app's registry keys and values, those its install record names, Run and App Paths entries, within fixed limits. |
+| `registry_scan.rs` | Captures the app's registry keys and values, those its install record names, Run and App Paths entries, within fixed limits. Lays an app from 32-bit Windows out as 64-bit Windows keeps a 32-bit app's (`where_64_bit_windows_keeps`), and, with User data, puts what Windows kept in an account's VirtualStore in the app's own key (`put_what_windows_kept_aside_in_place`). |
 | `integration_scan.rs` | How an app is tied into Windows beyond its own keys: COM, protocols and file types, shell extensions, firewall rules, fonts, ODBC, event log sources, compatibility settings. An entry is the app's if what it points at is. Certificates are only reported. |
 | `service_scan.rs` | Services and drivers whose program is the app's, with their arguments and `Parameters` key. |
 | `task_scan.rs` | Scheduled tasks that run the app's programs, read from the task files themselves, on either PC. |
-| `shortcut_scan.rs` | The Start menu and Desktop shortcuts of the account being read and of everyone that point at the app. |
+| `shortcut_scan.rs` | The Start menu and Desktop shortcuts of the account being read and of everyone that point at the app, including, on a drive, those that name their target only with a variable, as Windows 7's own do (`read_lnk_written_with_variables`). |
 | `env_scan.rs` | Environment variables whose value holds the app's path, keeping only the app's entries of a list such as `Path`. |
 | `pe_scan.rs` | Reads a program's headers: its architecture, what it imports, its version information, and the oldest Windows it says it can run on. |
-| `dll_resolver.rs` | Resolves the DLLs a program imports, and tells which belong to a Visual C++ runtime. |
-| `runtime_detection.rs` | Which runtimes an app needs, read from the main program and up to 64 others, including which .NET from `runtimeconfig.json` and the assembly's metadata. |
+| `dll_resolver.rs` | Resolves the DLLs a program imports, and tells which belong to a Visual C++ runtime or to the DirectX End-User Runtime (`is_legacy_directx_dll`). From a Windows older than 10, names a DLL found in its Windows folders that this PC's Windows lacks (`dependency_not_in_newer_windows`). |
+| `runtime_detection.rs` | Which runtimes an app needs, read from the main program and up to 64 others, including which .NET from `runtimeconfig.json` and the assembly's metadata, and whether a program needs the DirectX End-User Runtime. |
 | `license_scan.rs` | Finds license files, stores, variables, and registry values, and reports how likely each is tied to the machine. Never decrypts or gets around anything. |
 | `secret_rules.rs` | What looks like a credential, and leaving it out of a package. Pure rules, with false positives pinned by tests. |
 | `account_settings.rs` | What an account keeps for an app in its part of the registry, and leaving it out when User data is off. What Windows looks in for the app, and a value saying where its folder is, go either way. |
@@ -63,7 +64,7 @@ All paths are under `crates/`.
 | --- | --- |
 | `restore_policy.rs` | What a package is allowed to make an elevated process do. Pure functions, each tested with a realistic case on both sides. Also whether an app's programs can run on this PC. |
 | `restore_review.rs` | Applies those rules to a whole package. The installer's list, the install, and verification all work from this one result. Also says why an install location cannot be used. |
-| `restore.rs` | The install: runtimes, files, empty folders, services, drivers, registry, firewall rules, licenses, tasks, shortcuts, environment, and the entry in Settings, each journaled first. Then verifies, and starts what starts by itself. |
+| `restore.rs` | The install: runtimes, files, empty folders, services, drivers, registry, firewall rules, licenses, tasks, shortcuts, environment, and the entry in Settings, each journaled first. Then verifies, and starts what starts by itself. Offers `Program Files (x86)` as the install location of an app from 32-bit Windows (`default_install_location`). |
 | `path_rewrite.rs` | Where a package's paths land on the target, and rewriting text in values, variables, and tasks to match, exactly. |
 | `registry_target.rs` | The one mapping between the registry model and the live registry, shared by restore and verify. |
 | `verify.rs` | Checks a finished installer, and a package as it is unpacked, against the manifest's hashes. After an install it checks what it wrote, from the same review the install used: files by hash, and registry values, services, drivers, firewall rules, variables, tasks, shortcuts, runtimes, and licenses. Writes the verification report. |
@@ -102,8 +103,8 @@ All paths are under `crates/`.
 | File | What it does |
 | --- | --- |
 | `src/main.rs` | Hardens the process, then runs the app. Shows a message if the window cannot open. |
-| `src/lib.rs` | The app's state and its background workers: the list of apps, the scan of the selected app, what goes with a choice, how much room a drive has, and the build. |
-| `src/views.rs` | The screen: the header, the list of apps, the selected app, the output folder, the build's progress, and the result. |
+| `src/lib.rs` | The app's state and its background workers: the list of apps, attaching a disk image, the scan of the selected app, what goes with a choice, how much room a drive has, and the build. |
+| `src/views.rs` | The screen: the header, the scan source with which Windows a drive or image has (and `older_windows_note` for one older than 10), the list of apps, the selected app, the output folder, the build's progress, and the result. |
 | `src/footprint_view.rs` | The part of the screen that says what goes in the installer, before anything is built. |
 | `src/worker.rs` | One job at a time, on a thread of its own, and only ever the newest. |
 | `src/ui_tests.rs` | Drives the real screen with no window. With `WAM_UI_PREVIEW_DIR` set, writes a picture of each state. |

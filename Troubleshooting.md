@@ -32,11 +32,15 @@ If nothing here helps, see [Getting help](#getting-help) at the end.
 
 ## Building
 
-### Picking a drive
+### Picking a drive or a disk image
 
 | What you see | What to do |
 | --- | --- |
 | The drive "does not look like a Windows system drive (no \Windows and \Users). Pick the root of the drive from the other PC." | Pick the top of the drive, such as `E:\`, not a folder on it. Check it is the drive Windows was installed on. |
+| An image "is not a disk image Windows can attach (.vhd or .vhdx)" | Pick a `.vhd` or `.vhdx`. Save a VMware or VirtualBox disk as one of those first. For a Hyper-V checkpoint, `.avhdx`, export the virtual machine's disk. |
+| An image "could not be attached: Windows already has it attached, and whatever attached it may be writing to it." | It is open somewhere else, for example mounted in File Explorer. Pick its drive under **Connected drive…** instead, or detach it, then pick it again. |
+| An image "has no volume with Windows on it that could be read. A volume encrypted with BitLocker has to be unlocked first." | Check it is an image of the drive Windows was installed on. If it is locked with [BitLocker](Glossary#bitlocker), mount it in Windows yourself, unlock it, and pick its drive under **Connected drive…**. |
+| An image "could not be attached:" and another reason | The reason is Windows' own. Read it, check nothing else is using the image, and try again. |
 
 ### Looking at the app
 
@@ -44,7 +48,7 @@ If nothing here helps, see [Getting help](#getting-help) at the end.
 | --- | --- | --- |
 | "This app could not be looked at." and a reason | The look failed. One common reason is an entry with no program to it at all, such as a driver package. | Click **Try again**. If it fails the same way, the entry may not be an app WinAppMigrator can move. |
 | "Stopped. An installer can be built once this app has been looked at." | You clicked **Stop** | Click **Look again**. |
-| The look takes a long time | A large app, a slow or failing drive, or many accounts | If the drive may be failing, click **Stop**, make a [disk image](Glossary#disk-image) of it, mount the image, and pick that instead, since reading a failing drive can finish it off. Otherwise, wait. You can pick another app meanwhile. |
+| The look takes a long time | A large app, a slow or failing drive, or many accounts | If the drive may be failing, click **Stop**, make a [disk image](Glossary#disk-image) of it, and pick that instead, since reading a failing drive can finish it off. From the next release, pick it with **Disk image…**. With 0.5.0, mount it and pick its drive. Otherwise, wait. You can pick another app meanwhile. |
 | A row you want is greyed and ticked | It holds the main program, or what it needs to start | It always goes in. See [the rows you cannot untick](Building-an-Installer#the-groups). |
 | A row says "Left out too:" | Something you unticked took it along | Tick that thing back in, if you want this. |
 | "What is left would not make a package" | What you unticked leaves nothing that can be built | Tick something back in. |
@@ -121,7 +125,7 @@ The hint under the box starts "Enter another folder, such as C:\Program Files\Ap
 | --- | --- |
 | "The install failed, and what it changed was put back." | Read the red messages for why. The PC is as it was, except any runtime it installed. |
 | "The install failed, and not all of what it changed could be put back." | Read what is listed. Close what might be using those files, and run an installer again: it tries again first. |
-| "Could not install" a runtime | The runtime could not be installed, so the install was put back. See [Runtimes](Runtimes#with-no-internet-on-the-new-pc). |
+| "Could not install" a runtime | The runtime could not be installed, so the install was put back. For the DirectX End-User Runtime, the new PC needs internet. See [Runtimes](Runtimes#with-no-internet-on-the-new-pc). |
 | "A dependency needs a reboot to finish. Restart Windows, then launch the app." | Restart, then start the app. |
 | The service "ran as" an account "on the source. Its password is not in the installer, so the service is set up as LocalService." | Open Services, and set the service's account and password, if it does not work as it is. |
 | Some files "go under" the install folder "instead, in a folder named _external" | This PC keeps Documents or Saved Games outside your profile. Move those files to that folder yourself. |
@@ -133,6 +137,7 @@ The hint under the box starts "Enter another folder, such as C:\Program Files\Ap
 | What you see | What to do |
 | --- | --- |
 | The app does not start | Check **Dependencies** for a runtime marked **Install manually**, and install it. Check the warnings in the result. |
+| An app from Windows 7 does not start, and a warning when it was built named a DLL that "Windows 10 and 11 do not come with" | That DLL was put in the old Windows' own folders by something else, so it did not come along. Install whatever provides it, then start the app again. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81). |
 | The app starts as if new | That is expected with an installer built with **User data** off. It also happens when **User data** was unticked at install, because the data then goes under the install folder, and when the installer could not tell who was signed in, which it says. |
 | The app asks to be activated | A license tied to the old PC needs activating again. |
 | The app's own updater thinks it is not installed | Windows Installer has no record of it here. See [Limitations](Limitations). |

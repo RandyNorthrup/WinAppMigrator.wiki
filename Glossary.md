@@ -38,6 +38,10 @@ Microsoft's signing service in its Azure cloud. The release workflow uses it to 
 
 A way of writing any data as plain letters, digits, and the signs `+`, `/`, and `=`. The [last look](#last-look) does not decode it.
 
+### BitLocker
+
+Windows' way of encrypting a whole drive. A drive or [disk image](#disk-image) locked with it cannot be read until it is unlocked.
+
 ### Cargo
 
 Rust's build tool. `cargo build` builds the code, and `cargo test` runs the tests.
@@ -72,7 +76,7 @@ A piece of a program that other programs can ask Windows to start, by an id. For
 
 ### Connected drive
 
-A drive taken out of another PC and connected to this one, for example with a USB adapter. See [Moving from a connected drive](Moving-from-a-Connected-Drive).
+A drive taken out of another PC and connected to this one, for example with a USB adapter. From the next release, a [disk image](#disk-image) of one can be read the same way. See [Moving from a connected drive or a disk image](Moving-from-a-Connected-Drive).
 
 ### Crate
 
@@ -102,9 +106,13 @@ The part of Windows Settings where you choose which app opens each kind of file 
 
 The part of Windows that draws graphics. WinAppMigrator's windows need it. Windows 10 and 11 normally have it, but an old graphics driver or a virtual machine may not.
 
+### DirectX End-User Runtime
+
+A Microsoft [runtime](#runtime) from June 2010, with files such as `d3dx9_43.dll` and `xinput1_3.dll`, that many games and other apps of the Windows XP and Windows 7 era need. No Windows comes with it. From the next release, an installer installs it for an app that needs it, which takes internet. See [Runtimes](Runtimes#the-directx-end-user-runtime).
+
 ### Disk image
 
-A copy of a whole drive, saved as a file. Windows can open some kinds, such as a [VHD](#vhd), as if they were a drive.
+A copy of a whole drive, saved as a file. Windows can open, or **attach**, a [VHD](#vhd) or VHDX as if it were a drive. It cannot attach a VMware `.vmdk` or a VirtualBox `.vdi`. Sysinternals Disk2vhd makes one of a PC that still runs. From the next release, the app reads a `.vhd` or `.vhdx` with **Disk image…**. See [Pick a disk image](Moving-from-a-Connected-Drive#pick-a-disk-image).
 
 ### DISM
 
@@ -448,11 +456,15 @@ The program that takes an app back off a PC. For an app installed by WinAppMigra
 
 ### User data
 
-What an app keeps for one person: its settings and history in the registry, and its folders in AppData, Documents, and Saved Games. With the **User data** option, the app's folders in ProgramData and Public Documents come too.
+What an app keeps for one person: its settings and history in the registry, and its folders in AppData, Documents, and Saved Games. With the **User data** option, the app's folders in ProgramData and Public Documents come too, and, from the next release, what Windows kept for the app in that person's [VirtualStore](#virtualstore).
 
 ### VHD
 
-Virtual hard disk: a file that Windows can open as if it were a drive.
+Virtual hard disk: a file that Windows can open as if it were a drive. It ends in `.vhd`, or `.vhdx` for the newer kind, VHDX. Hyper-V keeps its virtual machines' disks as these. See [disk image](#disk-image).
+
+### VirtualStore
+
+Where Windows Vista and later keep, in an account's own profile, what an older 32-bit app believed it wrote to its folder under `Program Files`, or to the PC's part of the registry, where only administrators may write. Files go in the account's `AppData\Local\VirtualStore`, and registry values in its own part of the registry, under `Software\Classes\VirtualStore`. Windows gives them back when the app reads, so the app never knows. Apps made for Windows XP often keep their settings there. From the next release, **User data** brings them, and puts them in the app's own folder and registry key. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
 
 ### Visual C++ runtime
 
@@ -480,7 +492,7 @@ A set of Rust [crates](#crate) built together, sharing one `Cargo.lock` and one 
 
 ### WOW6432Node
 
-The part of the registry where 64-bit Windows keeps 32-bit programs' machine-wide settings, `HKLM\Software\WOW6432Node`.
+The part of the registry where 64-bit Windows keeps 32-bit programs' machine-wide settings, `HKLM\Software\WOW6432Node`. Their files go in `Program Files (x86)`. A 32-bit Windows has neither: a 32-bit app's settings are in `HKLM\Software` itself. From the next release, an app from 32-bit Windows is laid out the 64-bit way for the new PC.
 
 ### x64, x86, Arm64
 

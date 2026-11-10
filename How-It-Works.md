@@ -17,7 +17,7 @@ flowchart TD
 
 ## On the old PC: the app
 
-**1. List the apps.** The app reads the same list of installed apps that Windows keeps for Settings. It leaves out entries Windows itself hides, which are parts of other apps, and it does not list Microsoft Store apps. It can read this list from the PC it runs on, or from a drive taken out of another PC. See [Moving from a connected drive](Moving-from-a-Connected-Drive).
+**1. List the apps.** The app reads the same list of installed apps that Windows keeps for Settings. It leaves out entries Windows itself hides, which are parts of other apps, and it does not list Microsoft Store apps. It can read this list from the PC it runs on, or from a drive taken out of another PC, or, from the next release, an image of one. From the next release, that PC can also have an older Windows, such as Windows 7. See [Moving from a connected drive or a disk image](Moving-from-a-Connected-Drive).
 
 **2. Look at one app.** When you click an app, the app looks at it in the background. This is called a [scan](Glossary#scan). It reads:
 
