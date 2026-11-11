@@ -18,7 +18,7 @@ A runtime is always included, even if what needed it was in a folder you unticke
 
 ## At build time
 
-When you click **Create installer**, the step "Bundling runtimes and drivers…" downloads each runtime's installer from Microsoft, over HTTPS only, and checks it is signed by Microsoft. If it is, it goes inside the installer.
+When you click **Create Installer**, the step "Bundling runtimes and drivers…" downloads each runtime's installer from Microsoft, over HTTPS only, and checks it is signed by Microsoft. If it is, it goes inside the installer.
 
 This needs internet on the PC you build on. If a download fails, or what came down is not signed by Microsoft, the build still finishes, and the installer will try [winget](Glossary#winget) on the new PC instead, which needs internet there. The done screen's **Warnings** then says so, for example "Could not download" a runtime, and "the installer will try winget on the target." To have it inside, build again while online.
 
@@ -26,16 +26,16 @@ When working out the room a build needs, each runtime it will download is counte
 
 ## On the screen
 
-Before you build, **What it needs to run** lists each runtime and how it will be provided. The installer's **Dependencies** card shows the same. The labels are:
+Before you build, **What It Needs to Run** lists each runtime and how it will be provided. The installer's **Dependencies** card shows the same. The labels are:
 
 | Label | Meaning |
 | --- | --- |
 | **Included** | Inside the installer. It installs without internet, except the DirectX End-User Runtime. (Before you build, this means it will be downloaded and put inside.) |
 | **Installed with winget:** and an id | It is not inside, so the installer uses winget on the new PC. This needs internet there. |
-| **Windows feature: NetFx3** | .NET Framework 3.5, turned on through Windows itself |
+| **Windows Feature: NetFx3** | .NET Framework 3.5, turned on through Windows itself |
 | **Built into Windows** | .NET Framework 4 |
-| **Ships with the app** | The app carries its own copy, so nothing is needed |
-| **Install manually** | There is no installer for it here. Install it yourself before running the app. |
+| **Ships with the App** | The app carries its own copy, so nothing is needed |
+| **Install Manually** | There is no installer for it here. Install it yourself before running the app. |
 
 ## On the new PC
 
@@ -49,7 +49,7 @@ Visual C++ 2005 and 2008, .NET 6 to 10, and the DirectX End-User Runtime have no
 
 If this PC already has a Visual C++ runtime, but an older one than the installer carries, the installer's newer one is installed.
 
-**If a runtime cannot be installed, the install fails,** and everything it did is put back, except any runtime it had already installed. The message says which runtime, why, and where Microsoft offers it. A runtime marked **Install manually** is the exception: the installer has nothing to run for it, so it only notes that.
+**If a runtime cannot be installed, the install fails,** and everything it did is put back, except any runtime it had already installed. The message says which runtime, why, and where Microsoft offers it. A runtime marked **Install Manually** is the exception: the installer has nothing to run for it, so it only notes that.
 
 If a runtime asks for a restart, the result says "A dependency needs a reboot to finish. Restart Windows, then launch the app."
 
@@ -87,7 +87,7 @@ These are named in a warning, and nothing is installed in their place:
 - .NET 5, or any other version of .NET outside 6 to 10;
 - a runtime with no Arm64 build, for an Arm64 app, such as the ASP.NET Core 6 runtime, or the DirectX End-User Runtime.
 
-Other runtimes are detected and listed, but not installed. A Java runtime the app carries with it shows **Ships with the app**. If the app has Java's launcher but not the runtime itself, it shows **Install manually**. Python and Electron apps carry their own, and show **Ships with the app**. Java and Python are only noticed by files in the app's own folders: an app that relies on a Java or Python installed elsewhere on the PC, with none of it in its folders, shows nothing, so install that yourself.
+Other runtimes are detected and listed, but not installed. A Java runtime the app carries with it shows **Ships with the App**. If the app has Java's launcher but not the runtime itself, it shows **Install Manually**. Python and Electron apps carry their own, and show **Ships with the App**. Java and Python are only noticed by files in the app's own folders: an app that relies on a Java or Python installed elsewhere on the PC, with none of it in its folders, shows nothing, so install that yourself.
 
 ## Runtimes stay
 

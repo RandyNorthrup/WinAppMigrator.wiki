@@ -26,9 +26,9 @@ If nothing here helps, see [Getting help](#getting-help) at the end.
 | --- | --- | --- |
 | The UAC prompt says "Unknown publisher" for the app | From 0.5.0 on, the app is signed. An unsigned app is not the release file, or is from before 0.5.0. | Download it again from the [latest release](https://github.com/RandyNorthrup/WinAppMigrator/releases/latest), and [check it](Getting-Started#check-the-download). |
 | SmartScreen says "Windows protected your PC" | SmartScreen has not seen that file often | Choose **More info**, check the publisher is Randy Northrup, then **Run anyway**. |
-| The label at the top says **Load failed**, and the list says "Could not list applications" | The list of apps could not be read | Click the circular arrow to reload. For a connected drive, check it is still connected. |
-| The app you want is not in the list | It is a Microsoft Store app, a hidden part of another app, or it has no entry in Settings at all, such as a portable app | Store apps cannot be moved. A hidden part may be offered under **Might also be part of it** when you pick the main app. An app with no entry in Settings cannot be picked. |
-| "No matching applications" | The search or filter hides everything | Clear the search box, and choose **All**. |
+| The label at the top says **Load Failed**, and the list says "Could not list applications" | The list of apps could not be read | Click the circular arrow to reload. For a connected drive, check it is still connected. |
+| The app you want is not in the list | It is a Microsoft Store app, a hidden part of another app, or it has no entry in Settings at all, such as a portable app | Store apps cannot be moved. A hidden part may be offered under **Might Also Be Part of It** when you pick the main app. An app with no entry in Settings cannot be picked. |
+| "No Matching Applications" | The search or filter hides everything | Clear the search box, and choose **All**. |
 
 ## Building
 
@@ -38,8 +38,8 @@ If nothing here helps, see [Getting help](#getting-help) at the end.
 | --- | --- |
 | The drive "does not look like a Windows system drive (no \Windows and \Users). Pick the root of the drive from the other PC." | Pick the top of the drive, such as `E:\`, not a folder on it. Check it is the drive Windows was installed on. |
 | An image "is not a disk image Windows can attach (.vhd or .vhdx)" | Pick a `.vhd` or `.vhdx`. Save a VMware or VirtualBox disk as one of those first. For a Hyper-V checkpoint, `.avhdx`, export the virtual machine's disk. |
-| An image "could not be attached: Windows already has it attached, and whatever attached it may be writing to it." | It is open somewhere else, for example mounted in File Explorer. Pick its drive under **Connected drive…** instead, or detach it, then pick it again. |
-| An image "has no volume with Windows on it that could be read. A volume encrypted with BitLocker has to be unlocked first." | Check it is an image of the drive Windows was installed on. If it is locked with [BitLocker](Glossary#bitlocker), mount it in Windows yourself, unlock it, and pick its drive under **Connected drive…**. |
+| An image "could not be attached: Windows already has it attached, and whatever attached it may be writing to it." | It is open somewhere else, for example mounted in File Explorer. Pick its drive under **Connected Drive…** instead, or detach it, then pick it again. |
+| An image "has no volume with Windows on it that could be read. A volume encrypted with BitLocker has to be unlocked first." | Check it is an image of the drive Windows was installed on. If it is locked with [BitLocker](Glossary#bitlocker), mount it in Windows yourself, unlock it, and pick its drive under **Connected Drive…**. |
 | An image "could not be attached:" and another reason | The reason is Windows' own. Read it, check nothing else is using the image, and try again. |
 
 ### Reading a PC over the network
@@ -48,7 +48,7 @@ The full list, including what the client says on the old PC, is in [Moving from 
 
 | What you see | What to do |
 | --- | --- |
-| The old PC is not listed under **2. Pick the old PC** | Check the client is running there and shows a code, and that both PCs are on the same network. Then type its name or address. Across a router, type its address. A firewall other than Windows' own has to let TCP 47732 and UDP 47731 through. |
+| The old PC is not listed under **2. Pick the Old PC** | Check the client is running there and shows a code, and that both PCs are on the same network. Then type its name or address. Across a router, type its address. A firewall other than Windows' own has to let TCP 47732 and UDP 47731 through. |
 | A name "was not found on the network" | Type the old PC's address instead. |
 | "the old PC could not be reached:" and a reason | Check the client is still running, and that the name or address is right. |
 | "that is not the code the old PC shows. Check it and try again." | Type the code the client shows now. After five wrong codes, it makes a new one. |
@@ -59,20 +59,20 @@ The full list, including what the client says on the old PC, is in [Moving from 
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
-| "This app could not be looked at." and a reason | The look failed. One common reason is an entry with no program to it at all, such as a driver package. | Click **Try again**. If it fails the same way, the entry may not be an app WinAppMigrator can move. |
-| "Stopped. An installer can be built once this app has been looked at." | You clicked **Stop** | Click **Look again**. |
-| The look takes a long time | A large app, a slow or failing drive, or many accounts | If the drive may be failing, click **Stop**, make a [disk image](Glossary#disk-image) of it, and pick that instead, since reading a failing drive can finish it off. From 0.6.0, pick it with **Disk image…**. With 0.5.0, mount it and pick its drive. Otherwise, wait. You can pick another app meanwhile. |
+| "This app could not be looked at." and a reason | The look failed. One common reason is an entry with no program to it at all, such as a driver package. | Click **Try Again**. If it fails the same way, the entry may not be an app WinAppMigrator can move. |
+| "Stopped. An installer can be built once this app has been looked at." | You clicked **Stop** | Click **Look Again**. |
+| The look takes a long time | A large app, a slow or failing drive, or many accounts | If the drive may be failing, click **Stop**, make a [disk image](Glossary#disk-image) of it, and pick that instead, since reading a failing drive can finish it off. From 0.6.0, pick it with **Disk Image…**. With 0.5.0, mount it and pick its drive. Otherwise, wait. You can pick another app meanwhile. |
 | A row you want is greyed and ticked | It holds the main program, or what it needs to start | It always goes in. See [the rows you cannot untick](Building-an-Installer#the-groups). |
 | A row says "Left out too:" | Something you unticked took it along | Tick that thing back in, if you want this. |
 | "What is left would not make a package" | What you unticked leaves nothing that can be built | Tick something back in. |
-| "License data in what you left out still goes in" | Licenses follow the **License and activation data** option only | Untick that option if you want them out. |
+| "License data in what you left out still goes in" | Licenses follow the **License and Activation Data** option only | Untick that option if you want them out. |
 
 ### Create installer stays greyed out
 
 It waits until all of these are true:
 
 - the look at the app has finished, for the options as they are now ("Working out what goes with that…" means it is still working out what your last untick takes along);
-- the **Output folder** is a full path, such as `D:\Installers` ("Enter a full folder path, such as D:\Installers.");
+- the **Output Folder** is a full path, such as `D:\Installers` ("Enter a full folder path, such as D:\Installers.");
 - there is room on that drive.
 
 ### Room
@@ -87,14 +87,14 @@ It waits until all of these are true:
 
 | What you see | What to do |
 | --- | --- |
-| "Installer built, but" some files "were gone since the app was looked at" | Click **Look again**, then **Create installer again**, if those files matter. |
+| "Installer built, but" some files "were gone since the app was looked at" | Click **Look Again**, then **Create Installer Again**, if those files matter. |
 | "Installer built, but" some files "could not be captured, usually because they were locked or unreadable." | Close the app, and anything else using its files, then build again. **Warnings** lists which files. |
 | "Installer built, and it still says something of who it came from." | Read the amber messages under it. See [the last look](Building-an-Installer#the-last-look). |
 | **Warnings** says "Could not download" a runtime, and "the installer will try winget on the target." | That runtime is not inside the installer, so the new PC will need internet for it. Build again while online. See [Runtimes](Runtimes#at-build-time). |
 | "Do not use this installer: it failed its hash check." | Do not use it. Build again. If it happens again, the drive may be failing. |
 | "The installer was written, but its hash check could not run" | Do not use it. Build again. |
 | "Build cancelled. No installer was written." | You clicked **Cancel**. |
-| "The installer could not be built." and a reason | Read the reason. **Copy error** copies it, and **Log** shows where the log is. |
+| "The installer could not be built." and a reason | Read the reason. **Copy Error** copies it, and **Log** shows where the log is. |
 | "Could not create the output folder" | Choose a folder you can write to. |
 | "Could not create a protected staging folder, so nothing was built" | The build could not make its private working folder beside the output folder, or in Windows' temp folder. Choose an output folder on another drive. |
 | "The build stopped unexpectedly" | Something went wrong that nothing expected. "If it left an installer in the output folder, do not use it." Please [report it](#getting-help). |
@@ -129,7 +129,7 @@ The hint under the box starts "Enter another folder, such as C:\Program Files\Ap
 | "another install or uninstall is running. Wait for it to finish, then try again" | Only one runs at a time | Wait, then try again. |
 | A file "has a name that this version of Windows opens as a device and not as a file" | The app has a file named like `aux.h`, which Windows before Windows 11 cannot hold | Install on Windows 11. |
 | "Could not create a staging folder" | There is nowhere private, with room, to unpack the package | Free up space on the install location's drive or the system drive. |
-| A data folder such as `%AppData%` is said to be a link | The installer will not write through a [link](Glossary#link) | Untick **User data** and **License**, and install without them. |
+| A data folder such as `%AppData%` is said to be a link | The installer will not write through a [link](Glossary#link) | Untick **User Data** and **License**, and install without them. |
 | "This PC's ProgramData folder could not be found, so the install could not be undone." | Windows' own record of where ProgramData is could not be read | The installer will not install without somewhere safe to keep its record. |
 
 ### The result
@@ -143,15 +143,15 @@ The hint under the box starts "Enter another folder, such as C:\Program Files\Ap
 | The service "ran as" an account "on the source. Its password is not in the installer, so the service is set up as LocalService." | Open Services, and set the service's account and password, if it does not work as it is. |
 | Some files "go under" the install folder "instead, in a folder named _external" | This PC keeps Documents or Saved Games outside your profile. Move those files to that folder yourself. |
 | Something is "left out", with a reason | The rules refused it, or it already belongs to another app here. The rest is installed. If the app needs it, see the reason. |
-| **Package hashes INVALID** or **Installed files INVALID** | Something did not match. Copy the installer again, and try once more. |
+| **Package Hashes INVALID** or **Installed Files INVALID** | Something did not match. Copy the installer again, and try once more. |
 
 ### After installing
 
 | What you see | What to do |
 | --- | --- |
-| The app does not start | Check **Dependencies** for a runtime marked **Install manually**, and install it. Check the warnings in the result. |
+| The app does not start | Check **Dependencies** for a runtime marked **Install Manually**, and install it. Check the warnings in the result. |
 | An app from Windows 7 does not start, and a warning when it was built named a DLL that "Windows 10 and 11 do not come with" | That DLL was put in the old Windows' own folders by something else, so it did not come along. Install whatever provides it, then start the app again. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81). |
-| The app starts as if new | That is expected with an installer built with **User data** off. It also happens when **User data** was unticked at install, because the data then goes under the install folder, and when the installer could not tell who was signed in, which it says. |
+| The app starts as if new | That is expected with an installer built with **User Data** off. It also happens when **User Data** was unticked at install, because the data then goes under the install folder, and when the installer could not tell who was signed in, which it says. |
 | The app asks to be activated | A license tied to the old PC needs activating again. |
 | The app's own updater thinks it is not installed | Windows Installer has no record of it here. See [Limitations](Limitations). |
 | A file type or link type does not open with the app | Another app already owned it here, so it was left alone. Choose the app in Settings, under Default apps. |
@@ -181,6 +181,6 @@ The hint under the box starts "Enter another folder, such as C:\Program Files\Ap
 ## Getting help
 
 1. Find the [log](Glossary#log). Its path is shown as **Log** on a failure, or printed as `Log:` from a command line. Logs are in `%ProgramData%\WinAppMigrator\logs`. They hold paths and key names, and never what a setting, license file, or environment variable holds. They can still hold your folder names, so read one before you share it.
-2. [Open an issue](https://github.com/RandyNorthrup/WinAppMigrator/issues) with the version, what you did, and what the screen said. **Copy error** on the app's done screen copies the message.
+2. [Open an issue](https://github.com/RandyNorthrup/WinAppMigrator/issues) with the version, what you did, and what the screen said. **Copy Error** on the app's done screen copies the message.
 3. **Never attach an installer to an issue.** It can hold private data.
 4. For a security problem, report it privately instead, through [GitHub's security advisories](https://github.com/RandyNorthrup/WinAppMigrator/security/advisories/new).

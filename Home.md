@@ -47,7 +47,7 @@ Before you rely on it, especially for a one-way move off a failing PC, read [Lim
 
 This wiki describes **WinAppMigrator 0.6.0**. Three things in it are new in 0.6.0, and 0.5.0 does not have them:
 
-- reading a [disk image](Moving-from-a-Connected-Drive#pick-a-disk-image) of another PC's drive, a `.vhd` or `.vhdx`, with **Disk image…**;
+- reading a [disk image](Moving-from-a-Connected-Drive#pick-a-disk-image) of another PC's drive, a `.vhd` or `.vhdx`, with **Disk Image…**;
 - moving [apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81) to Windows 10 or 11;
 - reading [another PC over the network](Moving-over-the-Network), Windows 7 or later, with **Network PC…** and WinAppMigrator Client.
 

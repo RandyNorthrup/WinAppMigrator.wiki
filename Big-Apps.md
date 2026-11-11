@@ -17,7 +17,7 @@ For an app called Fabrikam Data Sync you would get, side by side:
 | `Fabrikam_Data_Sync_installer.exe` | The [loader](Glossary#loader): the installer program, with a short note at its end that holds the data file's length and [hash](Glossary#hash) |
 | `Fabrikam_Data_Sync_installer.wamdata` | The [data file](Glossary#data-file): the app's package |
 
-The done screen shows both, as **Installer** and **Data file**, under an amber message:
+The done screen shows both, as **Installer** and **Data File**, under an amber message:
 
 > This app is too big for one executable, so its installer is two files, Fabrikam_Data_Sync_installer.exe and Fabrikam_Data_Sync_installer.wamdata. They have to stay together: copy both to the other PC, into the same folder, with these names. If you sign the installer, that signature also covers the data file.
 

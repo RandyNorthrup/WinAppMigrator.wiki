@@ -36,7 +36,7 @@ The client needs no install, and adds nothing to Settings or the Start menu. Whi
 | What | Where | Why | When it goes |
 | --- | --- | --- | --- |
 | The app itself | The install location you chose | The program files | When you uninstall |
-| User data, with the **User data** box ticked | The signed-in account's AppData, Documents, Saved Games, and ProgramData | Where the app expects it | It stays when you uninstall, unless you ask for it to go. |
+| User data, with the **User Data** box ticked | The signed-in account's AppData, Documents, Saved Games, and ProgramData | Where the app expects it | It stays when you uninstall, unless you ask for it to go. |
 | User data that could not go to its usual folder | `_external`, inside the install location | User data with the box unticked, and Documents or Saved Games files when this PC keeps that folder outside your profile. The installer says so before it starts. | It stays when you uninstall, unless you ask for it to go. |
 | Settings, services, tasks, shortcuts, and the rest | Where each belongs | What the list in the installer's window said it would set up | When you uninstall |
 | The app's entry in Settings | The registry's list of installed apps | So you can uninstall it like any other app | When you uninstall |

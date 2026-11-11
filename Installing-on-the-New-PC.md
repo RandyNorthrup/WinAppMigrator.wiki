@@ -37,16 +37,16 @@ The first card has the app's name, with the publisher and version under it, such
 
 | Row | What it says |
 | --- | --- |
-| **Captured from** | The name of the PC the app came from. It only appears when the installer was built with the **User data** option on. |
+| **Captured From** | The name of the PC the app came from. It only appears when the installer was built with the **User Data** option on. |
 | **Installer** | Whether this installer file is [signed](Glossary#signature): "Checking its signature…", then "Not signed: publisher unknown", or "Signed by" and the signer's name. A signature that does not hold up shows a red message instead: "This installer's signature is not valid", with Windows' reason, and "It may have been changed since it was signed." |
-| **Install location** | The folder the app goes into, with **Browse** to pick one. It starts as the folder the app was in on the old PC. An app from a 32-bit Windows starts in `Program Files (x86)` instead, where 64-bit Windows keeps a 32-bit app. If that cannot be used here, a hint under it says why. |
-| **Room needed** | How much room the install needs on that drive, and how much is free, such as "up to 824.0 MB on C: (356.0 GB free)". It counts the package unpacked as well as the app's files. |
+| **Install Location** | The folder the app goes into, with **Browse** to pick one. It starts as the folder the app was in on the old PC. An app from a 32-bit Windows starts in `Program Files (x86)` instead, where 64-bit Windows keeps a 32-bit app. If that cannot be used here, a hint under it says why. |
+| **Room Needed** | How much room the install needs on that drive, and how much is free, such as "up to 824.0 MB on C: (356.0 GB free)". It counts the package unpacked as well as the app's files. |
 
 The publisher name on the first line comes from the package, so anyone could have written it. The **Installer** row comes from Windows, and is the one to trust.
 
 ### When the location cannot be used
 
-If the folder in **Install location** cannot be used, a hint under it says "Enter another folder, such as C:\Program Files\App:" and why. **Install** and **Preview changes** stay greyed out until you choose another. The reasons are:
+If the folder in **Install Location** cannot be used, a hint under it says "Enter another folder, such as C:\Program Files\App:" and why. **Install** and **Preview Changes** stay greyed out until you choose another. The reasons are:
 
 | Reason on screen | What to do |
 | --- | --- |
@@ -88,25 +88,25 @@ The list is worked out for the location in the box. If you change the location, 
 | --- | --- | --- |
 | **Service** | A [service](Glossary#service): a program Windows runs in the background | "Runs FabrikamSync.exe as NT AUTHORITY\LocalService, starts now and each time this PC starts". Others say "starts now and soon after each time this PC starts", "starts only when something asks it to", or "is disabled". |
 | **Driver** | A [driver](Glossary#driver) the app owns | "Loads" a file "into Windows itself". Always amber. No test of the project has loaded a driver. |
-| **Scheduled task** | A [scheduled task](Glossary#scheduled-task) | "Runs as SYSTEM", or as an account. "with the highest rights it can have" is marked amber. A task that ran as a person on the old PC runs as whoever installs it. |
-| **Starts automatically** | A [startup item](Glossary#startup-item) | "Runs when you sign in", "Runs for everyone who signs in", or "A shortcut in the Startup folder, for you" |
+| **Scheduled Task** | A [scheduled task](Glossary#scheduled-task) | "Runs as SYSTEM", or as an account. "with the highest rights it can have" is marked amber. A task that ran as a person on the old PC runs as whoever installs it. |
+| **Starts Automatically** | A [startup item](Glossary#startup-item) | "Runs when you sign in", "Runs for everyone who signs in", or "A shortcut in the Startup folder, for you" |
 | **Shortcut** | A [shortcut](Glossary#shortcut) on the Desktop or in the Start menu | "Opens Fabrikam.exe, for everyone on this PC" or "for you" |
 | **PATH** | An entry added to the [Path variable](Glossary#path-variable) | "Adds to Path" and "The install folder\bin". It is added to what is there, never put in place of it. |
-| **Environment variable** | An [environment variable](Glossary#environment-variable) | "Set to" its value |
-| **Shell extension** | Code that loads into File Explorer | "Loads" a file "into Explorer, for everyone on this PC". Amber. |
-| **Menu command** | A command on the right-click menu | "Adds a command to the menu of" a kind of file. "Changes what opening one of these does" is amber. |
-| **Link type** | A [link protocol](Glossary#link-protocol), such as `fabrikam:` | "Links of this kind open with the app" |
-| **File type** | A [file type](Glossary#file-type), such as `.fds` | "Files of this type open with the app" |
+| **Environment Variable** | An [environment variable](Glossary#environment-variable) | "Set to" its value |
+| **Shell Extension** | Code that loads into File Explorer | "Loads" a file "into Explorer, for everyone on this PC". Amber. |
+| **Menu Command** | A command on the right-click menu | "Adds a command to the menu of" a kind of file. "Changes what opening one of these does" is amber. |
+| **Link Type** | A [link protocol](Glossary#link-protocol), such as `fabrikam:` | "Links of this kind open with the app" |
+| **File Type** | A [file type](Glossary#file-type), such as `.fds` | "Files of this type open with the app" |
 | **COM** | [COM classes](Glossary#com-class) other programs can start | "COM in" a file, with how many settings. "COM permissions" is amber. |
-| **Firewall rule** | A [firewall rule](Glossary#firewall-rule) for one of its programs | "Allows incoming connections on 8080 for FabrikamSync.exe, on every network". Allowing incoming connections is amber. |
-| **Event log source** | A name the app writes to Windows' event logs under | "Can write to the Application log, with messages from its own files" |
+| **Firewall Rule** | A [firewall rule](Glossary#firewall-rule) for one of its programs | "Allows incoming connections on 8080 for FabrikamSync.exe, on every network". Allowing incoming connections is amber. |
+| **Event Log Source** | A name the app writes to Windows' event logs under | "Can write to the Application log, with messages from its own files" |
 | **Font** | A font in the install folder | "Loads from the install folder when you sign in" |
-| **ODBC driver** | A database driver for [ODBC](Glossary#odbc) | "Loads into programs that use ODBC to reach a database". Amber. |
-| **ODBC data source** | A saved database connection | "A database connection, for everyone on this PC" |
-| **Compatibility setting** | How Windows starts some of its programs | "How its programs start" |
-| **Default apps** | An entry that lets you choose the app in Default apps | "Can be chosen in Default apps. Nothing is changed to it" |
-| **Program name** | A name Run and other programs can find it by | "Run and other programs can find it by this name" |
-| **Other settings** | [Registry](Glossary#registry) values outside the app's own keys and the kinds above | "3 settings outside the app's own keys", "In" the keys. Amber if any are in Microsoft's keys. |
+| **ODBC Driver** | A database driver for [ODBC](Glossary#odbc) | "Loads into programs that use ODBC to reach a database". Amber. |
+| **ODBC Data Source** | A saved database connection | "A database connection, for everyone on this PC" |
+| **Compatibility Setting** | How Windows starts some of its programs | "How its programs start" |
+| **Default Apps** | An entry that lets you choose the app in Default apps | "Can be chosen in Default apps. Nothing is changed to it" |
+| **Program Name** | A name Run and other programs can find it by | "Run and other programs can find it by this name" |
+| **Other Settings** | [Registry](Glossary#registry) values outside the app's own keys and the kinds above | "3 settings outside the app's own keys", "In" the keys. Amber if any are in Microsoft's keys. |
 
 Some things can only be judged once the install gets to them, such as a service of the same name that already belongs to another app. Those stay on the list as asked for. When the install gets there it leaves them alone, and says so.
 
@@ -115,7 +115,7 @@ Some things can only be judged once the install gets to them, such as a service 
 Under the rows, amber notes say what you ought to know, for example:
 
 - that credentials were not put in the installer, so you may have to enter them again;
-- that the **License** or **User data** option was off when it was built, so that data is not in it;
+- that the **License** or **User Data** option was off when it was built, so that data is not in it;
 - which [certificates](Glossary#certificate) the app seemed to rely on, which are never installed;
 - what whoever built the installer left out, and what they added;
 - that the app may not work here: "This app was on Windows build" a newer one, or that Windows would run some of its programs "through an emulator";
@@ -131,7 +131,7 @@ This card only appears when the installer holds user data or license data. Each 
 
 | Option | What it says |
 | --- | --- |
-| **User data** | "On: settings, Documents, and Saved Games go to the usual folders of whoever is signed in. Off: all of it goes under the install folder, and nothing is set up to run from it." If the installer says whose data it holds, a line under it reads "This holds the data of" that account. |
+| **User Data** | "On: settings, Documents, and Saved Games go to the usual folders of whoever is signed in. Off: all of it goes under the install folder, and nothing is set up to run from it." If the installer says whose data it holds, a line under it reads "This holds the data of" that account. |
 | **License** | "Activation and license files and keys. Some may need reactivation here." |
 
 Changing a box changes the list above to match, straight away.
@@ -146,16 +146,16 @@ User data always goes to **whoever is signed in** to Windows, even if another ad
 | --- | --- |
 | **Included** | Inside the installer. It installs without internet, except the DirectX End-User Runtime, whose installer fetches it from Microsoft. Of these, only the x64 Visual C++ runtime has been installed for real in the project's tests. |
 | **Installed with winget:** and an id | It could not be downloaded when the installer was built, so the installer uses [winget](Glossary#winget), which needs internet. This route has not been run in the project's tests. |
-| **Windows feature: NetFx3** | .NET Framework 3.5, turned on as a [Windows feature](Glossary#windows-feature). This can need internet. This route has not been run in the project's tests. |
+| **Windows Feature: NetFx3** | .NET Framework 3.5, turned on as a [Windows feature](Glossary#windows-feature). This can need internet. This route has not been run in the project's tests. |
 | **Built into Windows** | .NET Framework 4, which Windows 10 and 11 already have |
-| **Ships with the app** | The app carries its own copy |
-| **Install manually** | There is no installer for it here. Install it yourself. |
+| **Ships with the App** | The app carries its own copy |
+| **Install Manually** | There is no installer for it here. Install it yourself. |
 
 If there are none, it says "No additional runtime dependencies were detected." See [Runtimes](Runtimes).
 
 ## Preview changes
 
-**Preview changes** works out exactly what an install would do, and changes nothing. It checks there is room, unpacks the package to a private folder, works out the changes, and removes that folder again. The result card is headed "Preview: nothing has been changed yet", with **Changes planned**, and a list of the changes, with services, tasks, and shortcuts first. The window lists the first 300, then says how many more.
+**Preview Changes** works out exactly what an install would do, and changes nothing. It checks there is room, unpacks the package to a private folder, works out the changes, and removes that folder again. The result card is headed "Preview: Nothing Has Been Changed Yet", with **Changes Planned**, and a list of the changes, with services, tasks, and shortcuts first. The window lists the first 300, then says how many more.
 
 A preview does not check each file's hash. The whole package's hash was checked when the window opened.
 
@@ -186,7 +186,7 @@ Hashes catch damage, and changes by anyone who does not also update the hashes. 
 
 ## The result
 
-The result card appears at the top, headed "Install result".
+The result card appears at the top, headed "Install Result".
 
 | Message | What it means |
 | --- | --- |
@@ -196,16 +196,16 @@ The result card appears at the top, headed "Install result".
 | "The install failed, and not all of what it changed could be put back. What is left is listed below, and the next install tries again." | Read the list. Running an installer again tries again to put it back. |
 | "The install did not finish cleanly. Review the problems below." | Read the messages under it. |
 
-Then three tiles: **Changes made** (or **Changes put back** after a failure), **Warnings**, and **Errors**. Labels say **Package hashes valid** and **Installed files valid**, or **INVALID** in red. Up to five warnings and every error are shown as messages. "A dependency needs a reboot to finish. Restart Windows, then launch the app." means a runtime asked for a restart.
+Then three tiles: **Changes Made** (or **Changes Put Back** after a failure), **Warnings**, and **Errors**. Labels say **Package Hashes Valid** and **Installed Files Valid**, or **INVALID** in red. Up to five warnings and every error are shown as messages. "A dependency needs a reboot to finish. Restart Windows, then launch the app." means a runtime asked for a restart.
 
 **Changes**, with a count, opens the list of what was done, up to 300. If the install did not finish cleanly, the path of its [log](Glossary#log) is shown as **Log**.
 
-After a clean install, the buttons at the bottom become **Close** and **Open install folder**.
+After a clean install, the buttons at the bottom become **Close** and **Open Install Folder**.
 
 ## Where things end up
 
 - **Program files** go in the install location.
-- **User data**, with that box ticked, goes to the signed-in account's own AppData, Documents, Saved Games, and to ProgramData. A Documents or Saved Games folder that this PC keeps outside your profile is not written to. Those files go under the install location, in `_external`, and the list says so first. With the box unticked, all user data goes under the install location.
+- **User Data**, with that box ticked, goes to the signed-in account's own AppData, Documents, Saved Games, and to ProgramData. A Documents or Saved Games folder that this PC keeps outside your profile is not written to. Those files go under the install location, in `_external`, and the list says so first. With the box unticked, all user data goes under the install location.
 - **Shortcuts** go to this PC's Desktop and Start menu: yours, or everyone's if that is where they were.
 - **Path** gets only the app's entries added. Nothing else in it changes.
 - **What another app already has here stays that app's.** A file type, link type, COM class, service, event log source, font, or anything like it that already belongs to something else is left alone, and the installer says so. An app that expected to open `http` links, for example, has to be set as the default again in Settings.
@@ -219,6 +219,6 @@ After a clean install, the buttons at the bottom become **Close** and **Open ins
 | "there is not enough room for this, so nothing was changed" | Not enough free space on a drive it writes to | Free up space, or choose a location on another drive |
 | "another install or uninstall is running" | Only one runs at a time | Wait for it to finish, then try again |
 | A file "has a name that this version of Windows opens as a device and not as a file" | The app has a file named like `aux.h`, which Windows before Windows 11 cannot hold | Install on Windows 11 |
-| A data folder such as `%AppData%` is under a link | The installer will not write through a link | Untick **User data** and **License**, and install without them |
+| A data folder such as `%AppData%` is under a link | The installer will not write through a link | Untick **User Data** and **License**, and install without them |
 
 More are in [Troubleshooting](Troubleshooting#installing).

@@ -24,16 +24,16 @@ No. It moves one installed app at a time.
 No. They are not listed.
 
 **Will my settings come along?**
-Only if you tick **User data** before you build. With it off, which is the default, the app starts on the new PC much as it would for someone new, apart from what it keeps in its own program folder and machine-wide settings. See [What goes in an installer](What-Goes-in-an-Installer#user-data).
+Only if you tick **User Data** before you build. With it off, which is the default, the app starts on the new PC much as it would for someone new, apart from what it keeps in its own program folder and machine-wide settings. See [What goes in an installer](What-Goes-in-an-Installer#user-data).
 
 **Will my license come along?**
-Only if you tick **License and activation data**. Even then, a license value in the machine-wide registry is only named, never carried, and a license tied to the old PC may need activating again. WinAppMigrator never gets around activation. See [Privacy and security](Privacy-and-Security#licenses).
+Only if you tick **License and Activation Data**. Even then, a license value in the machine-wide registry is only named, never carried, and a license tied to the old PC may need activating again. WinAppMigrator never gets around activation. See [Privacy and security](Privacy-and-Security#licenses).
 
 **Will my saved passwords come along?**
 Mostly not. A value or file named as a password, token, or key is never put in an installer. One an app keeps inside its own settings file is not recognised, and can go in with it. Treat every installer as private. You may have to enter your passwords again.
 
 **Can I install the app in a different folder, or on a different drive?**
-Yes. Change **Install location** in the installer. Paths to the old folder in registry values, services, tasks, shortcuts, and environment variables are changed to the new one. A path written inside one of the app's own files, such as a settings file, is not, so try it before you rely on it.
+Yes. Change **Install Location** in the installer. Paths to the old folder in registry values, services, tasks, shortcuts, and environment variables are changed to the new one. A path written inside one of the app's own files, such as a settings file, is not, so try it before you rely on it.
 
 **Can I install on Windows 10 an app that came from Windows 11?**
 Often, yes. The installer checks what each of the app's programs says it needs, and refuses one that cannot run. If the new PC's Windows is older, it says so before you install, since the app may rely on something the older Windows lacks. Desktop Windows 10 itself has not been run in the project's tests. See [Requirements and testing](Requirements-and-Testing).
@@ -45,7 +45,7 @@ Yes, onto Windows 10 or 11, and off Vista, 8, and 8.1 too. Connect the old PC's 
 No. The app and the installers run on Windows 10 and 11 only. Run the app on a Windows 10 or 11 PC, and have it read the Windows 7 PC's drive, or an image of it. If the Windows 7 PC still runs, Sysinternals Disk2vhd can make that image while it does. A PC that still runs can also be read over the network: the small WinAppMigrator Client does run on Windows 7. See [Moving from a PC over the network](Moving-over-the-Network).
 
 **Can it read a disk image, such as a `.vhdx`?**
-Yes, from 0.6.0: a `.vhd` or `.vhdx`, with **Disk image…**. The app attaches it read-only itself, and detaches it afterward. With 0.5.0, mount the image in Windows so it has a drive letter, and pick that drive with **Connected drive…**. See [Pick a disk image](Moving-from-a-Connected-Drive#pick-a-disk-image).
+Yes, from 0.6.0: a `.vhd` or `.vhdx`, with **Disk Image…**. The app attaches it read-only itself, and detaches it afterward. With 0.5.0, mount the image in Windows so it has a drive letter, and pick that drive with **Connected Drive…**. See [Pick a disk image](Moving-from-a-Connected-Drive#pick-a-disk-image).
 
 **Can it read a VMware or VirtualBox disk?**
 Not as it is. Windows cannot attach a `.vmdk` or a `.vdi`, so save the disk as a `.vhd` or `.vhdx` first. VirtualBox can do that itself.
@@ -57,7 +57,7 @@ On Windows 11 on Arm, yes. The app and the installers run through Windows' x64 [
 Drivers the app itself owns are registered again on the new PC. No test has loaded one. Drivers that belong to Windows or another company are named instead, for you to reinstall from their maker.
 
 **How big will the installer be?**
-The screen shows **Up to**, the most it could be before compressing. It is usually smaller. Past about 4 GiB, it comes as two files. See [Big apps](Big-Apps).
+The screen shows **Up To**, the most it could be before compressing. It is usually smaller. Past about 4 GiB, it comes as two files. See [Big apps](Big-Apps).
 
 **Does it need internet?**
 Not to build, and not to install, as long as the runtimes the app needs were downloaded into the installer when you built it, and the app does not need .NET Framework 3.5, which Windows may have to download. That download needs internet on the PC you build on. An app that needs the DirectX End-User Runtime, as many games from Windows 7's time do, needs internet on the new PC too, because Microsoft's installer for it fetches it from Microsoft. See [Runtimes](Runtimes).
@@ -77,13 +77,13 @@ Yes. The project's `scripts/sign.ps1` signs one with Azure Artifact Signing, and
 Because it is a copy of the part of every installer that must never be signed. See [Privacy and security](Privacy-and-Security#why-the-installer-stub-is-never-signed).
 
 **Is it safe to share an installer?**
-Treat it as private, like the PC it came from. It can hold more than you expect, especially with **User data** on, and its own files can hold anything the app keeps in them. Never post one publicly. See [Privacy and security](Privacy-and-Security).
+Treat it as private, like the PC it came from. It can hold more than you expect, especially with **User Data** on, and its own files can hold anything the app keeps in them. Never post one publicly. See [Privacy and security](Privacy-and-Security).
 
 **I have an installer built with an older version. Is it fine to share?**
 No. Installers built before 0.5.0 can hold your PC's name, your account's name, recent files, and more, whatever options were chosen. Build it again with 0.5.0 or later.
 
 **Can I see what it will do before it does it?**
-Yes. The installer lists what it sets up beyond its files and its own settings before you click anything. **Preview changes** works out every change and makes none.
+Yes. The installer lists what it sets up beyond its files and its own settings before you click anything. **Preview Changes** works out every change and makes none.
 
 **What if the install fails half way?**
 Everything it did is put back, except a runtime it installed, and it says if anything could not be. If the PC loses power part-way, the next installer you run puts it back first.
@@ -100,7 +100,7 @@ It lets an install use a folder that already has files, and replace what is ther
 From Settings, like any other app. See [Undoing an install](Undoing-an-Install).
 
 **Will uninstalling delete my documents?**
-No. User data and licenses stay unless you tick **Also remove user data and license data**. Files you added or changed stay too.
+No. User data and licenses stay unless you tick **Also Remove User Data and License Data**. Files you added or changed stay too.
 
 **Will uninstalling remove the Visual C++, .NET, or DirectX runtime it installed?**
 No. Other programs may be using it.

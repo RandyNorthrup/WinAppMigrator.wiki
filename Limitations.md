@@ -14,10 +14,10 @@ Please read this before you rely on WinAppMigrator, especially for a one-way mov
 
 ## What a build can leave behind
 
-- **An app made of several entries only gets its own,** unless you add the rest. For example, a hidden part of an app with its own uninstall entry is offered under **Might also be part of it**, and goes in only if you tick it. Another app in the list of apps is never offered. Build it by itself.
+- **An app made of several entries only gets its own,** unless you add the rest. For example, a hidden part of an app with its own uninstall entry is offered under **Might Also Be Part of It**, and goes in only if you tick it. Another app in the list of apps is never offered. Build it by itself.
 - **What you leave out is up to you.** The screen knows what runs a file, and what is told to use one by its path. It cannot know what a program does by itself, so a program can still need a folder you unticked.
 - **Runtimes stay as they were found.** A runtime that only a folder you left out needed still goes in. It only costs room.
-- **What is on the screen is as of when the app was looked at.** A build reads each file then, so a changed file is right, and one that has gone is listed. Something new since then is not in it until you click **Look again**.
+- **What is on the screen is as of when the app was looked at.** A build reads each file then, so a changed file is right, and one that has gone is listed. Something new since then is not in it until you click **Look Again**.
 - **A [link](Glossary#link) in an app's folder is not followed,** and neither is a folder more than 64 levels down. Each is named in a warning.
 - **The registry is captured up to a limit:** 1 MiB for one value, 512 keys and 8 levels under one key, and 100,000 values for an app. Reaching one is a warning, and the rest stays behind.
 - **Some things stay behind.** An [ODBC](Glossary#odbc) data source that uses Windows' own driver has to have the app's exact name. A firewall rule with a `TTK` condition is not carried, since it could let in more on the new PC. A driver file with no service that loads it is named, and stays. Microsoft Store apps are not listed.

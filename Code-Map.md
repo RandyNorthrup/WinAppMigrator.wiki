@@ -28,10 +28,10 @@ All paths are under `crates/`.
 | --- | --- |
 | `scan.rs` | Runs a scan of one app from start to finish: folds the install record into discovery, gathers every scanner's findings, and records them in a `ScanReport`. Also detects runtimes from the app's programs. Writes nothing. |
 | `install_source.rs` | Works out how an app was installed, and reads the record that setup kept: the MSI component database, Inno Setup's `unins000.dat`, NSIS's `uninstall.log`, and App Paths. |
-| `file_discovery.rs` | Walks an app's folders, classifies each file (app, per-user data, machine-wide data, driver), and decides where each lands on restore. Holds the checks that keep an install or an uninstall from going through a link. With User data, puts an account's own copies of the app's files, which Windows kept in its VirtualStore, in place of the app's (`put_what_windows_kept_aside_in_place`). |
+| `file_discovery.rs` | Walks an app's folders, classifies each file (app, per-user data, machine-wide data, driver), and decides where each lands on restore. Holds the checks that keep an install or an uninstall from going through a link. With User Data, puts an account's own copies of the app's files, which Windows kept in its VirtualStore, in place of the app's (`put_what_windows_kept_aside_in_place`). |
 | `product_match.rs` | Decides from a folder or key name whether it is an app's, by whole names, never substrings. Also says what is close without being it. |
 | `near_match.rs` | What exact names leave out and may still be the app's, offered for a person to choose from. Never takes anything itself. |
-| `registry_scan.rs` | Captures the app's registry keys and values, those its install record names, Run and App Paths entries, within fixed limits. Lays an app from 32-bit Windows out as 64-bit Windows keeps a 32-bit app's (`where_64_bit_windows_keeps`), and, with User data, puts what Windows kept in an account's VirtualStore in the app's own key (`put_what_windows_kept_aside_in_place`). |
+| `registry_scan.rs` | Captures the app's registry keys and values, those its install record names, Run and App Paths entries, within fixed limits. Lays an app from 32-bit Windows out as 64-bit Windows keeps a 32-bit app's (`where_64_bit_windows_keeps`), and, with User Data, puts what Windows kept in an account's VirtualStore in the app's own key (`put_what_windows_kept_aside_in_place`). |
 | `integration_scan.rs` | How an app is tied into Windows beyond its own keys: COM, protocols and file types, shell extensions, firewall rules, fonts, ODBC, event log sources, compatibility settings. An entry is the app's if what it points at is. Certificates are only reported. |
 | `service_scan.rs` | Services and drivers whose program is the app's, with their arguments and `Parameters` key. |
 | `task_scan.rs` | Scheduled tasks that run the app's programs, read from the task files themselves, on either PC. |
@@ -42,7 +42,7 @@ All paths are under `crates/`.
 | `runtime_detection.rs` | Which runtimes an app needs, read from the main program and up to 64 others, including which .NET from `runtimeconfig.json` and the assembly's metadata, and whether a program needs the DirectX End-User Runtime. |
 | `license_scan.rs` | Finds license files, stores, variables, and registry values, and reports how likely each is tied to the machine. Never decrypts or gets around anything. |
 | `secret_rules.rs` | What looks like a credential, and leaving it out of a package. Pure rules, with false positives pinned by tests. |
-| `account_settings.rs` | What an account keeps for an app in its part of the registry, and leaving it out when User data is off. What Windows looks in for the app, and a value saying where its folder is, go either way. |
+| `account_settings.rs` | What an account keeps for an app in its part of the registry, and leaving it out when User Data is off. What Windows looks in for the app, and a value saying where its folder is, go either way. |
 | `account_traces.rs` | What a package says of whose PC it came from, with none of an account's data in it, and the last look through a finished build. |
 
 ### Choosing
@@ -139,7 +139,7 @@ All paths are under `crates/`.
 | `tests/elevated_footprint.rs` | What a person leaves out and adds, and what must never be offered. |
 | `tests/elevated_big_package.rs` | A real package past 4 GiB, built, installed, and checked. |
 | `tests/elevated_move.rs` | Builds installers of a fake app for other CI machines to install. |
-| `tests/elevated_real_apps.rs` | Builds installers of real open-source apps for other CI machines to install. Also builds them with User data on, kept on that runner, and builds Mosquitto with its runtime for the job that installs on a PC without one. |
+| `tests/elevated_real_apps.rs` | Builds installers of real open-source apps for other CI machines to install. Also builds them with User Data on, kept on that runner, and builds Mosquitto with its runtime for the job that installs on a PC without one. |
 
 The `elevated_*` tests do nothing unless `GITHUB_ACTIONS=true`, `RUNNER_ENVIRONMENT=github-hosted`, and `WAM_ELEVATED_E2E=1` are all set. `elevated_move.rs` also needs `WAM_MOVE_OUTPUT`, and `elevated_real_apps.rs` one of the `WAM_REAL_APPS_*` variables. The end-to-end test needs only the first two, and with them, from an elevated shell, installs for real. **Never set any of these on a real PC.** See [Building and testing](Building-and-Testing#tests-that-change-a-machine).
 
@@ -188,7 +188,7 @@ WinAppMigrator Client, which the app carries and saves for the PC an app is movi
 | `real-apps.json` | The real apps, their versions, hashes, and licenses. |
 | `real-app-checks.ps1` | What each real app has to do for a move to count. Each check asks Windows to use the thing. |
 | `check-moved-real-apps.ps1` | On a fresh machine: shows every check fails, installs, shows they pass, uninstalls, and compares. |
-| `check-account-settings.ps1` | With User data on, shows an account's values arrive and go. |
+| `check-account-settings.ps1` | With User Data on, shows an account's values arrive and go. |
 | `check-runtime-arrives.ps1` | Takes the Visual C++ runtime off a machine, and shows the installer brings it back. |
 | `check-real-windows.ps1` | Opens the real windows, takes pictures, and checks they fit and that planted code does not run. |
 | `planted-d3d12core.rs` | A harmless stand-in for a planted Direct3D DLL, which only says it ran. |

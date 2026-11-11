@@ -33,12 +33,12 @@ It also looks for things that are probably part of the app but are not named exa
 
 **3. See and choose.** The screen says how big the installer can be, whether it fits, and what it holds, in groups. You can untick what you do not want. If that leaves a service or shortcut with nothing to run, it goes too, and the screen says so. See [Building an installer](Building-an-Installer).
 
-**4. Build.** When you click **Create installer**, the app:
+**4. Build.** When you click **Create Installer**, the app:
 
 1. checks there is room on the drive;
 2. downloads the runtimes the app needs, if it can, so they can go inside;
 3. reads each file once, takes its [hash](Glossary#hash), and compresses it into the installer;
-4. with the **User data** option off, looks over what the installer says about the app, not the app's own files, for anything that still names you or your PC (the "last look");
+4. with the **User Data** option off, looks over what the installer says about the app, not the app's own files, for anything that still names you or your PC (the "last look");
 5. reads the finished installer back and checks every hash.
 
 You get one `.exe`, or for a very big app an `.exe` and a `.wamdata` file. See [Big apps](Big-Apps).
@@ -51,7 +51,7 @@ You get one `.exe`, or for a very big app an `.exe` and a `.wamdata` file. See [
 
 **6. Open and check.** Double-click the installer and approve the administrator prompt. Before you can click anything, the installer checks its whole package by hash, and checks whether the app can run on this PC at all. See [Installing on the new PC](Installing-on-the-New-PC).
 
-**7. See what it will do.** The window shows where it will install, how much room that needs, whether the installer is [signed](Glossary#signature), and a list of everything it sets up beyond its files and its own settings: services, startup items, file types, firewall rules, and so on. What the rules do not allow is listed as left out. You can click **Preview changes** to see the changes themselves without making any.
+**7. See what it will do.** The window shows where it will install, how much room that needs, whether the installer is [signed](Glossary#signature), and a list of everything it sets up beyond its files and its own settings: services, startup items, file types, firewall rules, and so on. What the rules do not allow is listed as left out. You can click **Preview Changes** to see the changes themselves without making any.
 
 **8. Install.** When you click **Install**, it:
 

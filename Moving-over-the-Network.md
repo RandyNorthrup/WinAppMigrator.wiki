@@ -7,8 +7,8 @@ If the old PC still starts, you do not have to take anything out of it. WinAppMi
 | Your old PC | Use |
 | --- | --- |
 | Still starts, has Windows 7 or later, and is on the same network as a PC with Windows 10 or 11 | **Network PC…**, on this page |
-| Will not start, or is not on a network | **Connected drive…**: take its drive out and connect it. See [Moving from a connected drive or a disk image](Moving-from-a-Connected-Drive). |
-| Has a drive that may be failing | Make a [disk image](Glossary#disk-image) of it first, and pick that with **Disk image…**. See [Before you start](Moving-from-a-Connected-Drive#before-you-start). |
+| Will not start, or is not on a network | **Connected Drive…**: take its drive out and connect it. See [Moving from a connected drive or a disk image](Moving-from-a-Connected-Drive). |
+| Has a drive that may be failing | Make a [disk image](Glossary#disk-image) of it first, and pick that with **Disk Image…**. See [Before you start](Moving-from-a-Connected-Drive#before-you-start). |
 | Has Windows 10 or 11, and you will build on it | **This PC**, in the app on the old PC. See [Building an installer](Building-an-Installer). |
 
 Over the network, nothing is unplugged, and no copy of the whole drive is made. Only what the build reads crosses the network: an app's files and settings, never the whole drive. The app runs on the PC you build on, usually the new one, and the installer is written there.
@@ -22,7 +22,7 @@ Over the network, nothing is unplugged, and no copy of the whole drive is made. 
 
 ## Step 1: Put the client on the old PC
 
-In the app, under **Scan source**, click **Network PC…**. Three steps take the place of the list of apps, and the right side says "Pair with the old PC".
+In the app, under **Scan Source**, click **Network PC…**. Three steps take the place of the list of apps, and the right side says "Pair with the Old PC".
 
 <p align="center">
   <picture>
@@ -31,10 +31,10 @@ In the app, under **Scan source**, click **Network PC…**. Three steps take the
   </picture>
 </p>
 
-Under **1. Put the client on the old PC**:
+Under **1. Put the Client on the Old PC**:
 
-- **Save to USB drive**, such as "Save to USB drive E:\ (KINGSTON)", saves it to a USB drive that is plugged in. There is one button for each. If you plug one in now, click **Look for USB drives again**.
-- **Save to a folder…** opens a folder picker, titled "Save WinAppMigrator Client in…". Pick a folder the old PC can reach, such as a shared folder on your network.
+- **Save to USB Drive**, such as "Save to USB Drive E:\ (KINGSTON)", saves it to a USB drive that is plugged in. There is one button for each. If you plug one in now, click **Look for USB Drives Again**.
+- **Save to a Folder…** opens a folder picker, titled "Choose a Folder for WinAppMigrator Client". Pick a folder the old PC can reach, such as a shared folder on your network.
 
 The app saves two files there: `WinAppMigrator Client.exe`, and `WinAppMigrator Client - start here.txt`, which says what to do on the old PC. A client saved there before is replaced. A green message then says where it went, such as "Saved as E:\WinAppMigrator Client.exe. On the old PC, close the app you are moving, then double-click it and let it make changes. It shows a code."
 
@@ -56,8 +56,8 @@ Leave its window open until the build is done.
 
 Back in the app:
 
-1. Under **2. Pick the old PC**, the app looks on your network for PCs running the client, every five seconds, and says "Looking on your network for PCs running the client…" until it finds one. Each is listed with its name, its Windows, and its address, such as "OLD-PC · Windows 7 Professional Service Pack 1 · 192.168.1.20". Pick yours. If only one is found, it is picked for you. If yours is not listed, type its name or address in **Or type its name or address**.
-2. Under **3. Type the code it shows**, type the code into **Pairing code**, and click **Connect**. It is greyed out until a PC is picked or typed in, and the code has six digits. The app says "Pairing…" while it pairs.
+1. Under **2. Pick the Old PC**, the app looks on your network for PCs running the client, every five seconds, and says "Looking on your network for PCs running the client…" until it finds one. Each is listed with its name, its Windows, and its address, such as "OLD-PC · Windows 7 Professional Service Pack 1 · 192.168.1.20". Pick yours. If only one is found, it is picked for you. If yours is not listed, type its name or address in **Or Type Its Name or Address**.
+2. Under **3. Type the Code It Shows**, type the code into **Pairing Code**, and click **Connect**. It is greyed out until a PC is picked or typed in, and the code has six digits. The app says "Pairing…" while it pairs.
 
 <p align="center">
   <picture>
@@ -66,7 +66,7 @@ Back in the app:
   </picture>
 </p>
 
-Once paired, the old PC's apps are listed, as this PC's are. The line under **Scan source** names the PC "over the network", with its address and its Windows, such as "OLD-PC over the network (192.168.1.20) · Windows 7 Professional Service Pack 1, 64-bit". For a Windows older than 10, a note under it says what becomes of its apps, as it does for a drive.
+Once paired, the old PC's apps are listed, as this PC's are. The line under **Scan Source** names the PC "over the network", with its address and its Windows, such as "OLD-PC over the network (192.168.1.20) · Windows 7 Professional Service Pack 1, 64-bit". For a Windows older than 10, a note under it says what becomes of its apps, as it does for a drive.
 
 <p align="center">
   <picture>
@@ -106,7 +106,7 @@ The client's window says what is happening, in its own words:
 
 | What it says | What it means |
 | --- | --- |
-| "This PC:", "Windows:", and "Pairing code:" | The code to type in the app, and which PC this is |
+| "This PC:", "Windows:", and "Pairing Code:" | The code to type in the app, and which PC this is |
 | "Paired with" an address, and "It is reading what it needs..." | The app has paired, and is looking at an app or building |
 | That address "is done", with how many requests it answered | The app closed the link: you clicked **Disconnect**, picked another source, or closed the app |
 | That address "tried a code that is not this one." | A wrong code was tried from that address |
@@ -156,9 +156,9 @@ Windows 8 and 10 as the old PC have not been tried, and neither has a real netwo
 
 | What you see | What to do |
 | --- | --- |
-| "No USB drive is plugged in." | Plug one in and click **Look for USB drives again**, or click **Save to a folder…** and pick a folder the old PC can reach. |
+| "No USB drive is plugged in." | Plug one in and click **Look for USB Drives Again**, or click **Save to a Folder…** and pick a folder the old PC can reach. |
 | "the client could not be saved in" a folder, with a reason | Pick a folder you can write to, or another drive. |
-| The old PC is not listed under **2. Pick the old PC** | Check the client is running there and shows a code, and that both PCs are on the same network. Then type its name or address. Across a router, type its address. A firewall other than Windows' own has to let TCP 47732 and UDP 47731 through. |
+| The old PC is not listed under **2. Pick the Old PC** | Check the client is running there and shows a code, and that both PCs are on the same network. Then type its name or address. Across a router, type its address. A firewall other than Windows' own has to let TCP 47732 and UDP 47731 through. |
 | A name "was not found on the network" | Type the old PC's address instead. On the old PC, `ipconfig`, in a command prompt, shows it as "IPv4 Address". |
 | "the old PC could not be reached:" and a reason | Check the client is still running, that the name or address is right, and that no other firewall blocks TCP 47732. |
 | "that is not the code the old PC shows. Check it and try again." | Type the code the client shows now. After five wrong codes it makes a new one, and shows it. |

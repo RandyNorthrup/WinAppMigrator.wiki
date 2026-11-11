@@ -72,7 +72,7 @@ Those are small, well-behaved apps on clean machines. This is how far that goes:
 
 This was run by hand, away from GitHub's machines, and is not repeated on every push.
 
-Two Windows 7 SP1 virtual machines, one 32-bit and one 64-bit, had 7-Zip 9.20, Notepad++, VLC 2.2.8, and two small test apps of the Windows XP era installed. One test app, LegacyNotes, keeps its settings beside itself, so Windows 7 kept them in its [VirtualStore](Glossary#virtualstore). The other, RetroBlocks, uses DirectX 9. Each machine's disk was exported as a `.vhdx`, read with the code behind **Disk image…**, and built into installers that passed their checks.
+Two Windows 7 SP1 virtual machines, one 32-bit and one 64-bit, had 7-Zip 9.20, Notepad++, VLC 2.2.8, and two small test apps of the Windows XP era installed. One test app, LegacyNotes, keeps its settings beside itself, so Windows 7 kept them in its [VirtualStore](Glossary#virtualstore). The other, RetroBlocks, uses DirectX 9. Each machine's disk was exported as a `.vhdx`, read with the code behind **Disk Image…**, and built into installers that passed their checks.
 
 LegacyNotes, RetroBlocks, and Notepad++ were installed on Windows 11 25H2, run as a person would, and uninstalled. Each started with what it had on Windows 7. 7-Zip and VLC were built but not installed, as that PC has newer ones. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
 

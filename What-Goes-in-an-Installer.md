@@ -10,19 +10,19 @@ The app uses three kinds of evidence, in this order of trust:
 2. **What points at the app's files.** A service, a file type, a firewall rule, or a shortcut belongs to the app if what it runs or opens is one of the app's files. Its name says nothing.
 3. **Exact names.** Folders and [registry](Glossary#registry) keys named exactly for the app, such as `C:\ProgramData\Fabrikam Data Sync` or `Software\Fabrikam\Data Sync`. A name that only contains the app's name does not count, so `Git` never takes `GitHub`.
 
-What is close to a name, but not exact, is offered for you to tick, under **Might also be part of it**. See [Near matches](Glossary#near-match).
+What is close to a name, but not exact, is offered for you to tick, under **Might Also Be Part of It**. See [Near matches](Glossary#near-match).
 
 ## Each kind of thing
 
 | What | Goes in? | Notes |
 | --- | --- | --- |
-| **Program files** | Yes, unless you untick a folder | Found through install records, App Paths, and folders named exactly for the app. What holds the [main program](Glossary#main-program), and what it cannot start without, always goes in. Empty folders come along too, up to 10,000. |
-| **Registry settings** | Yes | The app's own machine-wide keys. With **User data** off, an account's own keys go only where Windows itself looks for an app, plus a value saying where the app is. |
+| **Program Files** | Yes, unless you untick a folder | Found through install records, App Paths, and folders named exactly for the app. What holds the [main program](Glossary#main-program), and what it cannot start without, always goes in. Empty folders come along too, up to 10,000. |
+| **Registry settings** | Yes | The app's own machine-wide keys. With **User Data** off, an account's own keys go only where Windows itself looks for an app, plus a value saying where the app is. |
 | **[Services](Glossary#service)** | Yes, unless you untick one | With their arguments, settings, and built-in account. One set to start by itself is started after the install has checked its files. A custom account's password cannot be moved, so that service is set up as LocalService, and the installer says so. |
 | **[Drivers](Glossary#driver)** | Yes, unless you untick one | Only drivers the app owns, which are registered again on the new PC. No test has loaded one. Drivers that belong to Windows or another company are named instead, for you to reinstall from their maker. |
-| **[Scheduled tasks](Glossary#scheduled-task)** | Yes, unless you untick one | A task that ran as a person runs as whoever installs it. With **User data** off, one told to work on something in someone's folders stays behind. |
+| **[Scheduled Tasks](Glossary#scheduled-task)** | Yes, unless you untick one | A task that ran as a person runs as whoever installs it. With **User Data** off, one told to work on something in someone's folders stays behind. |
 | **[Startup items](Glossary#startup-item)** | Yes, unless you untick one | Run values and Startup folder shortcuts that run the app's own programs |
-| **[Shortcuts](Glossary#shortcut)** | Yes, unless you untick one | They go to the Desktop and Start menu of the new PC. With **User data** off, a shortcut in your own folders goes only if it just opens the app. |
+| **[Shortcuts](Glossary#shortcut)** | Yes, unless you untick one | They go to the Desktop and Start menu of the new PC. With **User Data** off, a shortcut in your own folders goes only if it just opens the app. |
 | **[Environment variables](Glossary#environment-variable)** | Yes, unless you untick that kind | Only those that hold the app's path. A captured [Path](Glossary#path-variable) holds only the app's entries, and is added to the new PC's, never put in place of it. |
 | **[COM classes](Glossary#com-class)** | Yes, unless you untick that kind | With their type libraries, interfaces, and AppIDs, when their program is one of the app's files |
 | **[File types](Glossary#file-type) and [link types](Glossary#link-protocol)** | Yes, unless you untick that kind | When what opens them is the app. On a type that is someone else's, only the app's own menu commands go. |
@@ -34,8 +34,8 @@ What is close to a name, but not exact, is offered for you to tick, under **Migh
 | **[Event log sources](Glossary#event-log-source)** | Yes, unless you untick that kind | When its messages come from the app's files |
 | **Compatibility settings** | Yes, unless you untick that kind | Settings Windows applies when starting one of the app's programs |
 | **[Runtimes](Glossary#runtime)** | Always | Read from the main program and up to 64 others, nearest the top of its folder first. If there are more, the screen says how many were not looked at. Visual C++ 2005 and later, and .NET 6 to 10, go inside the installer if they can be downloaded when you build. See [Runtimes](Runtimes). |
-| **[License data](Glossary#license-data)** | Only with **License and activation data** on | License files and stores, and license values in your account's part of the registry. A license value in the machine-wide registry or under the publisher's own key, and a store tied to the hardware, is only named, even with the option on. With the option off, none of it is captured. Only the names are noted. |
-| **[User data](Glossary#user-data)** | Only with **User data** on | See [below](#user-data). |
+| **[License data](Glossary#license-data)** | Only with **License and Activation Data** on | License files and stores, and license values in your account's part of the registry. A license value in the machine-wide registry or under the publisher's own key, and a store tied to the hardware, is only named, even with the option on. With the option off, none of it is captured. Only the names are noted. |
+| **[User Data](Glossary#user-data)** | Only with **User Data** on | See [below](#user-data). |
 | **[Certificates](Glossary#certificate)** | Never | The ones the app seems to rely on are named. Whether to trust one is for you to decide. |
 | **[Credentials](Glossary#credential)** | Never | Values and files whose names, or a few shapes of text, say they are passwords, tokens, or private keys are left out and named. They cannot be ticked. One kept under a plain name, or inside an app's own files, is not recognised. |
 | **Near matches** | Only if you tick them | Up to 200 are offered. Once ticked, each goes through the same checks as everything else. |
@@ -43,7 +43,7 @@ What is close to a name, but not exact, is offered for you to tick, under **Migh
 
 ## User data
 
-With **User data** on, these come along, for one account:
+With **User Data** on, these come along, for one account:
 
 - what that account keeps for the app in the registry: settings, recent files, saved sessions, and the like;
 - the app's folders in that account's AppData (Roaming, Local, and LocalLow);
@@ -53,7 +53,7 @@ With **User data** on, these come along, for one account:
 
 Files that OneDrive keeps online only are listed but not copied, so a build never downloads them, or fails on them. To bring them, make them available offline in OneDrive before you build. Folders of temporary files, caches, crash dumps, and logs inside data folders are skipped too.
 
-An installer holds **one account's** data. If more than one account has data for the app, you choose whose with **Whose data**. On the new PC it goes to whoever is signed in.
+An installer holds **one account's** data. If more than one account has data for the app, you choose whose with **Whose Data**. On the new PC it goes to whoever is signed in.
 
 ## How the options change what goes in
 
@@ -72,7 +72,7 @@ So the app should start on the new PC much as it would for someone new, except f
 
 ### With License and activation data off
 
-This is the default. License files, license values, license stores, and license settings of services, command lines, and variables are not captured at all. A serial number typed into the app's setup counts as license data too. Only their names are noted, under **Left out, and why**, and in the installer.
+This is the default. License files, license values, license stores, and license settings of services, command lines, and variables are not captured at all. A serial number typed into the app's setup counts as license data too. Only their names are noted, under **Left Out, and Why**, and in the installer.
 
 With it on, license files and stores go in, and so do license values in your account's part of the registry. A license value in the machine-wide registry, such as a serial number a setup saved for everyone, is only named, so have it ready to enter again. Credentials still do not go in. A license in a folder you unticked still goes in, because licenses follow this option only. The screen says so.
 
@@ -109,14 +109,14 @@ An installer runs with full rights, and nothing proves who built a package, so t
 
 What it refuses is left out, and the rest of the install goes ahead. But if something the package sets up would rely on a refused file, the installer installs nothing rather than have that run whatever is already there.
 
-A list of what is dangerous can never be complete. So any registry values outside the app's own keys, and outside the kinds listed above, are shown as one row of their own, **Other settings**, "N settings outside the app's own keys", for a second look. What counts as the app's own goes by the name, publisher, and folder the package gives itself, so a package that calls itself another company can write that company's keys without this row showing them. What is under `Software\Classes` is not counted here either. See [Installing on the new PC](Installing-on-the-New-PC#what-this-sets-up-beyond-files).
+A list of what is dangerous can never be complete. So any registry values outside the app's own keys, and outside the kinds listed above, are shown as one row of their own, **Other Settings**, "N settings outside the app's own keys", for a second look. What counts as the app's own goes by the name, publisher, and folder the package gives itself, so a package that calls itself another company can write that company's keys without this row showing them. What is under `Software\Classes` is not counted here either. See [Installing on the new PC](Installing-on-the-New-PC#what-this-sets-up-beyond-files).
 
 The full rules are in [SECURITY.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/SECURITY.md#what-to-know-before-you-run-an-installer). How things are found is in [docs/discovery.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/discovery.md).
 
 ## What it can miss
 
 - **A folder or setting under a name nothing like the app's.** Only what is close to the name is offered. Check what the screen lists. If it looks wrong, do not rely on that installer.
-- **An app made of several entries.** It only gets its own, unless you tick the rest under **Might also be part of it**. Another app in the list is never offered: build it by itself.
+- **An app made of several entries.** It only gets its own, unless you tick the rest under **Might Also Be Part of It**. Another app in the list is never offered: build it by itself.
 - **What a program does by itself.** The screen knows what runs a file, and what is told to use one by its path. A program can still need a folder you unticked.
 - **A secret with a name that does not say what it is,** or one inside the app's own files or database. See [Privacy and security](Privacy-and-Security#what-the-secret-rules-cannot-catch).
 

@@ -32,7 +32,7 @@ Fabrikam_Data_Sync_installer.exe [--target-root <DIR>] [--dry-run | --apply] [--
 
 With arguments that do not say what to do, such as `--force` on its own, it prints a short usage note and exits with 0.
 
-**The window and the command line put user data in different places by default.** The window's **User data** box starts ticked, so user data goes to its real folders. On the command line, user data goes under the install location unless you add `--restore-user-data`. License data is restored by both, unless you untick **License** or add `--no-restore-license`.
+**The window and the command line put user data in different places by default.** The window's **User Data** box starts ticked, so user data goes to its real folders. On the command line, user data goes under the install location unless you add `--restore-user-data`. License data is restored by both, unless you untick **License** or add `--no-restore-license`.
 
 **They also differ on what is already there.** Once the window has checked its folder, it replaces a file, registry value, service, task, shortcut, or variable of the same name, as `--force` does. On the command line without `--force`, a file it would write that is already there, such as an AppData file with `--restore-user-data`, stops the install before anything changes.
 

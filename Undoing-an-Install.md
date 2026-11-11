@@ -30,8 +30,8 @@ The window is titled "Uninstall" and the app's name, with "Undoes what its insta
 
 This card lists:
 
-- **Install location**: the folder the app was installed to;
-- how many **Files**, **Registry values**, **Services**, **Drivers**, **Scheduled tasks**, and **Environment** changes the install made, where there are any.
+- **Install Location**: the folder the app was installed to;
+- how many **Files**, **Registry Values**, **Services**, **Drivers**, **Scheduled Tasks**, and **Environment** changes the install made, where there are any.
 
 Under it, a note sums up what stays, for example:
 
@@ -39,7 +39,7 @@ Under it, a note sums up what stays, for example:
 
 ### Options
 
-If the install restored any user data or license data, an **Options** card offers one box, **Also remove user data and license data**. It starts unticked. Its note says how many items that is, and: "They stay unless this is on. What they replaced comes back, or goes beside them if they have changed since."
+If the install restored any user data or license data, an **Options** card offers one box, **Also Remove User Data and License Data**. It starts unticked. Its note says how many items that is, and: "They stay unless this is on. What they replaced comes back, or goes beside them if they have changed since."
 
 ### Uninstall
 
@@ -49,12 +49,12 @@ Click **Uninstall** to go ahead, or **Cancel** to close without changing anythin
 
 | Message | What it means |
 | --- | --- |
-| "The app was uninstalled." | Everything the install did is undone, except runtimes it installed, which stay and are listed under **Left in place**. |
+| "The app was uninstalled." | Everything the install did is undone, except runtimes it installed, which stay and are listed under **Left in Place**. |
 | "The app was uninstalled, except for what is listed below." | Some things were left in place, on purpose. See the list. |
 | "Part of it is on a drive that is not connected. Connect it, and uninstall again from Settings." | Some of the install is on a drive that is not there now. The entry in Settings stays, so you can finish later. |
 | "Not all of it could be undone. Close what is using it, and uninstall again from Settings." | Something was in use, or could not be changed. The entry stays. The red lines say what, and **Log** gives the path of the [log](Glossary#log). |
 
-Three tiles count what was **Undone**, what was **Left in place**, and what **Could not be undone**. The **Left in place** card lists what stayed and why, up to 30, then "and" how many more. **Close** closes the window. When the uninstall has finished, the uninstaller removes its own folder once its window is closed.
+Three tiles count what was **Undone**, what was **Left in Place**, and what **Could Not Be Undone**. The **Left in Place** card lists what stayed and why, up to 30, then "and" how many more. **Close** closes the window. When the uninstall has finished, the uninstaller removes its own folder once its window is closed.
 
 ## What comes back, and what stays
 
@@ -71,7 +71,7 @@ The uninstaller undoes only what the install did, and only where it is still as 
 | A service or scheduled task | It is stopped and removed, if it still runs what was installed. A service that will not stop is marked for removal, and Windows removes it when the PC restarts or whatever has it open lets go. The project's tests have not run a restart. |
 | A file that a kept service, task, or value still uses | It stays with it. |
 | A folder | It is removed if it is empty. |
-| User data and license data | They stay, unless you tick **Also remove user data and license data**. If one replaced a file that was there before, and you have not changed it since, the earlier file comes back. If you have changed it, both stay. |
+| User data and license data | They stay, unless you tick **Also Remove User Data and License Data**. If one replaced a file that was there before, and you have not changed it since, the earlier file comes back. If you have changed it, both stay. |
 | A [runtime](Glossary#runtime) the install added | It stays, because other programs may use it. This is also true after a rollback. |
 | A service that ran as a custom account | It does not get its password back, because the password was never in the installer. |
 

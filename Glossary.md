@@ -112,7 +112,7 @@ A Microsoft [runtime](#runtime) from June 2010, with files such as `d3dx9_43.dll
 
 ### Disk image
 
-A copy of a whole drive, saved as a file. Windows can open, or **attach**, a [VHD](#vhd) or VHDX as if it were a drive. It cannot attach a VMware `.vmdk` or a VirtualBox `.vdi`. Sysinternals Disk2vhd makes one of a PC that still runs. The app reads a `.vhd` or `.vhdx` with **Disk image…**. See [Pick a disk image](Moving-from-a-Connected-Drive#pick-a-disk-image).
+A copy of a whole drive, saved as a file. Windows can open, or **attach**, a [VHD](#vhd) or VHDX as if it were a drive. It cannot attach a VMware `.vmdk` or a VirtualBox `.vdi`. Sysinternals Disk2vhd makes one of a PC that still runs. The app reads a `.vhd` or `.vhdx` with **Disk Image…**. See [Pick a disk image](Moving-from-a-Connected-Drive#pick-a-disk-image).
 
 ### DISM
 
@@ -220,7 +220,7 @@ The record an install keeps, in a folder only administrators can open, of each c
 
 ### Last look
 
-The search a build makes, with the **User data** option off, through what the installer says about the app, for the builder's account name, profile folder, PC name, and [SID](#sid). It warns, and changes nothing. See [Building an installer](Building-an-Installer#the-last-look).
+The search a build makes, with the **User Data** option off, through what the installer says about the app, for the builder's account name, profile folder, PC name, and [SID](#sid). It warns, and changes nothing. See [Building an installer](Building-an-Installer#the-last-look).
 
 ### License data
 
@@ -232,7 +232,7 @@ A folder or file that only points to another place. Windows has several kinds, s
 
 ### Link protocol
 
-What Windows knows about links that start with a certain name, such as `mailto:` or `http:`: which app opens them. The installer calls them **Link type**.
+What Windows knows about links that start with a certain name, such as `mailto:` or `http:`: which app opens them. The installer calls them **Link Type**.
 
 ### Link-time optimization
 
@@ -272,7 +272,7 @@ Microsoft's C and C++ compiler and linker, from the Visual Studio build tools. R
 
 ### Near match
 
-A folder, or a hidden part of an app, that is probably the app's but is not named exactly for it. It is offered under **Might also be part of it**, and goes in only if you tick it.
+A folder, or a hidden part of an app, that is probably the app's but is not named exactly for it. It is offered under **Might Also Be Part of It**, and goes in only if you tick it.
 
 ### .NET and .NET Framework
 
@@ -328,7 +328,7 @@ Windows' command line and scripting language.
 
 ### Preview
 
-Working out exactly what an install would do, without doing any of it. **Preview changes** in the installer, or the installer without `--apply`.
+Working out exactly what an install would do, without doing any of it. **Preview Changes** in the installer, or the installer without `--apply`.
 
 ### Profile
 
@@ -428,7 +428,7 @@ A private, temporary folder where a build keeps its working files, or where an i
 
 ### Startup item
 
-Something set to run by itself when someone signs in, such as a Run value in the registry or a shortcut in the Startup folder. The screens call these **Starts automatically**.
+Something set to run by itself when someone signs in, such as a Run value in the registry or a shortcut in the Startup folder. The screens call these **Starts Automatically**.
 
 ### Static C runtime
 
@@ -468,7 +468,7 @@ The program that takes an app back off a PC. For an app installed by WinAppMigra
 
 ### User data
 
-What an app keeps for one person: its settings and history in the registry, and its folders in AppData, Documents, and Saved Games. With the **User data** option, the app's folders in ProgramData and Public Documents come too, and so does what Windows kept for the app in that person's [VirtualStore](#virtualstore).
+What an app keeps for one person: its settings and history in the registry, and its folders in AppData, Documents, and Saved Games. With the **User Data** option, the app's folders in ProgramData and Public Documents come too, and so does what Windows kept for the app in that person's [VirtualStore](#virtualstore).
 
 ### VHD
 
@@ -476,7 +476,7 @@ Virtual hard disk: a file that Windows can open as if it were a drive. It ends i
 
 ### VirtualStore
 
-Where Windows Vista and later keep, in an account's own profile, what an older 32-bit app believed it wrote to its folder under `Program Files`, or to the PC's part of the registry, where only administrators may write. Files go in the account's `AppData\Local\VirtualStore`, and registry values in its own part of the registry, under `Software\Classes\VirtualStore`. Windows gives them back when the app reads, so the app never knows. Apps made for Windows XP often keep their settings there. **User data** brings them, and puts them in the app's own folder and registry key. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
+Where Windows Vista and later keep, in an account's own profile, what an older 32-bit app believed it wrote to its folder under `Program Files`, or to the PC's part of the registry, where only administrators may write. Files go in the account's `AppData\Local\VirtualStore`, and registry values in its own part of the registry, under `Software\Classes\VirtualStore`. Windows gives them back when the app reads, so the app never knows. Apps made for Windows XP often keep their settings there. **User Data** brings them, and puts them in the app's own folder and registry key. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
 
 ### Visual C++ runtime
 

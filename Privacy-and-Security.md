@@ -11,7 +11,7 @@ Two things matter most:
 
 An installer holds the app's files and settings, so it can hold anything the app keeps in them. The two options decide how much of you goes along.
 
-**With User data off**, which is the default, the build leaves out:
+**With User Data off**, which is the default, the build leaves out:
 
 - the app's data folders;
 - what the app remembers for you in the registry, such as recent files, saved sessions, and the servers you connected to;
@@ -20,15 +20,15 @@ An installer holds the app's files and settings, so it can hold anything the app
 - what else was in your `Path`, keeping only the app's entries;
 - the names and paths of data files that are not going in.
 
-**With License and activation data off**, which is also the default, license files and values are not captured at all, including a serial number typed into a setup. Only their names are noted.
+**With License and Activation Data off**, which is also the default, license files and values are not captured at all, including a serial number typed into a setup. Only their names are noted.
 
-**With User data on**, the installer also records the name of the PC and of the account whose data it holds. The installer's window shows the PC's name as **Captured from**, and the account's beside the **User data** option, as "This holds the data of …".
+**With User Data on**, the installer also records the name of the PC and of the account whose data it holds. The installer's window shows the PC's name as **Captured From**, and the account's beside the **User Data** option, as "This holds the data of …".
 
 What the app keeps in its own program folder, and in its machine-wide settings, goes as it is, whatever the options. An app can keep the PC's name there, and nothing looks for it. See [What goes in an installer](What-Goes-in-an-Installer#how-the-options-change-what-goes-in) for the full list.
 
 ## The last look
 
-With **User data** off, a build looks one last time through what the installer says about the app: its list of files and settings, and its registry settings, services, drivers, tasks, shortcuts, variables, reports, and restore plan. It looks for your account's name, your profile folder, the PC's name, and your account's SID. It looks in each way text is usually stored in a file, ignoring case, and for anyone's folder under `Users` and anyone's SID by their shape.
+With **User Data** off, a build looks one last time through what the installer says about the app: its list of files and settings, and its registry settings, services, drivers, tasks, shortcuts, variables, reports, and restore plan. It looks for your account's name, your profile folder, the PC's name, and your account's SID. It looks in each way text is usually stored in a file, ignoring case, and for anyone's folder under `Users` and anyone's SID by their shape.
 
 If it finds any, the done screen says so right after its first message and tiles, before anything else, by kind and by where, and never what. For example: "This package mentions the PC's name in registry values (2)." It changes nothing and stops nothing, because what it found may be what makes the app work. You decide whether to share that installer.
 
@@ -50,7 +50,7 @@ They are named when you build, and in the installer, never with what they hold. 
 
 The rules go by names and a few shapes of text. They cannot find every secret:
 
-- They do not look inside the app's own files. A password in a settings file, a database, or a format of the app's own is copied like the rest of the file. That goes for everything **User data** adds too.
+- They do not look inside the app's own files. A password in a settings file, a database, or a format of the app's own is copied like the rest of the file. That goes for everything **User Data** adds too.
 - A value whose name does not say what it holds, such as `Data` or `Blob1`, is captured unless its contents have one of the shapes the rules know.
 - Rules that caught more would break more apps, so names like `TokenizerPath` and `PasswordPolicyVersion` are kept, and so is a file called `tokens.txt`.
 - What is encrypted some other way than DPAPI is copied as it is.
@@ -122,7 +122,7 @@ See [Moving from a PC over the network](Moving-over-the-Network#how-it-keeps-the
 
 ## Installers built before 0.5.0
 
-**Treat any installer built by a version before 0.5.0 as private. Do not post it or pass it on.** With or without the **User data** option, those can hold:
+**Treat any installer built by a version before 0.5.0 as private. Do not post it or pass it on.** With or without the **User Data** option, those can hold:
 
 - the name of the PC they were built on, and of the account that built them;
 - what apps remember in the registry, such as recent files and the servers you connected to;

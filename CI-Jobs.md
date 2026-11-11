@@ -83,7 +83,7 @@ Runs `elevated_big_package.rs`, with up to two hours and a runner to itself. It 
 
 ### Real apps, build and install
 
-`real-apps-build` installs five real open-source apps from their publishers, at the exact versions and SHA-256 hashes in `real-apps.json`: 7-Zip, PuTTY, Eclipse Mosquitto, windows_exporter, and Git LFS. It checks each works, then builds their installers the way the app does, with both options off and no runtime bundled, and looks through each package for the runner's own account, folders, and tokens before uploading anything. A second step builds again with **User data** on, uploads nothing, and shows each account value arrive and go.
+`real-apps-build` installs five real open-source apps from their publishers, at the exact versions and SHA-256 hashes in `real-apps.json`: 7-Zip, PuTTY, Eclipse Mosquitto, windows_exporter, and Git LFS. It checks each works, then builds their installers the way the app does, with both options off and no runtime bundled, and looks through each package for the runner's own account, folders, and tokens before uploading anything. A second step builds again with **User Data** on, uploads nothing, and shows each account value arrive and go.
 
 `real-apps-install` then runs on three fresh runners. On each, `check-moved-real-apps.ps1` removes any copy of the apps the runner came with, shows every check fails, installs, shows every check passes, removes each app by the command its entry recorded, shows every check fails again, and compares the machine with how it was. It does this once where each app was, and once in a folder of another name. Each check asks Windows to use the thing: pack and unpack an archive, start a COM class, open a file type, start a shortcut, and have a service answer a real client.
 

@@ -73,6 +73,6 @@ The same works for the zip.
 
 - The list of installed apps is on the left. While it loads, the small label at the top right says **Loading**, and then how many apps it found, such as **5 apps**.
 - The window starts in light or dark mode, whichever Windows is in. The sun or moon button at the top right switches it, and the app remembers your choice. See [Files it keeps on a PC](Files-It-Keeps-on-a-PC).
-- Click an app. The right side shows what would go into its installer, and starts working that out at once. Nothing is built until you click **Create installer**.
+- Click an app. The right side shows what would go into its installer, and starts working that out at once. Nothing is built until you click **Create Installer**.
 
 Next: [Building an installer](Building-an-Installer).
