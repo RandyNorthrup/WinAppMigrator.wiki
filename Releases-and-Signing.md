@@ -39,6 +39,7 @@ The `build` job, in order:
 | Step | What it checks or does |
 | --- | --- |
 | Check the tag matches the version | Stops unless the tag is `v` followed by the version in `Cargo.toml`. |
+| Check the release notes can be written | Stops unless `CHANGELOG.md` has a section for this version with a paragraph saying what is new. |
 | Lint | `cargo clippy --locked --workspace --all-targets --all-features -- -D warnings` |
 | Test | `cargo test --locked --workspace --all-features` |
 | Generate third-party license attribution | Installs `cargo-about`, at a pinned version, and regenerates `THIRD-PARTY-LICENSES.md` from the dependencies really compiled in. |
@@ -54,7 +55,7 @@ The `publish` job, after checking the signature:
 | --- | --- |
 | Stage release artifacts | Makes the zip, with the signed app, README, changelog, license, and third-party licenses, and a copy of the app named for the version. Checksums are made last, so they describe the signed files. |
 | Record where the downloads were built | Makes a build-provenance [attestation](Glossary#attestation) for the zip and the exe. |
-| Publish GitHub Release | Publishes the zip, the exe, and `SHA256SUMS.txt`. Its notes say the app, and WinAppMigrator Client inside it, are signed. |
+| Publish GitHub Release | Publishes the zip, the exe, and `SHA256SUMS.txt`. Its notes say what the app is, from `.github/release-notes.md`, what is new, from the paragraph under the version's heading in `CHANGELOG.md`, and which file to download. The `build` job checks first that they can be written, so a version with no such paragraph stops before anything is signed. |
 
 The release has three files: `WinAppMigrator-vX.Y.Z.exe`, `WinAppMigrator-vX.Y.Z-windows-x64.zip`, and `SHA256SUMS.txt`. Neither the stub nor the client is published on its own.
 
