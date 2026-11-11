@@ -91,7 +91,7 @@ What it does, while it runs:
 - **It lets its own two [ports](Glossary#port) through Windows Firewall,** TCP 47732 and UDP 47731, from your local network only.
 - **It answers the app looking for it,** with the PC's name, its Windows, and its [architecture](Glossary#architecture).
 - **Once paired, it answers the app's requests** to describe, list, and read files and folders in the snapshot.
-- **It keeps a record** of the snapshot and the firewall rules, in `%ProgramData%\WinAppMigrator Client\running.txt`, so they can be removed even if it is stopped part-way.
+- **It keeps a record** of the snapshot and the firewall rules, in `%ProgramFiles%\WinAppMigrator Client\running.txt`, so they can be removed even if it is stopped part-way.
 
 What it does not do:
 
@@ -111,6 +111,7 @@ The client's window says what is happening, in its own words:
 | That address "is done", with how many requests it answered | The app closed the link: you clicked **Disconnect**, picked another source, or closed the app |
 | That address "tried a code that is not this one." | A wrong code was tried from that address |
 | "Too many wrong codes. The new pairing code is:" and a code | Five wrong codes were tried, so a new code has replaced the old one |
+| "Too many wrong codes were tried, so no PC can pair with this one now." | 20 wrong codes were tried. Something on your network may be guessing. Stop the client, start it again, and type the new code it shows. |
 | "The link to" an address "ended:" and a reason | The link was lost, or the app asked nothing for 30 minutes. The client keeps running. |
 
 ## Stopping it
@@ -126,7 +127,7 @@ Two more things:
 
 ## How it keeps the old PC safe
 
-- **Only a PC with the code can read anything.** The code is never sent over the network, and what is sent gives anyone listening nothing to work it out from. Anyone else on the network gets one guess each time they connect, and after five wrong guesses the client makes a new code, which it shows. The code is new each time the client runs, unless a script starts it with `--code` and six digits of its own.
+- **Only a PC with the code can read anything.** The code is never sent over the network, and what is sent gives anyone listening nothing to work it out from. Anyone else on the network gets one guess each time they connect, 2 seconds apart, and after five wrong guesses the client makes a new code, which it shows. After 20 wrong guesses it lets no PC pair until it is started again, so a guess gets in one time in fifty thousand at most. The code is new each time the client runs, unless a script starts it with `--code` and six digits of its own.
 - **What crosses the network is encrypted and checked.** A message changed, replayed, or reordered on the way is refused, and the link ends.
 - **While it runs, anyone on your local network can reach it,** and see the PC's name and its Windows. Only the code stands between them and the PC's files. Run it on a network you know, and stop it when the build is done.
 - **What the old PC says of itself is only shown.** What the app reads from it is treated as a drive from another PC is, with the same rules. See [What the app does not touch](Moving-from-a-Connected-Drive#what-the-app-does-not-touch).
@@ -161,7 +162,7 @@ Windows 8 and 10 as the old PC have not been tried, and neither has a real netwo
 | The old PC is not listed under **2. Pick the Old PC** | Check the client is running there and shows a code, and that both PCs are on the same network. Then type its name or address. Across a router, type its address. A firewall other than Windows' own has to let TCP 47732 and UDP 47731 through. |
 | A name "was not found on the network" | Type the old PC's address instead. On the old PC, `ipconfig`, in a command prompt, shows it as "IPv4 Address". |
 | "the old PC could not be reached:" and a reason | Check the client is still running, that the name or address is right, and that no other firewall blocks TCP 47732. |
-| "that is not the code the old PC shows. Check it and try again." | Type the code the client shows now. After five wrong codes it makes a new one, and shows it. |
+| "that is not the code the old PC shows. Check it and try again." | Type the code the client shows now. After five wrong codes it makes a new one, and shows it. After 20, it lets nothing pair until you start it again. |
 | The app cannot read the old PC any more, after a long pause | The client ends a link the app has asked nothing of for 30 minutes. Click **Disconnect**, and pair again with the code it shows. |
 
 ### On the old PC

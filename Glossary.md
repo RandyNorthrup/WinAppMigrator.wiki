@@ -308,7 +308,7 @@ What an installer carries: the app's files, settings, and runtimes, with a [mani
 
 ### Pairing code
 
-The six digits [WinAppMigrator Client](#winappmigrator-client) shows on the old PC, which you type into the app to pair the two PCs. The code itself is never sent over the network. After five wrong codes, the client makes a new one. See [Moving from a PC over the network](Moving-over-the-Network).
+The six digits [WinAppMigrator Client](#winappmigrator-client) shows on the old PC, which you type into the app to pair the two PCs. The code itself is never sent over the network. After five wrong codes, the client makes a new one, and after 20 it lets nothing pair until it is started again. See [Moving from a PC over the network](Moving-over-the-Network).
 
 ### Path variable
 

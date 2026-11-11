@@ -43,6 +43,7 @@ The app lets go of the image, which Windows calls detaching it, when you pick an
 What it cannot open:
 
 - **A VMware `.vmdk` or VirtualBox `.vdi` disk.** Windows cannot open those. Save the disk as a `.vhd` or `.vhdx` first. VirtualBox can do that itself.
+- **A differencing disk,** which only holds what changed since the disk it was made from, such as a Hyper-V checkpoint. Windows would open that other disk too, wherever the image says it is, even on another PC on the network, so the app refuses it before attaching anything. Merge it into the disk it was made from first, with Hyper-V's Edit Disk, and pick that.
 - **A Hyper-V checkpoint, `.avhdx`.** Export the virtual machine's disk, and pick that.
 - **An image Windows already has open,** for example one you mounted in File Explorer. Whatever opened it may be writing to it, so it is refused. Pick its drive under **Connected Drive…** instead, or detach it first.
 - **A volume locked with [BitLocker](Glossary#bitlocker).** It has to be unlocked first, and the app does not do that. Mount the image in Windows yourself, unlock it, and pick its drive under **Connected Drive…**.

@@ -22,30 +22,37 @@ To retry a run that failed before publishing, start the workflow by hand from th
 
 ## What the release workflow does
 
-`release.yml` has three jobs, each on `windows-latest`, and each waits for the one before. Only one release run per tag goes at a time.
+`release.yml` has five jobs, each on `windows-latest`, and each waits for the one before. Only one release run per tag goes at a time. Building and signing are kept apart: every step of a job that may sign in to Azure could sign anything, so the jobs that build, test, or install anything from crates.io get no secrets and a token that can only read, and the jobs that sign run only pinned actions.
 
 | Job | Name in GitHub | What it does |
 | --- | --- | --- |
 | `client` | Build the client for Windows 7 and later | Runs `scripts/build-client.ps1`, which builds WinAppMigrator Client for Windows 7 and later, and hands the client on, unsigned, for a day. See [Building and testing](Building-and-Testing#the-client). |
 | `sign-client` | Sign the client | Signs the client with Azure Artifact Signing, and hands it on, signed. It uses the `release` environment, and runs only pinned actions: nothing from the repository or crates.io runs once it can sign, and the client itself is not run. See [why the client may be signed](#why-the-client-may-be-signed). |
-| `release` | Build, sign, and publish Windows x64 release | Everything else, below. |
+| `build` | Build and check Windows x64 release | Checks, builds, and tests, below, with no secrets and a token that can only read, and hands on the app, unsigned, and the third-party licenses, for a day. |
+| `sign` | Sign the app | Signs `winappmigrator.exe` with Azure Artifact Signing, checks that its signature is `Valid`, the signer is `CN=Randy Northrup`, and it has a timestamp, and hands it on. Like `sign-client`, it uses the `release` environment and runs only pinned actions. It is the only job that signs the app. |
+| `publish` | Publish Windows x64 release | Checks the app's signature again, then stages, checksums, records where the downloads were built, and publishes, below. It is not in the `release` environment, so its sign-in token is not one Azure accepts. |
 
-The `release` job, in order:
+Neither signing job restores its signing tools from GitHub's cache, which a job that builds could write to.
+
+The `build` job, in order:
 
 | Step | What it checks or does |
 | --- | --- |
 | Check the tag matches the version | Stops unless the tag is `v` followed by the version in `Cargo.toml`. |
 | Lint | `cargo clippy --locked --workspace --all-targets --all-features -- -D warnings` |
 | Test | `cargo test --locked --workspace --all-features` |
-| Generate third-party license attribution | Installs `cargo-about` and regenerates `THIRD-PARTY-LICENSES.md` from the dependencies really compiled in. This installs a tool from crates.io, so it runs before anything can sign in to Azure. |
+| Generate third-party license attribution | Installs `cargo-about`, at a pinned version, and regenerates `THIRD-PARTY-LICENSES.md` from the dependencies really compiled in. |
 | Build installer stub (release) | `cargo build --locked --release -p winappmigrator-installer` |
 | Check the stub is unsigned | Stops if `Get-AuthenticodeSignature` says the stub is anything but `NotSigned`. |
 | Take the signed client, and check its signature | Takes the client the `sign-client` job signed, and stops unless its signature is `Valid`, the signer is `CN=Randy Northrup`, and it has a timestamp. It is checked here too, as what this job takes from another. |
 | Build app with embedded stub and client (release) | Builds the app with `WINAPPMIGRATOR_INSTALLER_STUB` pointing at that stub, and `WINAPPMIGRATOR_CLIENT` at the signed client. A release build fails without either. |
 | Check the app embeds the stub, and the signed client | Stops unless the app holds that stub, and that signed client, byte for byte. |
-| Sign in to Azure, and sign the app | Signs `winappmigrator.exe` with Azure Artifact Signing. It is the only file this job signs. |
-| Check the signature | Stops unless the app's signature is `Valid`, the signer is `CN=Randy Northrup`, and it has a timestamp. |
-| Stage release artifacts | Makes the zip, with the app, README, changelog, license, and third-party licenses, and a copy of the app named for the version. Checksums are made last, so they describe the signed files. |
+
+The `publish` job, after checking the signature:
+
+| Step | What it checks or does |
+| --- | --- |
+| Stage release artifacts | Makes the zip, with the signed app, README, changelog, license, and third-party licenses, and a copy of the app named for the version. Checksums are made last, so they describe the signed files. |
 | Record where the downloads were built | Makes a build-provenance [attestation](Glossary#attestation) for the zip and the exe. |
 | Publish GitHub Release | Publishes the zip, the exe, and `SHA256SUMS.txt`. Its notes say the app, and WinAppMigrator Client inside it, are signed. |
 

@@ -40,6 +40,7 @@ If nothing here helps, see [Getting help](#getting-help) at the end.
 | An image "is not a disk image Windows can attach (.vhd or .vhdx)" | Pick a `.vhd` or `.vhdx`. Save a VMware or VirtualBox disk as one of those first. For a Hyper-V checkpoint, `.avhdx`, export the virtual machine's disk. |
 | An image "could not be attached: Windows already has it attached, and whatever attached it may be writing to it." | It is open somewhere else, for example mounted in File Explorer. Pick its drive under **Connected Drive…** instead, or detach it, then pick it again. |
 | An image "has no volume with Windows on it that could be read. A volume encrypted with BitLocker has to be unlocked first." | Check it is an image of the drive Windows was installed on. If it is locked with [BitLocker](Glossary#bitlocker), mount it in Windows yourself, unlock it, and pick its drive under **Connected Drive…**. |
+| An image "is a differencing disk, which only holds what changed since the disk it was made from" | Merge it into the disk it was made from, with Hyper-V's Edit Disk, and pick that. |
 | An image "could not be attached:" and another reason | The reason is Windows' own. Read it, check nothing else is using the image, and try again. |
 
 ### Reading a PC over the network
@@ -51,7 +52,7 @@ The full list, including what the client says on the old PC, is in [Moving from 
 | The old PC is not listed under **2. Pick the Old PC** | Check the client is running there and shows a code, and that both PCs are on the same network. Then type its name or address. Across a router, type its address. A firewall other than Windows' own has to let TCP 47732 and UDP 47731 through. |
 | A name "was not found on the network" | Type the old PC's address instead. |
 | "the old PC could not be reached:" and a reason | Check the client is still running, and that the name or address is right. |
-| "that is not the code the old PC shows. Check it and try again." | Type the code the client shows now. After five wrong codes, it makes a new one. |
+| "that is not the code the old PC shows. Check it and try again." | Type the code the client shows now. After five wrong codes, it makes a new one. After 20, it lets nothing pair until you start it again. |
 | On the old PC, Windows says the client's publisher is unknown | That is expected only on a Windows 7 without Microsoft's 2020 root certificate, which cannot check the client's signature. There, choose **Yes** only for a client you saved from the app yourself. Anywhere else, the prompt should name Randy Northrup. If it does not, do not run that copy. |
 | The app cannot read the old PC any more, after a long pause | The client ends a link the app has asked nothing of for 30 minutes. Click **Disconnect**, and pair again. |
 

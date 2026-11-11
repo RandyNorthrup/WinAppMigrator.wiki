@@ -110,7 +110,7 @@ WinAppMigrator Client is signed, unlike the stub, because it never runs anything
 
 With **Network PC…**, the app reads another PC through [WinAppMigrator Client](Glossary#winappmigrator-client), which runs there with administrator rights. What the app reads from it is treated as a drive from another PC is, with the same rules. The link adds this:
 
-- **Only a PC with the code can read anything.** The six-digit [pairing code](Glossary#pairing-code) is never sent over the network, and what is sent gives anyone listening nothing to work it out from. Anyone else on the network gets one guess each time they connect, and the client makes a new code after five wrong ones.
+- **Only a PC with the code can read anything.** The six-digit [pairing code](Glossary#pairing-code) is never sent over the network, and what is sent gives anyone listening nothing to work it out from. Anyone else on the network gets one guess each time they connect, 2 seconds apart, and the client makes a new code after five wrong ones. After 20 it lets nothing pair until it is started again.
 - **What crosses the network is encrypted and checked.** A message changed, replayed, or reordered on the way is refused, and the link ends.
 - **The client only reads,** and only inside its [snapshot](Glossary#snapshot) of the Windows drive. It never follows a [link](Glossary#link). On the old PC, it writes only its own record, the snapshot, two firewall rules, and the copy of itself it runs from, and removes them when it stops, or on its next run.
 - **While it runs, anyone on your local network can reach it,** and see the PC's name and Windows. Only the code stands between them and the PC's files. Run it on a network you know, and stop it when the build is done.
