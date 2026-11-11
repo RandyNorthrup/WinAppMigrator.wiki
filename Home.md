@@ -45,7 +45,7 @@ Before you rely on it, especially for a one-way move off a failing PC, read [Lim
 
 ## Which Version This Describes
 
-This wiki describes **WinAppMigrator 0.6.0**. Three things in it are new in 0.6.0, and 0.5.0 does not have them:
+This wiki describes **WinAppMigrator 0.6.1**, which closes security gaps in 0.6.0, mostly in WinAppMigrator Client, and puts the screens' titles, labels, and buttons in title case. If you use the client, use 0.6.1's. Three things are new since 0.5.0, in 0.6.0:
 
 - reading a [disk image](Moving-from-a-Connected-Drive#pick-a-disk-image) of another PC's drive, a `.vhd` or `.vhdx`, with **Disk Image…**;
 - moving [apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81) to Windows 10 or 11;

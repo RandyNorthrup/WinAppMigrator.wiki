@@ -87,8 +87,8 @@ Releases before `v0.5.0` were not signed. `v0.5.0` is the first release this pat
 ### Checking a Release
 
 ```powershell
-gh attestation verify .\WinAppMigrator-v0.6.0.exe --repo RandyNorthrup/WinAppMigrator
-(Get-AuthenticodeSignature .\WinAppMigrator-v0.6.0.exe).SignerCertificate.Subject
+gh attestation verify .\WinAppMigrator-v0.6.1.exe --repo RandyNorthrup/WinAppMigrator
+(Get-AuthenticodeSignature .\WinAppMigrator-v0.6.1.exe).SignerCertificate.Subject
 ```
 
 The same `gh attestation verify` works for the zip. See [Getting started](Getting-Started#check-the-download). The client the app saves, `WinAppMigrator Client.exe`, can be checked with `Get-AuthenticodeSignature` the same way. It has no attestation of its own, as it is published only inside the app.

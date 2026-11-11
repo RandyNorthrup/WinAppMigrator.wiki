@@ -2,7 +2,7 @@
 
 Installers and uninstallers can run with no window, for scripts, for installing on many PCs, or on a PC without [Direct3D 12](Glossary#direct3d-12). The app itself has no command line: it always opens its window.
 
-Everything on this page is taken from the code at version 0.6.0. The README has the same in [Automating the installer](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/README.md#automating-the-installer).
+Everything on this page is taken from the code at version 0.6.1. The README has the same in [Automating the installer](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/README.md#automating-the-installer).
 
 ## Before You Start
 

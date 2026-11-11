@@ -114,7 +114,7 @@ The original of a file the install replaced, kept because you had changed the re
 Nothing. It is open source, under the [MIT license](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/LICENSE).
 
 **Which version does this wiki describe?**
-0.6.0. Three things in it are new in 0.6.0: reading a disk image, moving apps off Windows 7, Vista, 8, or 8.1, and reading another PC over the network. The repository's documents are the authority. See [Home](Home#which-version-this-describes).
+0.6.1. It closes security gaps in 0.6.0, mostly in WinAppMigrator Client, and puts the screens' titles, labels, and buttons in title case. Three things are new since 0.5.0, in 0.6.0: reading a disk image, moving apps off Windows 7, Vista, 8, or 8.1, and reading another PC over the network. The repository's documents are the authority. See [Home](Home#which-version-this-describes).
 
 **Where do I report a problem?**
 In [the issues](https://github.com/RandyNorthrup/WinAppMigrator/issues). Never attach an installer. A security problem goes privately, through [GitHub's security advisories](https://github.com/RandyNorthrup/WinAppMigrator/security/advisories/new). See [Troubleshooting](Troubleshooting#getting-help).
