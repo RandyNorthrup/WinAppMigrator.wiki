@@ -1,10 +1,10 @@
-# Files it keeps on a PC
+# Files It Keeps on a PC
 
 This page lists every folder and file the app, an installer, an uninstaller, and WinAppMigrator Client create, and why. Paths use Windows' usual short forms: `%ProgramData%` is normally `C:\ProgramData`, `%ProgramFiles%` is `C:\Program Files`, `%LOCALAPPDATA%` is `C:\Users\You\AppData\Local`, and `%USERPROFILE%` is `C:\Users\You`.
 
 Most of it lives in one folder, `%ProgramData%\WinAppMigrator`, which only administrators can open. That matters, because what is kept there decides what runs with full rights later, and can hold secrets.
 
-## The app, on the old PC
+## The App, on the Old PC
 
 The app needs no install. It does not add itself to Settings, the Start menu, or anything else.
 
@@ -20,7 +20,7 @@ The app needs no install. It does not add itself to Settings, the Start menu, or
 
 The app also removes, when it starts, a temporary folder older versions left in `%TEMP%`, named `winappmigrator-stub-` and a number.
 
-## WinAppMigrator Client, on the old PC
+## WinAppMigrator Client, on the Old PC
 
 The client needs no install, and adds nothing to Settings or the Start menu. While it runs, it keeps four things on the old PC. See [Moving from a PC over the network](Moving-over-the-Network).
 
@@ -31,7 +31,7 @@ The client needs no install, and adds nothing to Settings or the Start menu. Whi
 | Two Windows Firewall rules, "WinAppMigrator Client (link)" and "WinAppMigrator Client (discovery)" | Windows Firewall | Let the client's own [ports](Glossary#port), TCP 47732 and UDP 47731, through, from the local network only | The same |
 | Its record | `%ProgramFiles%\WinAppMigrator Client\running.txt` | Names the snapshot, so that it and the rules can be removed even if the client was stopped part-way. Held open while the client runs, which is how a second one knows not to start. | When you press Enter or close the window. If the PC shut down while the client ran, the next run removes what it names, and starts a new record. Version 0.6.0 kept it in a `WinAppMigrator Client` folder in ProgramData instead, which stays, empty. |
 
-## An installer, on the new PC
+## An Installer, on the New PC
 
 | What | Where | Why | When it goes |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ The client needs no install, and adds nothing to Settings or the Start menu. Whi
 
 While a file is being written or removed, an install or uninstall holds the folder it is in by keeping a hidden file named `.wam-pin-` and some random letters open in it. It removes that file straight after. Only a power cut at that moment can leave one, empty and harmless.
 
-## An uninstaller
+## An Uninstaller
 
 | What | Where | Why | When it goes |
 | --- | --- | --- | --- |
@@ -60,11 +60,11 @@ While a file is being written or removed, an install or uninstall holds the fold
 | Originals beside changed files | Next to the changed file, named like `settings.ini.before-install` | A file the install replaced, where you have changed the file that replaced it since. Your change stays, and the original is not lost. | Stays until you delete it |
 | Files you changed or added | Where they are | They are yours | Stay |
 
-## Reading the logs
+## Reading the Logs
 
 Logs are plain text. The date and time in each name are in UTC. Open one from an administrator's account. They name paths and registry keys, and never what a registry value, license file, or environment variable holds, which a test in the project checks.
 
-## Cleaning up
+## Cleaning Up
 
 - To remove everything the app keeps for itself: delete `%LOCALAPPDATA%\WinAppMigrator`, and the logs under `%ProgramData%\WinAppMigrator\logs`.
 - **Do not delete** `%ProgramData%\WinAppMigrator\installs` while an app installed this way is still on the PC. It is what that app's uninstaller works from, and each install's `backups` folder holds the only copies of the files that install replaced. Uninstall the app first, from Settings.

@@ -1,16 +1,16 @@
-# Moving from a connected drive or a disk image
+# Moving from a Connected Drive or a Disk Image
 
 If the old PC will not start, you can still build an installer from an app on its drive. Take the drive out, connect it to a working PC, and point the app at it. You can also point it at a [disk image](Glossary#disk-image) of that drive. This page explains how, what the app does and does not touch, and what happens to an app from Windows 7, Vista, 8, or 8.1.
 
 If the old PC still starts, and is on the same network as a PC with Windows 10 or 11, you may not need to take anything out. The app can read it over the network instead, through a small program you run on it. See [Moving from a PC over the network](Moving-over-the-Network).
 
-## Before you start
+## Before You Start
 
 - **If the drive is failing, make a copy of it first.** Reading a failing drive can finish it off. Copy the whole drive to a [disk image](Glossary#disk-image) on a healthy drive, and use the image instead of the drive. From 0.6.0, the app opens a `.vhd` or `.vhdx` image itself: see [Pick a disk image](#pick-a-disk-image). With 0.5.0, mount the image so it has a drive letter, and pick that as a connected drive.
 - **Connect it to a PC you can afford to lose,** if you do not know who has had that drive. Windows itself reads the drive's registry files when the app loads them, and a drive made on purpose to attack Windows could do so without any fault in this project. The same goes for an image.
 - **Run the app on the working PC.** It needs Windows 10 or 11, and administrator rights, which it asks for when it starts. The drive or image can have an older Windows: see [Apps from Windows 7, Vista, 8, or 8.1](#apps-from-windows-7-vista-8-or-81).
 
-## Pick the drive
+## Pick the Drive
 
 1. Connect the drive. Note the letter Windows gives it, such as `E:`.
 2. In the app, under **Scan Source**, click **Connected Drive…**.
@@ -20,7 +20,7 @@ If the old PC still starts, and is on the same network as a PC with Windows 10 o
 
 From here, everything works as in [Building an installer](Building-an-Installer).
 
-## Pick a disk image
+## Pick a Disk Image
 
 A disk image is a whole drive saved as one file. The app reads an image of another PC's drive just as it reads a connected drive. It takes a `.vhd` or `.vhdx` file, the kinds Windows itself can open. These make one:
 
@@ -48,17 +48,17 @@ What it cannot open:
 - **An image Windows already has open,** for example one you mounted in File Explorer. Whatever opened it may be writing to it, so it is refused. Pick its drive under **Connected Drive…** instead, or detach it first.
 - **A volume locked with [BitLocker](Glossary#bitlocker).** It has to be unlocked first, and the app does not do that. Mount the image in Windows yourself, unlock it, and pick its drive under **Connected Drive…**.
 
-## Whose data
+## Whose Data
 
 If you turn on **User Data**, the app reads one account's data from the drive. It starts at whoever last signed in to that Windows, or the only account that has data for the app. If more than one account has data, **Whose Data** lets you choose.
 
-## What the installer says about where the app was
+## What the Installer Says About Where the App Was
 
 Paths on the drive are read as the old PC called them. So if an app was in `C:\Program Files\Fabrikam Data Sync` on the old PC, and the drive is `E:` here, the installer still offers `C:\Program Files\Fabrikam Data Sync` as the install location on the new PC, not `E:\...`.
 
 An app from a 32-bit Windows is the exception. The installer offers `C:\Program Files (x86)\Fabrikam Data Sync` for it, which is where 64-bit Windows keeps a 32-bit app. See [Apps from Windows 7, Vista, 8, or 8.1](#apps-from-windows-7-vista-8-or-81).
 
-## What the app does not touch
+## What the App Does Not Touch
 
 - **It does not write to the drive.** To read the drive's registry, the app copies the registry files, which Windows calls [hives](Glossary#hive), into a folder only administrators can open, `%ProgramData%\WinAppMigrator\hives`, and reads the copies. Loading a hive where it is could write to it, which is why it uses copies. The copies are removed afterward, or, if another program is holding them, the next time the app starts. If the app is stopped part-way, it removes what is left the next time it starts.
 - **It does not write to a disk image either.** It opens the image read-only, with no drive letter. Each volume on it is opened on a folder inside `%ProgramData%\WinAppMigrator\images`, which only administrators can open, and that folder is removed when the image is detached. See [Files it keeps on a PC](Files-It-Keeps-on-a-PC).
@@ -68,7 +68,7 @@ An app from a 32-bit Windows is the exception. The installer offers `C:\Program 
 
 The app runs with administrator rights and reads a drive it has no reason to trust, so these rules matter. The full detail is in [SECURITY.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/SECURITY.md#a-drive-from-another-pc).
 
-## What stays behind
+## What Stays Behind
 
 - **What was on another drive of the old PC.** Only what is on the connected drive can be read. An app or its data kept on the old PC's `D:` drive, for example, stays behind, and the build says so.
 - **What was reached through a link.** It stays behind, for the reason above.
@@ -105,11 +105,11 @@ What does not work on Windows 11, whatever the app does:
 
 The full detail is in [docs/discovery.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/discovery.md#a-drive-from-windows-7-or-vista-8-or-81).
 
-## What a build cannot check
+## What a Build Cannot Check
 
 A build can read what is on a connected drive, but cannot check that the drive is what it says it is. Build only from a drive you have reason to trust, and read what the screen lists before you build.
 
-## What has been tested
+## What Has Been Tested
 
 This path is tested on GitHub's machines with a virtual drive ([VHD](Glossary#vhd)) built on the test machine and made to look like another PC's, including some made hostile on purpose. A real drive from another PC has not been tested there.
 

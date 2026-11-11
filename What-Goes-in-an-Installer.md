@@ -1,8 +1,8 @@
-# What goes in an installer
+# What Goes in an Installer
 
 An installer holds what the app needs to work on the new PC, and as little else as possible. This page lists each kind of thing, how it is found, how the two options change it, and what is always left out.
 
-## How things are found
+## How Things Are Found
 
 The app uses three kinds of evidence, in this order of trust:
 
@@ -12,7 +12,7 @@ The app uses three kinds of evidence, in this order of trust:
 
 What is close to a name, but not exact, is offered for you to tick, under **Might Also Be Part of It**. See [Near matches](Glossary#near-match).
 
-## Each kind of thing
+## Each Kind of Thing
 
 | What | Goes in? | Notes |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ What is close to a name, but not exact, is offered for you to tick, under **Migh
 | **Near matches** | Only if you tick them | Up to 200 are offered. Once ticked, each goes through the same checks as everything else. |
 | **The app's entry in Settings** | Yes, changed | It goes with this project's uninstaller in place of the old one. What was only true on the old PC is dropped. |
 
-## User data
+## User Data
 
 With **User Data** on, these come along, for one account:
 
@@ -55,9 +55,9 @@ Files that OneDrive keeps online only are listed but not copied, so a build neve
 
 An installer holds **one account's** data. If more than one account has data for the app, you choose whose with **Whose Data**. On the new PC it goes to whoever is signed in.
 
-## How the options change what goes in
+## How the Options Change What Goes In
 
-### With User data off
+### With User Data Off
 
 This is the default. Beyond leaving out the data folders above:
 
@@ -70,7 +70,7 @@ This is the default. Beyond leaving out the data folders above:
 
 So the app should start on the new PC much as it would for someone new, except for what it keeps among its own program files and machine-wide settings, which go as they are.
 
-### With License and activation data off
+### With License and Activation Data Off
 
 This is the default. License files, license values, license stores, and license settings of services, command lines, and variables are not captured at all. A serial number typed into the app's setup counts as license data too. Only their names are noted, under **Left Out, and Why**, and in the installer.
 
@@ -78,7 +78,7 @@ With it on, license files and stores go in, and so do license values in your acc
 
 WinAppMigrator never decrypts license data and never gets around activation. A license tied to the old PC may need activating again. See [Privacy and security](Privacy-and-Security#licenses).
 
-## What is always left out
+## What Is Always Left Out
 
 | What | Why |
 | --- | --- |
@@ -95,7 +95,7 @@ WinAppMigrator never decrypts license data and never gets around activation. A l
 | How the app's own setup would remove it | Its old uninstall command, its Inno Setup log `unins000.dat`, where an MSI setup was run from, and who it was registered to. None of that would work, or be true, on the new PC. |
 | Microsoft Store apps | They are not listed at all. |
 
-## What the installer refuses
+## What the Installer Refuses
 
 An installer runs with full rights, and nothing proves who built a package, so the installer checks everything a package asks for when it installs, not only when it was built. It refuses, and lists:
 
@@ -113,7 +113,7 @@ A list of what is dangerous can never be complete. So any registry values outsid
 
 The full rules are in [SECURITY.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/SECURITY.md#what-to-know-before-you-run-an-installer). How things are found is in [docs/discovery.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/discovery.md).
 
-## What it can miss
+## What It Can Miss
 
 - **A folder or setting under a name nothing like the app's.** Only what is close to the name is offered. Check what the screen lists. If it looks wrong, do not rely on that installer.
 - **An app made of several entries.** It only gets its own, unless you tick the rest under **Might Also Be Part of It**. Another app in the list is never offered: build it by itself.

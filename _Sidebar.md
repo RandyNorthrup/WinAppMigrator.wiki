@@ -1,39 +1,39 @@
 **[Home](Home)**
 
-**Start here**
+**Start Here**
 
-- [Getting started](Getting-Started)
-- [How it works](How-It-Works)
+- [Getting Started](Getting-Started)
+- [How It Works](How-It-Works)
 
-**Using it**
+**Using It**
 
-- [Building an installer](Building-an-Installer)
-- [Installing on the new PC](Installing-on-the-New-PC)
-- [Undoing an install](Undoing-an-Install)
-- [What goes in an installer](What-Goes-in-an-Installer)
-- [Privacy and security](Privacy-and-Security)
+- [Building an Installer](Building-an-Installer)
+- [Installing on the New PC](Installing-on-the-New-PC)
+- [Undoing an Install](Undoing-an-Install)
+- [What Goes in an Installer](What-Goes-in-an-Installer)
+- [Privacy and Security](Privacy-and-Security)
 
-**Special cases**
+**Special Cases**
 
-- [Moving from a drive or a disk image](Moving-from-a-Connected-Drive)
-- [Moving from a PC over the network](Moving-over-the-Network)
-- [Big apps](Big-Apps)
+- [Moving from a Drive or a Disk Image](Moving-from-a-Connected-Drive)
+- [Moving from a PC over the Network](Moving-over-the-Network)
+- [Big Apps](Big-Apps)
 - [Runtimes](Runtimes)
-- [Command line](Command-Line)
+- [Command Line](Command-Line)
 
 **Reference**
 
-- [Files it keeps on a PC](Files-It-Keeps-on-a-PC)
-- [Requirements and testing](Requirements-and-Testing)
+- [Files It Keeps on a PC](Files-It-Keeps-on-a-PC)
+- [Requirements and Testing](Requirements-and-Testing)
 - [Limitations](Limitations)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 - [Glossary](Glossary)
 
-**For developers**
+**For Developers**
 
-- [Project layout](Project-Layout)
-- [Code map](Code-Map)
-- [Building and testing](Building-and-Testing)
-- [CI jobs](CI-Jobs)
-- [Releases and signing](Releases-and-Signing)
+- [Project Layout](Project-Layout)
+- [Code Map](Code-Map)
+- [Building and Testing](Building-and-Testing)
+- [CI Jobs](CI-Jobs)
+- [Releases and Signing](Releases-and-Signing)

@@ -1,8 +1,8 @@
-# Moving from a PC over the network
+# Moving from a PC over the Network
 
 If the old PC still starts, you do not have to take anything out of it. WinAppMigrator, on a PC with Windows 10 or 11, can read the old PC over your network, through a small program you run there, [WinAppMigrator Client](Glossary#winappmigrator-client). The old PC can have Windows 7 or later. This page explains how, what the client does and does not do, and what to do if something goes wrong.
 
-## Which way to use
+## Which Way to Use
 
 | Your old PC | Use |
 | --- | --- |
@@ -13,14 +13,14 @@ If the old PC still starts, you do not have to take anything out of it. WinAppMi
 
 Over the network, nothing is unplugged, and no copy of the whole drive is made. Only what the build reads crosses the network: an app's files and settings, never the whole drive. The app runs on the PC you build on, usually the new one, and the installer is written there.
 
-## Before you start
+## Before You Start
 
 - **On the PC you build on:** WinAppMigrator, on Windows 10 or 11, as for any build. See [Getting started](Getting-Started).
 - **On the old PC:** Windows 7, 8, 10, or 11, 32-bit or 64-bit, and an administrator's account or password, since the client asks for administrator rights. It needs no internet.
 - **Both PCs on the same local network,** such as the same home router. Across a router, you type the old PC's name or address instead of picking it.
 - **A USB drive, or a folder the old PC can reach,** such as a shared folder, to carry the client over.
 
-## Step 1: Put the client on the old PC
+## Step 1: Put the Client on the Old PC
 
 In the app, under **Scan Source**, click **Network PC…**. Three steps take the place of the list of apps, and the right side says "Pair with the Old PC".
 
@@ -40,7 +40,7 @@ The app saves two files there: `WinAppMigrator Client.exe`, and `WinAppMigrator 
 
 The client is one small program, the same for Windows 7, 8, 10, and 11, 32-bit or 64-bit. The app carries it, so there is nothing else to download. It is [signed](Glossary#signature), as the app is, with Randy Northrup as its publisher.
 
-## Step 2: Run the client on the old PC
+## Step 2: Run the Client on the Old PC
 
 1. **Close the app you are moving.** The client reads a [snapshot](Glossary#snapshot) of the drive, taken when it starts, so closing the app first means its files are as it left them. What changes on the old PC after the client starts is not seen.
 2. **Double-click `WinAppMigrator Client.exe`.** Windows asks whether to let it make changes, and names Randy Northrup as its verified publisher. Choose **Yes**. On a Windows 7 without Microsoft's 2020 root certificate, Windows cannot check a signature of this kind, and says the publisher is unknown instead. See [How it keeps the old PC safe](#how-it-keeps-the-old-pc-safe).
@@ -52,7 +52,7 @@ Leave its window open until the build is done.
   <img alt="WinAppMigrator Client in a console window on Windows 7, showing the PC's name, its Windows, the pairing code, and that the new PC paired, read what it needed, and is done" src="https://raw.githubusercontent.com/RandyNorthrup/WinAppMigrator/main/docs/images/client-windows7.png" width="640">
 </p>
 
-## Step 3: Pick the old PC, and type the code
+## Step 3: Pick the Old PC, and Type the Code
 
 Back in the app:
 
@@ -79,7 +79,7 @@ From here, everything works as in [Building an installer](Building-an-Installer)
 
 **Disconnect**, where a drive has **Change…**, ends the link and goes back to the three steps, to pair with that PC again or another. Picking another source ends it too.
 
-## What the client does, and does not do
+## What the Client Does, and Does Not Do
 
 The client is a go-between, and nothing more. The app, on the other PC, does all the work of looking at an app and building its installer.
 
@@ -100,7 +100,7 @@ What it does not do:
 - **It does not send the whole drive.** Only what the build reads crosses the network.
 - **It does not need the internet.**
 
-## What you see on the old PC
+## What You See on the Old PC
 
 The client's window says what is happening, in its own words:
 
@@ -114,7 +114,7 @@ The client's window says what is happening, in its own words:
 | "Too many wrong codes were tried, so no PC can pair with this one now." | 20 wrong codes were tried. Something on your network may be guessing. Stop the client, start it again, and type the new code it shows. |
 | "The link to" an address "ended:" and a reason | The link was lost, or the app asked nothing for 30 minutes. The client keeps running. |
 
-## Stopping it
+## Stopping It
 
 When the build is done, press Enter in the client's window, or close the window. Enter says "Stopping: removing the snapshot and the firewall rules...", removes both, and its record, and stops, and the copy it ran from is removed a moment later. Closing the window does the same out of sight: a second client with no window, which it started for this, removes them, and then the copy, as soon as the window is gone. Stop it only when you are done, since the app reads from it while it looks at an app and while it builds.
 
@@ -125,7 +125,7 @@ Two more things:
 - **If the app asks it nothing for 30 minutes,** the client ends that link. It keeps running, with its snapshot and rules. To read the PC again, click **Disconnect** in the app, and pair again.
 - **Only one client runs on a PC at a time.** A second says "the client is already running on this PC, or is cleaning up after one that was closed. Use that one, or wait a moment and start this again."
 
-## How it keeps the old PC safe
+## How It Keeps the Old PC Safe
 
 - **Only a PC with the code can read anything.** The code is never sent over the network, and what is sent gives anyone listening nothing to work it out from. Anyone else on the network gets one guess each time they connect, 2 seconds apart, and after five wrong guesses the client makes a new code, which it shows. After 20 wrong guesses it lets no PC pair until it is started again, so a guess gets in one time in fifty thousand at most. The code is new each time the client runs, unless a script starts it with `--code` and six digits of its own.
 - **What crosses the network is encrypted and checked.** A message changed, replayed, or reordered on the way is refused, and the link ends.
@@ -136,7 +136,7 @@ Two more things:
 
 The methods it uses, and the detail, are in [SECURITY.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/SECURITY.md#another-pc-over-the-network). See also [Privacy and security](Privacy-and-Security#another-pc-over-the-network).
 
-## What it cannot do
+## What It Cannot Do
 
 - **It reads only the old PC's Windows drive,** as a snapshot. An app or its data kept on another of that PC's drives stays behind.
 - **A file only its own account may read is left out.** Its permissions let no one else read it, and the client does not get around that.
@@ -145,15 +145,15 @@ The methods it uses, and the detail, are in [SECURITY.md](https://github.com/Ran
 - **A firewall other than Windows' own** has to be told to let the client's ports, TCP 47732 and UDP 47731, through. The client only sets up Windows Firewall.
 - **On a Windows 7 without Microsoft's 2020 root certificate, Windows cannot check the client's signature,** and says its publisher is unknown.
 
-## What has been tested
+## What Has Been Tested
 
 Only by hand, away from GitHub's machines. The client was run on Windows 7 SP1 virtual machines, 32-bit and 64-bit, and on Windows 11 25H2. Five apps were built over the network from the 64-bit one, each in a few seconds, with the same files and settings as from that machine's disk image. Three of them, LegacyNotes, RetroBlocks, and Notepad++, were installed and run on Windows 11. With Windows' own DLLs planted beside the client, on Windows 7, 32-bit and 64-bit, none were loaded into it, before it copied itself or after, through pairing and a whole build.
 
 Windows 8 and 10 as the old PC have not been tried, and neither has a real network between two separate PCs: the virtual machines were on a network of their own, inside the PC that built. The signed client was run on Windows 7 SP1 virtual machines, 32-bit and 64-bit, with none of its later updates. It worked, and Windows read its signature as untrusted, because they lacked Microsoft's 2020 root certificate. With that root added, the 64-bit one read it as valid. On GitHub's machines, the tests only pair the app with the client's own code on one machine. See [Requirements and testing](Requirements-and-Testing#network-pc-by-hand).
 
-## If something goes wrong
+## If Something Goes Wrong
 
-### In the app
+### In the App
 
 | What you see | What to do |
 | --- | --- |
@@ -165,7 +165,7 @@ Windows 8 and 10 as the old PC have not been tried, and neither has a real netwo
 | "that is not the code the old PC shows. Check it and try again." | Type the code the client shows now. After five wrong codes it makes a new one, and shows it. After 20, it lets nothing pair until you start it again. |
 | The app cannot read the old PC any more, after a long pause | The client ends a link the app has asked nothing of for 30 minutes. Click **Disconnect**, and pair again with the code it shows. |
 
-### On the old PC
+### On the Old PC
 
 | What you see | What to do |
 | --- | --- |

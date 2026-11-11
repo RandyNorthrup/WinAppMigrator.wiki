@@ -1,4 +1,4 @@
-# Code map
+# Code Map
 
 *For developers.* Every source file, one line each, grouped by the stage it belongs to. The words come from each file's own `//!` comment where it has one. For how the crates fit together, see [Project layout](Project-Layout). For how discovery works in depth, see [docs/discovery.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/discovery.md), and for the screens, [docs/gui.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/gui.md).
 
@@ -6,7 +6,7 @@ All paths are under `crates/`.
 
 ## winappmigrator-core
 
-### Listing apps
+### Listing Apps
 
 | File | What it does |
 | --- | --- |
@@ -15,7 +15,7 @@ All paths are under `crates/`.
 | `system_context.rs` | Where a scan reads from: the live PC, or a drive from another PC, whose hives it copies and loads. `VolumeMap` is the one place a path recorded on the other PC becomes one that can be read here. A drive is not trusted. `SourceIdentity` says which Windows a PC or drive has, in words, and whether it is older than 10 or 32-bit. |
 | `disk_image.rs` | A disk image of another PC (`.vhd` or `.vhdx`), attached read-only with no drive letter for as long as it is read, and read as a connected drive. Its volumes are mounted on folders under `%ProgramData%\WinAppMigrator\images`. `sweep_leaked_images` detaches what a run that ended without doing so left attached. |
 
-### Another PC over the network
+### Another PC over the Network
 
 | File | What it does |
 | --- | --- |
@@ -95,7 +95,7 @@ All paths are under `crates/`.
 | `path_utils.rs` | Path helpers, Windows' folders read from the registry, who is signed in, starting tools and PowerShell with a fixed environment, and the folder walk every scan uses, which follows no link below where it starts. |
 | `privilege.rs` | Whether this process is elevated, folders only administrators can change, and holding folders so they cannot become links. |
 
-### Tests and examples
+### Tests and Examples
 
 | File | What it does |
 | --- | --- |

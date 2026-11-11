@@ -1,4 +1,4 @@
-# How it works
+# How It Works
 
 This page follows one app from the old PC to the new one, and back out again. Each step links to the page with the detail.
 
@@ -15,7 +15,7 @@ flowchart TD
     H --> J["Later: uninstall from Settings"]
 ```
 
-## On the old PC: the app
+## On the Old PC: The App
 
 **1. List the apps.** The app reads the same list of installed apps that Windows keeps for Settings. It leaves out entries Windows itself hides, which are parts of other apps, and it does not list Microsoft Store apps. It can read this list from the PC it runs on, or from a drive taken out of another PC, or an image of one. That PC can also have an older Windows, such as Windows 7. See [Moving from a connected drive or a disk image](Moving-from-a-Connected-Drive). It can also read an old PC that still runs, over your network, through a small program you run there, WinAppMigrator Client. See [Moving from a PC over the network](Moving-over-the-Network).
 
@@ -47,7 +47,7 @@ You get one `.exe`, or for a very big app an `.exe` and a `.wamdata` file. See [
 
 **5. Copy it over.** Use a USB drive, a network folder, or anything else. If there is a `.wamdata` file, copy it too, into the same folder, with the same name. If you built it on the new PC, reading the old one over the network, it is already there. Treat an installer as private. It can hold more than you expect. See [Privacy and security](Privacy-and-Security).
 
-## On the new PC: the installer
+## On the New PC: The Installer
 
 **6. Open and check.** Double-click the installer and approve the administrator prompt. Before you can click anything, the installer checks its whole package by hash, and checks whether the app can run on this PC at all. See [Installing on the new PC](Installing-on-the-New-PC).
 
@@ -65,11 +65,11 @@ You get one `.exe`, or for a very big app an `.exe` and a `.wamdata` file. See [
 
 **9. If anything goes wrong.** A failure, or a click on **Cancel**, puts back what the install had done, in reverse order, and says if anything could not be put back. A runtime it installed stays, since other programs may use it. This is a [rollback](Glossary#rollback). An install cut off by a crash or a power cut is undone when you next click **Install** in any installer built by WinAppMigrator on that PC. A preview only says it is there.
 
-## Later: taking it back out
+## Later: Taking It Back Out
 
 **10. Uninstall.** The app now has an entry in Settings, like any other app. Uninstalling it runs a small uninstaller that reads the journal and undoes only what the install did. A file you changed since stays. A file the install replaced comes back, or, if the file over it has changed since, goes beside it as a `.before-install` copy. Runtimes stay. Your data and licenses stay unless you ask for them to go. See [Undoing an install](Undoing-an-Install).
 
-## The strict split
+## The Strict Split
 
 The two pieces never do each other's job:
 

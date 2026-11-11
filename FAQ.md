@@ -1,6 +1,6 @@
 # FAQ
 
-## About what it does
+## About What It Does
 
 **Do I need the app's original setup file?**
 No. WinAppMigrator works from what is installed. That is what it is for.
@@ -65,7 +65,7 @@ Not to build, and not to install, as long as the runtimes the app needs were dow
 **Does it send anything anywhere?**
 The programs' own code only goes online to download runtimes from Microsoft when you build. Over the network, what the build reads from the old PC goes to the PC that paired with it, on your local network, encrypted, and the old PC needs no internet. On the new PC, winget, Windows turning on .NET Framework 3.5, or Microsoft's DirectX installer may go online for a runtime that is not inside the installer.
 
-## About the installer
+## About the Installer
 
 **Why does Windows say "Unknown publisher" for my installer?**
 Installers you build are not signed unless you sign them yourself. See [Privacy and security](Privacy-and-Security#signing).
@@ -94,7 +94,7 @@ Yes. See [Command line](Command-Line).
 **What does `--force` do?**
 It lets an install use a folder that already has files, and replace what is there. Use it only for a folder you know belongs to this app. See [Command line](Command-Line#what---force-does).
 
-## About undoing
+## About Undoing
 
 **How do I uninstall an app installed this way?**
 From Settings, like any other app. See [Undoing an install](Undoing-an-Install).
@@ -108,7 +108,7 @@ No. Other programs may be using it.
 **What is a `.before-install` file?**
 The original of a file the install replaced, kept because you had changed the replacing file since. See [Undoing an install](Undoing-an-Install#the-before-install-copies).
 
-## About the project
+## About the Project
 
 **What does it cost?**
 Nothing. It is open source, under the [MIT license](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/LICENSE).

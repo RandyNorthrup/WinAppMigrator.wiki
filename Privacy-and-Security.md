@@ -1,4 +1,4 @@
-# Privacy and security
+# Privacy and Security
 
 This page sums up [SECURITY.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/SECURITY.md) in plain words. That document is the authority, and has the detail.
 
@@ -7,7 +7,7 @@ Two things matter most:
 1. **Treat an installer as being as private as the PC it came from.** Do not post one, or send it to anyone you would not hand that PC to.
 2. **Only run installers you built yourself, or got from someone you trust.** An installer runs with full [administrator rights](Glossary#administrator-rights), and only a [signature](Glossary#signature) can prove who made it.
 
-## What an installer can hold
+## What an Installer Can Hold
 
 An installer holds the app's files and settings, so it can hold anything the app keeps in them. The two options decide how much of you goes along.
 
@@ -26,7 +26,7 @@ An installer holds the app's files and settings, so it can hold anything the app
 
 What the app keeps in its own program folder, and in its machine-wide settings, goes as it is, whatever the options. An app can keep the PC's name there, and nothing looks for it. See [What goes in an installer](What-Goes-in-an-Installer#how-the-options-change-what-goes-in) for the full list.
 
-## The last look
+## The Last Look
 
 With **User Data** off, a build looks one last time through what the installer says about the app: its list of files and settings, and its registry settings, services, drivers, tasks, shortcuts, variables, reports, and restore plan. It looks for your account's name, your profile folder, the PC's name, and your account's SID. It looks in each way text is usually stored in a file, ignoring case, and for anyone's folder under `Users` and anyone's SID by their shape.
 
@@ -46,7 +46,7 @@ Values and files that look like a [credential](Glossary#credential) are never ca
 
 They are named when you build, and in the installer, never with what they hold. Since none of them is in the installer, nothing can overwrite what the new PC has. You may have to enter them again.
 
-### What the secret rules cannot catch
+### What the Secret Rules Cannot Catch
 
 The rules go by names and a few shapes of text. They cannot find every secret:
 
@@ -57,7 +57,7 @@ The rules go by names and a few shapes of text. They cannot find every secret:
 
 So the list of what was left out tells you what was found, and nothing about what was not. Handle the installer accordingly.
 
-## The installer is not proof of anything
+## The Installer Is Not Proof of Anything
 
 The installer checks its package by [hash](Glossary#hash) before anything else. That catches damage, and changes by anyone who does not also update the hashes. But the hashes travel inside the installer, so anyone who can change the package can change them too.
 
@@ -84,13 +84,13 @@ The installer's window has a row, **Installer**, that says whether that file is 
 
 **Read the Installer row, not only the UAC prompt.** A program already running on the PC could swap the installer's file in the instant before the installer opens it. The window then shows the signature of the file it really read. A command-line install prints nothing about a signature, so check the file with `Get-AuthenticodeSignature` before running it, and remember the same swap can happen after that check.
 
-### Signing an installer you built
+### Signing an Installer You Built
 
 You can sign a finished installer with the project's script, [`scripts/sign.ps1`](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/scripts/sign.ps1). It uses Azure Artifact Signing. Its defaults are this project's own signing account, which only works for its owner, so anyone else gives their own endpoint, account, and certificate profile. It needs the .NET 8 runtime. Sign the `.exe` only.
 
 Sign only installers of software you are allowed to pass on, because your name goes on them. A signature says what is in the package is what you built. It says nothing about what that package does. The details are in [docs/signing.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/signing.md#signing-an-installer-you-built).
 
-### Why the installer stub is never signed
+### Why the Installer Stub Is Never Signed
 
 Every installer starts with the same program, the [installer stub](Glossary#installer-stub), which installs whatever package comes after it. Windows does not include a signature's own storage area in what the signature covers. So if the stub were ever signed, anyone could hide their own package in that area, and the signature would still read as valid. This weakness is [CVE-2013-3900](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2013-3900), and Microsoft's fix for it is off by default. The result would be malware showing "Verified publisher" with this project's name.
 
@@ -102,11 +102,11 @@ So the stub is never signed, and three separate checks hold to that:
 
 The uninstaller is a copy of the stub, so it is never signed either, and its UAC prompt says "Unknown publisher". It is kept in a folder only administrators can change.
 
-### Why the client may be signed
+### Why the Client May Be Signed
 
 WinAppMigrator Client is signed, unlike the stub, because it never runs anything its own file carries. Whatever someone hid in its signature's storage area would never be looked at. What a signature could still be used for is to hand out the signed client beside a DLL of someone's own, for Windows to load into it under this project's name. So the client imports only DLLs Windows always loads from its own folder, and runs from a copy of itself in a folder only an administrator can change. See [Releases and signing](Releases-and-Signing#why-the-client-may-be-signed).
 
-## Another PC over the network
+## Another PC over the Network
 
 With **Network PC…**, the app reads another PC through [WinAppMigrator Client](Glossary#winappmigrator-client), which runs there with administrator rights. What the app reads from it is treated as a drive from another PC is, with the same rules. The link adds this:
 
@@ -120,7 +120,7 @@ With **Network PC…**, the app reads another PC through [WinAppMigrator Client]
 
 See [Moving from a PC over the network](Moving-over-the-Network#how-it-keeps-the-old-pc-safe), and the detail in [SECURITY.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/SECURITY.md#another-pc-over-the-network).
 
-## Installers built before 0.5.0
+## Installers Built Before 0.5.0
 
 **Treat any installer built by a version before 0.5.0 as private. Do not post it or pass it on.** With or without the **User Data** option, those can hold:
 
@@ -137,7 +137,7 @@ Nothing can take those out of an installer that has already been built. If you w
 
 WinAppMigrator helps you move **your own** license. It reports whether each license looks tied to the old PC, and restores what can be restored. A license value in the machine-wide registry, and a license store tied to the hardware, are only named, never carried. It never decrypts license data, never gets around or imitates activation, and never imitates a hardware dongle. A license tied to the old machine may need activating again. Following the license terms of the software you move is up to you.
 
-## How the programs protect themselves
+## How the Programs Protect Themselves
 
 The app and the installer run with administrator rights, which makes them a target for tricking them into loading someone else's code. So they:
 
@@ -150,7 +150,7 @@ The full list is in [docs/signing.md](https://github.com/RandyNorthrup/WinAppMig
 
 WinAppMigrator Client runs with administrator rights too, started from a USB drive or a shared folder. It imports only libraries Windows always loads from its own folder, runs from a copy of itself in a folder only an administrator can change, and starts Windows' tools by their full path, with an environment of Windows' own. See [Why the client may be signed](#why-the-client-may-be-signed).
 
-## Known gaps
+## Known Gaps
 
 These matter most when deciding whether to run an installer. The detail is in [SECURITY.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/SECURITY.md#known-gaps).
 
@@ -159,7 +159,7 @@ These matter most when deciding whether to run an installer. The detail is in [S
 - **A file someone else can write to can be held open** to make an undo fail. It is reported, and can be tried again.
 - **The installer's own file could be swapped** in the instant before it opens it. That is why the **Installer** row matters.
 
-## Reporting a vulnerability
+## Reporting a Vulnerability
 
 Please report it privately, through [GitHub's security advisories](https://github.com/RandyNorthrup/WinAppMigrator/security/advisories/new), not in a public issue. Include the version and the steps to reproduce it.
 

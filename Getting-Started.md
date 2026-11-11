@@ -1,8 +1,8 @@
-# Getting started
+# Getting Started
 
 This page takes you from the download to the app's first screen.
 
-## What you need
+## What You Need
 
 - **Windows 10 or Windows 11, 64-bit.** The app is an x64 program. Windows 11 on Arm runs it through [emulation](Glossary#emulation). Windows 10 on Arm cannot run x64 programs, and 32-bit Windows cannot run it at all. Desktop Windows 10 and 11 on x64 have not been run in the project's tests, which use Windows Server 2022 and 2025 and Windows 11 on Arm. See [Requirements and testing](Requirements-and-Testing).
 - **Administrator rights** on the PC. The app always asks for them when it starts. See [Administrator rights](Glossary#administrator-rights).
@@ -24,7 +24,7 @@ Go to the [latest release](https://github.com/RandyNorthrup/WinAppMigrator/relea
 
 The installer part that goes inside every installer, the [installer stub](Glossary#installer-stub), is never published on its own. It is already inside the app.
 
-## Check the download
+## Check the Download
 
 This is optional, and worth doing. Each check below is independent. Run them in PowerShell, in the folder you saved the file to.
 
@@ -55,14 +55,14 @@ gh attestation verify .\WinAppMigrator-v0.6.0.exe --repo RandyNorthrup/WinAppMig
 
 The same works for the zip.
 
-## Start it
+## Start It
 
 1. **Double-click** `WinAppMigrator-v0.6.0.exe`. There is nothing to install. It runs from wherever you saved it.
 2. **SmartScreen.** Windows [SmartScreen](Glossary#smartscreen) may show a "Windows protected your PC" screen for a file it has not seen often. If it does, choose **More info** and check that the publisher is Randy Northrup before you choose **Run anyway**.
 3. **The administrator prompt.** Windows asks whether to let the app make changes. This is the [UAC prompt](Glossary#uac-prompt). The app always asks, because reading another PC's drive, and files that only administrators may read, need administrator rights. For the signed download, the prompt names **Randy Northrup** as the verified publisher. If it says "Unknown publisher" for this file, it is not the signed release file, so do not run it.
 4. **The window opens.** If instead you see a message that the window could not open and that it needs Direct3D 12, see [Troubleshooting](Troubleshooting#the-window-could-not-open). The app has no way to run without its window.
 
-## First run
+## First Run
 
 <p align="center">
   <picture>

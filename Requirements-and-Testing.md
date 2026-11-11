@@ -1,8 +1,8 @@
-# Requirements and testing
+# Requirements and Testing
 
 This page says what WinAppMigrator needs, and, honestly, how far its testing goes. The testing part follows the README's own list, [What it has been tried on](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/README.md#what-it-has-been-tried-on).
 
-## What it needs
+## What It Needs
 
 | Need | The app (old PC) | An installer (new PC) |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ This page says what WinAppMigrator needs, and, honestly, how far its testing goe
 
 Reading an old PC over the network needs [WinAppMigrator Client](Glossary#winappmigrator-client) running there. It needs Windows 7, 8, 10, or 11, 32-bit or 64-bit, administrator rights, which it asks for, and the same local network as the PC the app runs on. It needs no internet. See [Moving from a PC over the network](Moving-over-the-Network).
 
-### Windows versions
+### Windows Versions
 
 Windows 10 and 11 are what WinAppMigrator is for. But the tests on GitHub's machines run on **Windows Server 2022**, **Windows Server 2025**, and **Windows 11 on Arm**. Neither desktop Windows 10 nor desktop Windows 11 on an x64 PC has been run there.
 
@@ -33,7 +33,7 @@ The app and the installers are x64 programs. On an Arm PC, Windows runs them thr
 - installers do not start on 32-bit Windows at all, so nothing is installed there;
 - a driver built for another processor is refused, since a driver has to match exactly.
 
-## How it is tested
+## How It Is Tested
 
 Every push to the project's `main` branch, and every pull request, runs a set of tests on GitHub's own machines, called [runners](Glossary#runner). They are thrown away afterward, so the tests are free to change them. The full list is in [CI jobs](CI-Jobs).
 
@@ -49,7 +49,7 @@ Each check is first shown to fail without the app. After an uninstall, the regis
 
 Fake apps are also built, installed, and taken back out in three ways: by an uninstall, by a failure late in an install, and by killing an installer part-way.
 
-## What has not been tested
+## What Has Not Been Tested
 
 Those are small, well-behaved apps on clean machines. This is how far that goes:
 
@@ -68,7 +68,7 @@ Those are small, well-behaved apps on clean machines. This is how far that goes:
 
 **So try an installer before you rely on it.** Install it on a spare PC, or a virtual machine with Direct3D 12, and check the app works, before you wipe the old PC.
 
-### Windows 7, by hand
+### Windows 7, by Hand
 
 This was run by hand, away from GitHub's machines, and is not repeated on every push.
 
@@ -76,7 +76,7 @@ Two Windows 7 SP1 virtual machines, one 32-bit and one 64-bit, had 7-Zip 9.20, N
 
 LegacyNotes, RetroBlocks, and Notepad++ were installed on Windows 11 25H2, run as a person would, and uninstalled. Each started with what it had on Windows 7. 7-Zip and VLC were built but not installed, as that PC has newer ones. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
 
-### Network PC, by hand
+### Network PC, by Hand
 
 This was also run by hand, away from GitHub's machines.
 
@@ -84,7 +84,7 @@ This was also run by hand, away from GitHub's machines.
 
 Windows 8 and 10 as the old PC have not been run, and neither has a real network between two PCs: the virtual machines were on a network of their own, inside the PC that built. The signed client was run on Windows 7 SP1 virtual machines, 32-bit and 64-bit, with none of its later updates. It worked, and Windows read its signature as untrusted, because they lacked Microsoft's 2020 root certificate. With that root added, the 64-bit one read it as valid. See [Moving from a PC over the network](Moving-over-the-Network).
 
-## Other things worth knowing
+## Other Things Worth Knowing
 
 - A volume mounted on a folder, rather than given a drive letter, is allowed as an install location if Windows gives that folder as where it is. That has not been run on a real one. If it is refused, use its drive letter.
 - Reading a registry file that a plain read is refused, in Windows' backup mode, has only been run in tests that do not refuse a real one.

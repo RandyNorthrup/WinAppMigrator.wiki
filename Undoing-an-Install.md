@@ -1,4 +1,4 @@
-# Undoing an install
+# Undoing an Install
 
 There are two ways an install is undone:
 
@@ -7,7 +7,7 @@ There are two ways an install is undone:
 
 Both work from the same record, the install's [journal](Glossary#journal). Before each change, the installer writes down what it is about to replace. Undoing goes through that record backward.
 
-## Where to find it
+## Where to Find It
 
 An app installed this way has its own entry in Windows Settings:
 
@@ -22,11 +22,11 @@ Windows shows the [UAC prompt](Glossary#uac-prompt) first, saying **Unknown publ
 
 Settings itself has not been clicked by the project's tests. They run the same command the entry holds. See [Requirements and testing](Requirements-and-Testing).
 
-## The uninstaller's window
+## The Uninstaller's Window
 
 The window is titled "Uninstall" and the app's name, with "Undoes what its installer did" under it. It says "Reading the record of this install…" for a moment while it checks the record.
 
-### What will be removed
+### What Will Be Removed
 
 This card lists:
 
@@ -45,7 +45,7 @@ If the install restored any user data or license data, an **Options** card offer
 
 Click **Uninstall** to go ahead, or **Cancel** to close without changing anything. While it works, the bottom shows "Undoing the install" with a count and a progress bar. The window cannot be closed while it runs, because undoing has no good place to stop.
 
-## The result
+## The Result
 
 | Message | What it means |
 | --- | --- |
@@ -56,7 +56,7 @@ Click **Uninstall** to go ahead, or **Cancel** to close without changing anythin
 
 Three tiles count what was **Undone**, what was **Left in Place**, and what **Could Not Be Undone**. The **Left in Place** card lists what stayed and why, up to 30, then "and" how many more. **Close** closes the window. When the uninstall has finished, the uninstaller removes its own folder once its window is closed.
 
-## What comes back, and what stays
+## What Comes Back, and What Stays
 
 The uninstaller undoes only what the install did, and only where it is still as the install left it.
 
@@ -75,15 +75,15 @@ The uninstaller undoes only what the install did, and only where it is still as 
 | A [runtime](Glossary#runtime) the install added | It stays, because other programs may use it. This is also true after a rollback. |
 | A service that ran as a custom account | It does not get its password back, because the password was never in the installer. |
 
-### The `.before-install` copies
+### The `.before-install` Copies
 
 When the install replaced a file, it kept the original in its record. On uninstall, if you have changed the replacing file since, the uninstaller does not throw your change away. It leaves your file where it is, and puts the original beside it with `.before-install` added to the name. You can compare the two and keep whichever you want.
 
-### An install over another
+### An Install over Another
 
 If you install an app over an earlier install of it, uninstalling the later one brings the earlier one back, with its own entry in Settings.
 
-## Uninstalling without a window
+## Uninstalling Without a Window
 
 For a script, or a PC without [Direct3D 12](Glossary#direct3d-12), the uninstaller runs with no window:
 
@@ -98,7 +98,7 @@ If the uninstaller's window cannot open, it shows a message with this same comma
 
 The details are in [Command line](Command-Line#the-uninstaller).
 
-## If it cannot finish
+## If It Cannot Finish
 
 - **A drive is not connected.** Connect it and uninstall again from Settings.
 - **Something is in use.** Close the app and anything using its files, then uninstall again. If a service will not stop, restart the PC.

@@ -1,15 +1,15 @@
-# Building and testing
+# Building and Testing
 
 *For developers.* How to build WinAppMigrator from source, the checks every change has to pass, and why some tests only run on CI. The authority is [CONTRIBUTING.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/CONTRIBUTING.md).
 
-## What you need
+## What You Need
 
 - **Windows.** The project builds for `x86_64-pc-windows-msvc`. The client is the one exception: see [The client](#the-client).
 - **Rust through [rustup](https://rustup.rs).** `rust-toolchain.toml` pins Rust 1.99.1, with clippy and rustfmt, and rustup picks it by itself. The client also needs the `rust-src` component, which its script adds.
 - **The Visual Studio C++ build tools,** for the MSVC linker.
 - For the last two checks: `cargo install cargo-audit cargo-deny --locked`.
 
-## Building it
+## Building It
 
 The app carries the installer stub inside itself, so **build the stub first**:
 
@@ -31,7 +31,7 @@ How the app's build script finds the stub:
 
 The release profile uses link-time optimization, one codegen unit, and stripped symbols. The C runtime is linked statically, set in `.cargo/config.toml`, so an installer can start on a PC that has no Visual C++ runtime, which may be the very runtime it is about to install.
 
-### The client
+### The Client
 
 The app also carries WinAppMigrator Client, which it saves for the old PC. Build it before the app, with the stub:
 
@@ -53,7 +53,7 @@ How the app's build script finds the client:
 
 A release builds the client in a job of its own, has it signed in another, and builds the app around the signed client, with `WINAPPMIGRATOR_CLIENT`. See [Releases and signing](Releases-and-Signing#what-the-release-workflow-does).
 
-## The checks
+## The Checks
 
 Every change has to pass these, in this order:
 
@@ -82,11 +82,11 @@ Two aliases in `.cargo/config.toml` save typing:
 - `cargo quality` is `cargo test --workspace --all-features`;
 - `cargo typecheck` is `cargo check --workspace --all-targets --all-features`.
 
-### Why not `--all-targets`
+### Why Not `--all-targets`
 
 **Never add `--all-targets` to `cargo test`.** It would also run both executables as test harnesses. Both embed a manifest that demands administrator rights, so from a normal shell Windows refuses to start them, with error 740, and the test run fails. That is why both executables keep all their logic, and their tests, in a library, and `main.rs` only calls into it. Clippy and `cargo check` do use `--all-targets`, since they do not run anything.
 
-## Tests that change a machine
+## Tests That Change a Machine
 
 Tests and manual runs stay in temp folders. They must not change the machine they run on. What really changes a PC, such as installing a service, writing to `HKLM`, or adding an entry to Settings, is covered by the `elevated_*` tests in `crates/winappmigrator-installer/tests/`, which run only on GitHub's throwaway runners. See [CI jobs](CI-Jobs).
 
@@ -110,7 +110,7 @@ When you change how something is restored: record what it replaces in the journa
 
 **Logs hold paths and key names only.** `crates/winappmigrator-core/tests/log_has_no_secrets.rs` pins that what a registry value, license file, or environment variable holds never reaches a log.
 
-## UI previews
+## UI Previews
 
 Do not drive a live window with scripted clicks. The UI tests drive the real screens of the app, the installer, and the uninstaller with no window (`egui_kittest`), and need no elevation. They can also write the main states as pictures, so you can see what you changed:
 
@@ -137,7 +137,7 @@ Each comes as `-dark` and `-light`. They tell one story, of an app built with bo
 
 For a visual check of the real window, launch the app and take a single screenshot. Setting `__COMPAT_LAYER=RunAsInvoker` starts it without the UAC prompt, for that only. The conventions for screens are in [docs/gui.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/gui.md#conventions).
 
-## Trying things by hand
+## Trying Things by Hand
 
 These examples in `winappmigrator-core` build or read, and never install anything:
 
@@ -148,6 +148,6 @@ These examples in `winappmigrator-core` build or read, and never install anythin
 | `cargo run --release -p winappmigrator-core --example offline_scan -- <volume_root> [output_file]` | Lists the apps on a mounted disk. Needs an elevated shell, as it loads copies of the disk's registry hives. |
 | `cargo run --release -p winappmigrator-core --example wam_near_matches -- <out.txt> [--scan "<app name>"]...` | Says what near matches would be offered for every app on this PC. Its output holds this PC's paths, so keep it out of anything you share. |
 
-## Before a pull request
+## Before a Pull Request
 
 Run the checks above. For anything large, open an issue first. Keep the docs true: update the README, `docs/`, and `CHANGELOG.md` in the same change as the code.

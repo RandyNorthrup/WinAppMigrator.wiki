@@ -1,4 +1,4 @@
-# Installing on the new PC
+# Installing on the New PC
 
 The installer is one window. It checks itself, shows you where it will install and everything it will set up, and installs only when you click **Install**. This page goes through it from top to bottom, using the words on the screen.
 
@@ -9,13 +9,13 @@ The installer is one window. It checks itself, shows you where it will install a
   </picture>
 </p>
 
-## Before you start
+## Before You Start
 
 - **Copy the whole installer.** If the build gave you a `.wamdata` file as well as the `.exe`, copy both into the same folder, and keep their names. See [Big apps](Big-Apps).
 - **Only run installers you trust.** An installer runs with full [administrator rights](Glossary#administrator-rights). Treat one like any other program: run it only if you built it, or got it from someone you trust. See [Privacy and security](Privacy-and-Security).
 - **You need administrator rights** on this PC, and [Direct3D 12](Glossary#direct3d-12) for the window. Without Direct3D 12 you can still install from a command prompt. See [Command line](Command-Line).
 
-## Open it
+## Open It
 
 Double-click the installer. Windows shows the [UAC prompt](Glossary#uac-prompt). An installer is not signed unless whoever built it signed it, so the prompt usually says **Unknown publisher**. That is expected. See [Privacy and security](Privacy-and-Security#signing).
 
@@ -31,7 +31,7 @@ All of these are explained in [Troubleshooting](Troubleshooting#installing).
 
 When the check passes, the window's title becomes "Install" and the app's name.
 
-## The app and where it goes
+## The App and Where It Goes
 
 The first card has the app's name, with the publisher and version under it, such as "Fabrikam Inc. · 1.7.3". Then:
 
@@ -44,7 +44,7 @@ The first card has the app's name, with the publisher and version under it, such
 
 The publisher name on the first line comes from the package, so anyone could have written it. The **Installer** row comes from Windows, and is the one to trust.
 
-### When the location cannot be used
+### When the Location Cannot Be Used
 
 If the folder in **Install Location** cannot be used, a hint under it says "Enter another folder, such as C:\Program Files\App:" and why. **Install** and **Preview Changes** stay greyed out until you choose another. The reasons are:
 
@@ -66,11 +66,11 @@ Once a folder is accepted, the window replaces a file, registry value, service, 
 
 If the drive looks short of room, an amber note says "There may not be enough room here" and what is needed. The package can be unpacked on another drive, but the app's files still have to fit on this one. The install itself checks the room again before it starts.
 
-### An earlier install that never finished
+### An Earlier Install That Never Finished
 
 If a previous install by any of these installers was cut off, by a crash or a power cut, an amber note says "An earlier install of" that app "never finished. Install undoes it first." That happens automatically when you click **Install**.
 
-## What this sets up beyond files
+## What This Sets Up Beyond Files
 
 This card is the list you agree to when you click **Install**. Under its title it says:
 
@@ -82,7 +82,7 @@ If the list is empty, it says "Nothing: it only copies files, and settings in th
 
 The list is worked out for the location in the box. If you change the location, it says "Working out what this would set up at this location…" for a moment, and **Install** waits.
 
-### What each label means
+### What Each Label Means
 
 | Label | What it is | Example of the line under it |
 | --- | --- | --- |
@@ -110,7 +110,7 @@ The list is worked out for the location in the box. If you change the location, 
 
 Some things can only be judged once the install gets to them, such as a service of the same name that already belongs to another app. Those stay on the list as asked for. When the install gets there it leaves them alone, and says so.
 
-### Notes and what is left out
+### Notes and What Is Left Out
 
 Under the rows, amber notes say what you ought to know, for example:
 
@@ -153,7 +153,7 @@ User data always goes to **whoever is signed in** to Windows, even if another ad
 
 If there are none, it says "No additional runtime dependencies were detected." See [Runtimes](Runtimes).
 
-## Preview changes
+## Preview Changes
 
 **Preview Changes** works out exactly what an install would do, and changes nothing. It checks there is room, unpacks the package to a private folder, works out the changes, and removes that folder again. The result card is headed "Preview: Nothing Has Been Changed Yet", with **Changes Planned**, and a list of the changes, with services, tasks, and shortcuts first. The window lists the first 300, then says how many more.
 
@@ -174,7 +174,7 @@ At the bottom you see what it is doing, a count where there is one, the time it 
 
 **Cancel** shows "Cancelling after the current step…", and then "Putting back what was changed". Closing the window while it installs does the same as **Cancel**: the window stays until everything is put back. If nothing had been changed yet, it says "Cancelled. Nothing was changed."
 
-## The hash check
+## The Hash Check
 
 The installer checks [hashes](Glossary#hash) three times:
 
@@ -184,7 +184,7 @@ The installer checks [hashes](Glossary#hash) three times:
 
 Hashes catch damage, and changes by anyone who does not also update the hashes. They do not prove who made an installer. Only a [signature](Glossary#signature) does that.
 
-## The result
+## The Result
 
 The result card appears at the top, headed "Install Result".
 
@@ -202,7 +202,7 @@ Then three tiles: **Changes Made** (or **Changes Put Back** after a failure), **
 
 After a clean install, the buttons at the bottom become **Close** and **Open Install Folder**.
 
-## Where things end up
+## Where Things End Up
 
 - **Program files** go in the install location.
 - **User Data**, with that box ticked, goes to the signed-in account's own AppData, Documents, Saved Games, and to ProgramData. A Documents or Saved Games folder that this PC keeps outside your profile is not written to. Those files go under the install location, in `_external`, and the list says so first. With the box unticked, all user data goes under the install location.
@@ -211,7 +211,7 @@ After a clean install, the buttons at the bottom become **Close** and **Open Ins
 - **What another app already has here stays that app's.** A file type, link type, COM class, service, event log source, font, or anything like it that already belongs to something else is left alone, and the installer says so. An app that expected to open `http` links, for example, has to be set as the default again in Settings.
 - **Settings** gets an entry for the app, so you can uninstall it like any other. See [Undoing an install](Undoing-an-Install).
 
-## Common reasons it refuses
+## Common Reasons It Refuses
 
 | What you see | Why | What to do |
 | --- | --- | --- |

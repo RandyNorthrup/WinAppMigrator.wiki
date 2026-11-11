@@ -4,7 +4,7 @@ Find what you see below, by what happens or by the words on the screen. Quoted w
 
 If nothing here helps, see [Getting help](#getting-help) at the end.
 
-## The window could not open
+## The Window Could Not Open
 
 **What you see.** A message box instead of the window:
 
@@ -20,7 +20,7 @@ If nothing here helps, see [Getting help](#getting-help) at the end.
 - For an installer or an uninstaller, use the command line. See [Command line](Command-Line).
 - The app has no command line. Build on another PC: you can connect the old PC's drive to that one. See [Moving from a connected drive](Moving-from-a-Connected-Drive). That PC can also read the old one over the network. See [Moving from a PC over the network](Moving-over-the-Network).
 
-## Starting the app
+## Starting the App
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ If nothing here helps, see [Getting help](#getting-help) at the end.
 
 ## Building
 
-### Picking a drive or a disk image
+### Picking a Drive or a Disk Image
 
 | What you see | What to do |
 | --- | --- |
@@ -43,7 +43,7 @@ If nothing here helps, see [Getting help](#getting-help) at the end.
 | An image "is a differencing disk, which only holds what changed since the disk it was made from" | Merge it into the disk it was made from, with Hyper-V's Edit Disk, and pick that. |
 | An image "could not be attached:" and another reason | The reason is Windows' own. Read it, check nothing else is using the image, and try again. |
 
-### Reading a PC over the network
+### Reading a PC over the Network
 
 The full list, including what the client says on the old PC, is in [Moving from a PC over the network](Moving-over-the-Network#if-something-goes-wrong).
 
@@ -56,7 +56,7 @@ The full list, including what the client says on the old PC, is in [Moving from 
 | On the old PC, Windows says the client's publisher is unknown | That is expected only on a Windows 7 without Microsoft's 2020 root certificate, which cannot check the client's signature. There, choose **Yes** only for a client you saved from the app yourself. Anywhere else, the prompt should name Randy Northrup. If it does not, do not run that copy. |
 | The app cannot read the old PC any more, after a long pause | The client ends a link the app has asked nothing of for 30 minutes. Click **Disconnect**, and pair again. |
 
-### Looking at the app
+### Looking at the App
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ The full list, including what the client says on the old PC, is in [Moving from 
 | "What is left would not make a package" | What you unticked leaves nothing that can be built | Tick something back in. |
 | "License data in what you left out still goes in" | Licenses follow the **License and Activation Data** option only | Untick that option if you want them out. |
 
-### Create installer stays greyed out
+### Create Installer Stays Greyed Out
 
 It waits until all of these are true:
 
@@ -84,7 +84,7 @@ It waits until all of these are true:
 | A drive "would not say how much room it has" | The build goes ahead without checking that drive. Make sure it has room. |
 | A FAT32 drive and a big app | FAT32 cannot hold a file of 4 GiB. Use an NTFS or exFAT drive. |
 
-### The done screen
+### The Done Screen
 
 | What you see | What to do |
 | --- | --- |
@@ -102,7 +102,7 @@ It waits until all of these are true:
 
 ## Installing
 
-### When the installer opens
+### When the Installer Opens
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
@@ -115,11 +115,11 @@ It waits until all of these are true:
 | "This installer's signature is not valid", with Windows' reason | It was signed, but Windows does not accept the signature. It may have changed since, or its certificate is not trusted on this PC. | Do not install it. Check with whoever built it. |
 | The UAC prompt says "Unknown publisher" | The installer is not signed. That is normal for one you built. | Run it only if you trust where it came from. |
 
-### The install location
+### The Install Location
 
 The hint under the box starts "Enter another folder, such as C:\Program Files\App:" and gives the reason. The reasons, and what to do, are in [Installing on the new PC](Installing-on-the-New-PC#when-the-location-cannot-be-used). The most common is "it already has files, and no install is on record here, so use an empty folder": pick a new folder.
 
-### Before or during the install
+### Before or During the Install
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
@@ -133,7 +133,7 @@ The hint under the box starts "Enter another folder, such as C:\Program Files\Ap
 | A data folder such as `%AppData%` is said to be a link | The installer will not write through a [link](Glossary#link) | Untick **User Data** and **License**, and install without them. |
 | "This PC's ProgramData folder could not be found, so the install could not be undone." | Windows' own record of where ProgramData is could not be read | The installer will not install without somewhere safe to keep its record. |
 
-### The result
+### The Result
 
 | What you see | What to do |
 | --- | --- |
@@ -146,7 +146,7 @@ The hint under the box starts "Enter another folder, such as C:\Program Files\Ap
 | Something is "left out", with a reason | The rules refused it, or it already belongs to another app here. The rest is installed. If the app needs it, see the reason. |
 | **Package Hashes INVALID** or **Installed Files INVALID** | Something did not match. Copy the installer again, and try once more. |
 
-### After installing
+### After Installing
 
 | What you see | What to do |
 | --- | --- |
@@ -179,7 +179,7 @@ The hint under the box starts "Enter another folder, such as C:\Program Files\Ap
 | The app "was in" a folder, "and that cannot be used" | Add `--target-root` with another folder. |
 | A folder "cannot be used: it already has files" "Give --force only if you know it is this app's" | Choose an empty folder. Use `--force` only for a folder you know is this app's. |
 
-## Getting help
+## Getting Help
 
 1. Find the [log](Glossary#log). Its path is shown as **Log** on a failure, or printed as `Log:` from a command line. Logs are in `%ProgramData%\WinAppMigrator\logs`. They hold paths and key names, and never what a setting, license file, or environment variable holds. They can still hold your folder names, so read one before you share it.
 2. [Open an issue](https://github.com/RandyNorthrup/WinAppMigrator/issues) with the version, what you did, and what the screen said. **Copy Error** on the app's done screen copies the message.

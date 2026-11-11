@@ -2,7 +2,7 @@
 
 Many apps rely on shared pieces from Microsoft that are installed separately, such as the Visual C++ runtime or .NET. These are [runtimes](Glossary#runtime). An app copied without them will not start. WinAppMigrator finds which runtimes an app needs, and makes sure the installer can provide them on the new PC, even with no internet there. There is one exception, the [DirectX End-User Runtime](#the-directx-end-user-runtime), which needs internet there.
 
-## Which runtimes it knows
+## Which Runtimes It Knows
 
 | Runtime | How it is provided |
 | --- | --- |
@@ -16,7 +16,7 @@ The app reads what the main program needs, and up to 64 of the app's other progr
 
 A runtime is always included, even if what needed it was in a folder you unticked. Telling whether anything else still needs it would take more than the screen can know, and it only costs room.
 
-## At build time
+## At Build Time
 
 When you click **Create Installer**, the step "Bundling runtimes and drivers…" downloads each runtime's installer from Microsoft, over HTTPS only, and checks it is signed by Microsoft. If it is, it goes inside the installer.
 
@@ -24,7 +24,7 @@ This needs internet on the PC you build on. If a download fails, or what came do
 
 When working out the room a build needs, each runtime it will download is counted as 150 MiB.
 
-## On the screen
+## On the Screen
 
 Before you build, **What It Needs to Run** lists each runtime and how it will be provided. The installer's **Dependencies** card shows the same. The labels are:
 
@@ -37,7 +37,7 @@ Before you build, **What It Needs to Run** lists each runtime and how it will be
 | **Ships with the App** | The app carries its own copy, so nothing is needed |
 | **Install Manually** | There is no installer for it here. Install it yourself before running the app. |
 
-## On the new PC
+## On the New PC
 
 Runtimes are the first thing the installer installs, shown as "Installing runtimes". For each one, the installer:
 
@@ -53,7 +53,7 @@ If this PC already has a Visual C++ runtime, but an older one than the installer
 
 If a runtime asks for a restart, the result says "A dependency needs a reboot to finish. Restart Windows, then launch the app."
 
-### With no internet on the new PC
+### With No Internet on the New PC
 
 | Runtime | Works without internet? |
 | --- | --- |
@@ -78,7 +78,7 @@ What goes inside the installer is Microsoft's web installer, `dxwebsetup.exe`, w
 
 If it could not be downloaded when you built, the installer tries winget instead, as for any runtime.
 
-## What it cannot provide
+## What It Cannot Provide
 
 These are named in a warning, and nothing is installed in their place:
 
@@ -89,7 +89,7 @@ These are named in a warning, and nothing is installed in their place:
 
 Other runtimes are detected and listed, but not installed. A Java runtime the app carries with it shows **Ships with the App**. If the app has Java's launcher but not the runtime itself, it shows **Install Manually**. Python and Electron apps carry their own, and show **Ships with the App**. Java and Python are only noticed by files in the app's own folders: an app that relies on a Java or Python installed elsewhere on the PC, with none of it in its folders, shows nothing, so install that yourself.
 
-## Runtimes stay
+## Runtimes Stay
 
 A runtime the installer adds stays when you uninstall the app, and stays after a failed install is put back, because other programs may be using it. The uninstaller says which runtimes it is leaving.
 
@@ -97,7 +97,7 @@ A runtime the installer adds stays when you uninstall the app, and stays after a
 
 Which installer runs for each runtime, and with what settings, is built into WinAppMigrator itself. A package can only say which runtime it needs, never what to run. Every runtime installer must be validly signed by Microsoft when it is downloaded and again just before it runs. What winget fetches is winget's own to check, and winget's own signature is checked first.
 
-## What has been tested for real
+## What Has Been Tested for Real
 
 Be aware of how far testing goes. On GitHub's machines, of the runtimes it can install, **only the x64 Visual C++ 2015 and later has been installed for real**, on a test machine it was first taken off. A real app's installer, built with that runtime inside, was shown to fail without it, and to work after the install.
 

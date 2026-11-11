@@ -1,17 +1,17 @@
-# Command line
+# Command Line
 
 Installers and uninstallers can run with no window, for scripts, for installing on many PCs, or on a PC without [Direct3D 12](Glossary#direct3d-12). The app itself has no command line: it always opens its window.
 
 Everything on this page is taken from the code at version 0.6.0. The README has the same in [Automating the installer](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/README.md#automating-the-installer).
 
-## Before you start
+## Before You Start
 
 - **Use an administrator's PowerShell.** Installers and uninstallers always demand [administrator rights](Glossary#administrator-rights). From an ordinary PowerShell, Windows refuses to start them, with "The requested operation requires elevation".
 - **Pipe the output somewhere.** Installers are windowed programs. PowerShell only waits for one, shows what it prints, and sets `$LASTEXITCODE`, if you pipe it, for example to `Out-String`.
 - **Any argument at all skips the window.** Double-clicking, with no arguments, opens the window. With any argument, an installer runs without one.
 - **Check the signature yourself.** A command-line install prints nothing about a [signature](Glossary#signature). Check the file with `Get-AuthenticodeSignature` before you run it.
 
-## The installer
+## The Installer
 
 ```text
 Fabrikam_Data_Sync_installer.exe [--target-root <DIR>] [--dry-run | --apply] [--force]
@@ -36,7 +36,7 @@ With arguments that do not say what to do, such as `--force` on its own, it prin
 
 **They also differ on what is already there.** Once the window has checked its folder, it replaces a file, registry value, service, task, shortcut, or variable of the same name, as `--force` does. On the command line without `--force`, a file it would write that is already there, such as an AppData file with `--restore-user-data`, stops the install before anything changes.
 
-### What it prints
+### What It Prints
 
 In order:
 
@@ -51,7 +51,7 @@ In order:
 
 If it stops before installing anything, it prints `error:` and why, on the error output, with the log's path if there is one.
 
-### Exit codes
+### Exit Codes
 
 | Code | Meaning |
 | --- | --- |
@@ -91,7 +91,7 @@ Install with the user data going to its real folders, without the license, and w
 $LASTEXITCODE
 ```
 
-### What `--force` does
+### What `--force` Does
 
 Without `--force`, an install stops before changing anything if the location has files in it and no install of this project is on record there, whether or not any would be replaced, and also if a file it would write already exists. The window will not use such a folder at all, and replaces what is in a folder it does use.
 
@@ -102,7 +102,7 @@ With `--force`, it replaces existing files, registry values, services, tasks, sh
 - services, tasks, and what ties an app into Windows stay another app's;
 - outside the install location, no program goes into a folder that was already there without an install on record. A data file there is replaced.
 
-## The uninstaller
+## The Uninstaller
 
 Each install leaves an uninstaller at a fixed place: `%ProgramData%\WinAppMigrator\installs\<id>\uninstall.exe`. It only ever reads the record in that place.
 
@@ -118,7 +118,7 @@ uninstall.exe --uninstall <ID> [--quiet] [--remove-user-data] [--log <FILE>]
 | `--log <FILE>` | With `--quiet`, also write the log to this file, which must not exist yet. |
 | `--help` | Print the flags. Give it after `--uninstall` and an id, such as `uninstall.exe --uninstall wam-abc123 --help`. On its own it only says the file is the installer stub. |
 
-### Finding the id
+### Finding the ID
 
 - The installer prints it, as `Install id:`, when it installs from a command line.
 - The app's entry in Settings holds the full command, in the registry values `UninstallString` and `QuietUninstallString`. For example, in an administrator's PowerShell:
@@ -134,11 +134,11 @@ Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
   A 32-bit app's entry may be under `WOW6432Node`, a per-user app's under `HKCU:`, and the name may carry a version.
 - Each install's folder under `%ProgramData%\WinAppMigrator\installs` is named by its id, starting `wam-`.
 
-### What it prints
+### What It Prints
 
 With `--quiet`: `Uninstalling` and the app's name, then `Undone:`, `Could not be undone:`, `Left in place:`, and `Left behind:`, each with a count and one line per item, then `Log:` and the log's path.
 
-### Exit codes
+### Exit Codes
 
 | Code | Meaning |
 | --- | --- |
@@ -157,7 +157,7 @@ if ($LASTEXITCODE -ne 0) { Write-Warning "The uninstall did not finish (exit cod
 
 Here `wam-abc123` stands for the real id.
 
-## When the window cannot open
+## When the Window Cannot Open
 
 If an installer's window cannot open, it shows a message ending: "It can still install without one: run this file from an administrator's command prompt with --apply, and --target-root followed by a folder to choose where."
 

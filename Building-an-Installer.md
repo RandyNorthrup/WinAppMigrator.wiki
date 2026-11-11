@@ -1,4 +1,4 @@
-# Building an installer
+# Building an Installer
 
 The app is one screen. You pick an app on the left, check what would go into its installer on the right, and click **Create Installer** at the bottom right. This page goes through every part of that screen, using the words the screen uses.
 
@@ -11,7 +11,7 @@ The app is one screen. You pick an app on the left, check what would go into its
 
 The examples use a made-up app, Fabrikam Data Sync, as the screenshots do.
 
-## The top bar
+## The Top Bar
 
 | Part | What it does |
 | --- | --- |
@@ -20,7 +20,7 @@ The examples use a made-up app, Fabrikam Data Sync, as the screenshots do.
 | The circular arrow, "Reload the Application List" | Reads the list of apps again. It is greyed out while a build runs. |
 | The sun or moon, "Switch to Light Theme" or "Switch to Dark Theme" | Switches between light and dark. The app remembers your choice, and so do installers run on that same Windows account. |
 
-## Where the apps come from
+## Where the Apps Come From
 
 **Scan Source** has four buttons:
 
@@ -31,7 +31,7 @@ The examples use a made-up app, Fabrikam Data Sync, as the screenshots do.
 
 A drive or an image shows on a line under the buttons, with which Windows it has, such as "E:\ · Windows 11 Pro, 64-bit", and **Change…**. A long one is cut short, so that **Change…** stays in sight. A PC over the network shows as its name "over the network", with its address, and **Disconnect** in place of **Change…**. For a Windows older than 10, a note under it says what becomes of its apps. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
 
-## Finding an app
+## Finding an App
 
 - **Search.** The box says "Search by Name or Publisher  (Ctrl+F)". Type part of a name or a company. Ctrl+F puts the cursor there from anywhere.
 - **Filter.** **All**, **Per-User**, or **Per-Machine**. A per-user app was installed for one Windows account. A per-machine app was installed for everyone on the PC. See [Per-user and per-machine](Glossary#per-user-and-per-machine).
@@ -45,15 +45,15 @@ The list is the same as the installed apps Windows keeps for Settings, without t
 
 Before you pick anything, the right side says "Pick an Application".
 
-## The app you picked
+## The App You Picked
 
 At the top right: the app's name, a label saying **Per-User** or **Per-Machine**, and its [architecture](Glossary#architecture): **x64**, **x86**, **ARM64**, or **Unknown**. Below that, who made it and which version, such as "Fabrikam Inc., version 1.7.3", and the folder it is installed in.
 
-## What goes in the installer
+## What Goes in the Installer
 
 This heading starts the part of the screen that matters most. **Look Again**, beside it, looks at the app afresh. Use it if something has changed since, such as an update to the app.
 
-### While it looks
+### While It Looks
 
 Clicking an app starts a [scan](Glossary#scan) straight away, in the background. You see what it is doing:
 
@@ -69,7 +69,7 @@ Clicking an app starts a [scan](Glossary#scan) straight away, in the background.
 
 When you change an option, the app looks again, and what it found last time stays on screen, greyed, until the new look is ready.
 
-### Size and room
+### Size and Room
 
 Three tiles:
 
@@ -85,7 +85,7 @@ If there is not enough room, a red message says so, such as "There is not enough
 
 If the look is more than ten minutes old, a note says how long ago it was. Files are read again when you build, so a changed file is right and a missing one is listed. Click **Look Again** for anything new.
 
-### The two options
+### The Two Options
 
 Both start off. Changing either makes the app look again, and keeps what you unticked. Each says what it is for in its tooltip, and again under the boxes while it is ticked.
 
@@ -96,13 +96,13 @@ Both start off. Changing either makes the app look again, and keeps what you unt
 
 A value or file whose name says it is a password, a token, or a private key never goes in, whichever options you choose. It goes by names and a few shapes of text, and does not look inside the app's own files, so a password an app keeps in its own settings file can still go in. Treat every installer as private. See [What goes in an installer](What-Goes-in-an-Installer) and [Privacy and security](Privacy-and-Security).
 
-### Whose data
+### Whose Data
 
 An installer holds one account's data. If **User Data** is on and an account other than the signed-in one has data for this app, a **Whose Data** row appears, with a button for each account that has some. It never appears for an app installed for one account, whose data is always that account's. It starts at whoever is signed in. On a connected drive, it starts at whoever last signed in to that drive's Windows. Under it: "An installer holds one account's data. It goes to whoever is signed in where it runs."
 
 If the app could not tell who is signed in, a note says "Could not tell who is signed in" with the reason, and asks you to choose.
 
-### The groups
+### The Groups
 
 What the installer holds is shown in groups. Click a group's heading to open or close it. The right end of each heading sums it up, such as "3 of 4 folders, 402.8 MB" or "1 of 2". **Program Files** and **Might Also Be Part of It** start open.
 
@@ -134,7 +134,7 @@ Each folder row says how many files it holds and where it is, such as "414 files
 | "Holds what the main program cannot start without" | A folder with files the main program loads as it starts |
 | "Goes with its font, under what ties it into Windows" | A font's folder, which follows the **Font** row instead |
 
-### What goes with a choice
+### What Goes with a Choice
 
 Leaving one thing out can leave another with nothing to run. A service whose program is in a folder you unticked would fail on the new PC. So when you untick something, the app works out what else that leaves out, by the same rules the installer uses. While it does, the screen says "Working out what goes with that…", and **Create Installer** waits.
 
@@ -158,7 +158,7 @@ Two more things can appear here:
 
 The app knows what runs a file, and what is told to use one by its path. It cannot know what a program does by itself. So a program can still need a folder you unticked, without the screen being able to tell. If you are unsure, leave it ticked.
 
-### Might also be part of it
+### Might Also Be Part of It
 
 The app matches folders and settings by the app's exact name, so that it never takes another product. That can miss a folder the app keeps under a slightly different name, or a hidden part of the app with its own entry. This group offers those, each with the reason, for you to decide.
 
@@ -178,7 +178,7 @@ At most 200 are offered. Some things are never offered, however close their name
 
 Some offers are close and still not the app's. That is why each starts unticked, and says why it is there.
 
-### Left out, and why
+### Left Out, and Why
 
 This group lists, by name, what will not go in. None of it has a box, because a choice can only take away from what the app found. Its sub-headings are:
 
@@ -196,7 +196,7 @@ If nothing was left out for those reasons, a line says "Nothing was left out for
 
 Below it, **Worth Knowing**, with a count, opens a list of other notes from the look, such as a [link](Glossary#link) in the app's folder that was not followed.
 
-## Output folder
+## Output Folder
 
 At the bottom right, **Output Folder** says where the installer will be written, with **Browse** to pick a folder. It starts as a folder named for the app inside `WinAppMigrator` in your profile folder, such as `C:\Users\You\WinAppMigrator\Fabrikam Data Sync`. You can type any full path. Anything else shows "Enter a full folder path, such as D:\Installers."
 
@@ -204,7 +204,7 @@ The **Free on** tile follows this folder's drive. If the drive is short of room,
 
 While it builds, the app keeps its working files in a folder only administrators can change, named `.winappmigrator-build-` and some letters, beside the output folder, on the same drive, and removes it when the build ends. A drive formatted as [FAT32 or exFAT](Glossary#fat32-and-exfat), such as many USB sticks, cannot keep that folder private, so the working files go in Windows' temp folder instead and only the installer is written to the drive. That needs room on the system drive. FAT32 also cannot hold a file of 4 GiB or more.
 
-## Create installer
+## Create Installer
 
 **Create Installer** stays greyed out until all of this is true:
 
@@ -227,7 +227,7 @@ While it builds, the bottom of the panel shows what it is doing, how long it has
 
 The installer is named after the app, with spaces made into underscores. With **User Data** on, `_userdata` is added, and with **License and Activation Data** on, `_license`. For example: `Fabrikam_Data_Sync_installer.exe`, or `Fabrikam_Data_Sync_userdata_license_installer.exe`.
 
-## The done screen
+## The Done Screen
 
 <p align="center">
   <picture>
@@ -238,7 +238,7 @@ The installer is named after the app, with spaces made into underscores. With **
 
 The result appears at the top of the right side, under the app's name.
 
-### The first message
+### The First Message
 
 | Message | What it means |
 | --- | --- |
@@ -250,7 +250,7 @@ The result appears at the top of the right side, under the app's name.
 
 Then three tiles: **Files**, **Installer Size**, and **Warnings**.
 
-### The last look
+### The Last Look
 
 With **User Data** off, the build looks one last time through what the installer says about the app: its list of files and settings, and its registry settings, services, drivers, tasks, shortcuts, variables, reports, and restore plan. It looks for your account's name, your profile folder, the PC's name, and your account's [SID](Glossary#sid). It does not look inside the app's own files, or in license files. It finds them in the usual ways text is stored, though not every way. For each kind it finds, an amber message comes right after the first message and the three tiles, before anything else, such as:
 
@@ -258,7 +258,7 @@ With **User Data** off, the build looks one last time through what the installer
 
 The kinds it names are "an account's name", "where an account's folder is", "the PC's name", and "an account's id". It says where it found them and how many times, and never what they were. It changes nothing and stops nothing, because what it found may be what makes the app work. You decide whether to share that installer. Some apps keep the PC's name in their own files, which this does not look at. See [Privacy and security](Privacy-and-Security#the-last-look).
 
-### Where the installer is
+### Where the Installer Is
 
 - **Installer**: the full path of the installer.
 - **Data File**: only for an app too big for one file. An amber message comes first: "This app is too big for one executable, so its installer is two files" with both names, and "They have to stay together: copy both to the other PC, into the same folder, with these names. If you sign the installer, that signature also covers the data file." See [Big apps](Big-Apps).
@@ -266,14 +266,14 @@ The kinds it names are "an account's name", "where an account's folder is", "the
 
 A note under them says: "Run it on the other PC to reinstall Fabrikam Data Sync. It checks its files by SHA-256. Windows shows "Unknown publisher" because installers you build are not signed." See [Privacy and security](Privacy-and-Security#signing) for why, and how to sign one yourself.
 
-### Lists of problems
+### Lists of Problems
 
 - **Verification Errors**, with a count, opens by itself if there are any. These come from reading the installer back.
 - **Warnings**, with a count, lists everything else the build has to say. It opens by itself when the first message is amber, such as when files could not be captured or were gone, or when the last look found something. Up to 200 are listed, then "and" how many more.
 
 The button at the bottom now says **Create Installer Again**.
 
-### If the build failed
+### If the Build Failed
 
 A red message says why, such as "The installer could not be built." and the reason. Under it, **Log** gives the path of the [log](Glossary#log), and **Copy Error** copies the message, to paste into an issue. See [Troubleshooting](Troubleshooting#building).
 

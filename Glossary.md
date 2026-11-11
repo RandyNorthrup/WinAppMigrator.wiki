@@ -2,11 +2,11 @@
 
 The technical words used in this wiki, in plain words, in alphabetical order.
 
-### Activation and dongle
+### Activation and Dongle
 
 **Activation** is a check an app makes, often online, that it is licensed on this PC. A **dongle** is a small piece of hardware some apps need plugged in instead. WinAppMigrator never gets around either, and never imitates a dongle.
 
-### Administrator rights
+### Administrator Rights
 
 Permission to change the whole PC, not just your own files. Both WinAppMigrator and the installers it builds always run with these rights. Running with them is also called running **elevated**.
 
@@ -50,11 +50,11 @@ Rust's build tool. `cargo build` builds the code, and `cargo test` runs the test
 
 A digital document that lets Windows trust something, such as a website or a signature. Windows keeps trusted certificates in **trust stores**. WinAppMigrator names the ones an app relies on, and never installs one.
 
-### Certificate profile
+### Certificate Profile
 
 See [Azure Artifact Signing](#azure-artifact-signing).
 
-### Certificate table
+### Certificate Table
 
 The part at the end of a signed program file where its [signature](#signature) is kept. Windows does not count it in what the signature covers, which is why the [installer stub](#installer-stub) is never signed.
 
@@ -70,11 +70,11 @@ Continuous integration: tests that run by themselves on every change to the code
 
 Rust's tool that checks code for common mistakes and style problems.
 
-### COM class
+### COM Class
 
 A piece of a program that other programs can ask Windows to start, by an id. For example, a shell extension is a COM class that File Explorer starts. COM stands for Component Object Model.
 
-### Connected drive
+### Connected Drive
 
 A drive taken out of another PC and connected to this one, for example with a USB adapter. A [disk image](#disk-image) of one can be read the same way. See [Moving from a connected drive or a disk image](Moving-from-a-Connected-Drive).
 
@@ -94,11 +94,11 @@ Something that proves who you are, such as a password, a token, or a private key
 
 A public id for a known security weakness, such as CVE-2013-3900.
 
-### Data file
+### Data File
 
 The second file of an installer for a very big app, ending in `.wamdata`. It holds the app's package, and must stay beside the installer's `.exe`. See [Big apps](Big-Apps).
 
-### Default apps
+### Default Apps
 
 The part of Windows Settings where you choose which app opens each kind of file or link.
 
@@ -110,7 +110,7 @@ The part of Windows that draws graphics. WinAppMigrator's windows need it. Windo
 
 A Microsoft [runtime](#runtime) from June 2010, with files such as `d3dx9_43.dll` and `xinput1_3.dll`, that many games and other apps of the Windows XP and Windows 7 era need. No Windows comes with it. An installer installs it for an app that needs it, which takes internet. See [Runtimes](Runtimes#the-directx-end-user-runtime).
 
-### Disk image
+### Disk Image
 
 A copy of a whole drive, saved as a file. Windows can open, or **attach**, a [VHD](#vhd) or VHDX as if it were a drive. It cannot attach a VMware `.vmdk` or a VirtualBox `.vdi`. Sysinternals Disk2vhd makes one of a PC that still runs. The app reads a `.vhd` or `.vhdx` with **Disk Image…**. See [Pick a disk image](Moving-from-a-Connected-Drive#pick-a-disk-image).
 
@@ -142,15 +142,15 @@ Running with [administrator rights](#administrator-rights).
 
 Running a program built for one kind of processor on another. Windows on Arm runs x64 programs this way. Most work, some do not.
 
-### Environment variable
+### Environment Variable
 
 A named setting that Windows passes to every program, such as `TEMP`, the folder for temporary files. See also [Path variable](#path-variable).
 
-### Event log source
+### Event Log Source
 
 A name an app writes messages to Windows' event logs under, so they can be read in Event Viewer.
 
-### Exit code
+### Exit Code
 
 A number a program hands back when it ends, so that a script can tell whether it worked. 0 means it did.
 
@@ -158,11 +158,11 @@ A number a program hands back when it ends, so that a script can tell whether it
 
 Two ways of formatting a drive, common on USB sticks. Neither keeps file permissions. FAT32 cannot hold a file of 4 GiB or more.
 
-### File type
+### File Type
 
 What Windows knows about files with a certain ending, such as `.txt`: which app opens them, and with what icon.
 
-### Firewall rule
+### Firewall Rule
 
 A rule in Windows Firewall that lets a program's network connections in or out, or blocks them.
 
@@ -186,7 +186,7 @@ A short fingerprint of a file, worked out from every byte in it. If even one byt
 
 Running with no window. The project's UI tests drive the real screens headless, and an installer run from a command line installs headless.
 
-### Hidden entry
+### Hidden Entry
 
 An entry in Windows' list of installed apps that Settings does not show, because it is part of another app. WinAppMigrator can offer one as a [near match](#near-match).
 
@@ -202,15 +202,15 @@ The two main parts of the [registry](#registry). `HKLM`, short for HKEY_LOCAL_MA
 
 A free tool many apps use to make their setup. It keeps a log of what it installed, `unins000.dat`, which WinAppMigrator reads.
 
-### Install location
+### Install Location
 
 The folder an app is installed into, such as `C:\Program Files\Fabrikam Data Sync`.
 
-### Install record
+### Install Record
 
 What an app's setup leaves behind that says what it installed, such as [MSI](#msi)'s database or [Inno Setup](#inno-setup)'s log.
 
-### Installer stub
+### Installer Stub
 
 The program at the front of every installer WinAppMigrator builds. It reads the package that follows it, and installs it. It is never signed. See [Privacy and security](Privacy-and-Security#why-the-installer-stub-is-never-signed).
 
@@ -218,11 +218,11 @@ The program at the front of every installer WinAppMigrator builds. It reads the 
 
 The record an install keeps, in a folder only administrators can open, of each change it makes and what that change replaced. Undoing an install works from it.
 
-### Last look
+### Last Look
 
 The search a build makes, with the **User Data** option off, through what the installer says about the app, for the builder's account name, profile folder, PC name, and [SID](#sid). It warns, and changes nothing. See [Building an installer](Building-an-Installer#the-last-look).
 
-### License data
+### License Data
 
 What an app keeps to show it is licensed, such as a license file, a key in the registry, or a store a licensing system keeps.
 
@@ -230,11 +230,11 @@ What an app keeps to show it is licensed, such as a license file, a key in the r
 
 A folder or file that only points to another place. Windows has several kinds, such as junctions and symbolic links. WinAppMigrator does not follow a link inside an app's folders, or any link on a connected drive, and will not install through one.
 
-### Link protocol
+### Link Protocol
 
 What Windows knows about links that start with a certain name, such as `mailto:` or `http:`: which app opens them. The installer calls them **Link Type**.
 
-### Link-time optimization
+### Link-Time Optimization
 
 A way of building in which the linker optimizes the whole program at once. The project's release builds use it, which makes them slower to build and faster to run.
 
@@ -254,7 +254,7 @@ Built-in Windows accounts a [service](#service) can run as. LocalService has few
 
 A text file a program writes about what it did, for when something goes wrong. WinAppMigrator's are in `%ProgramData%\WinAppMigrator\logs`.
 
-### Main program
+### Main Program
 
 The program file that is the app itself, such as `Fabrikam.exe`, as opposed to its helpers, updaters, and uninstallers.
 
@@ -270,7 +270,7 @@ Windows Installer, Microsoft's own way of installing apps. It keeps a database o
 
 Microsoft's C and C++ compiler and linker, from the Visual Studio build tools. Rust uses its linker on Windows.
 
-### Near match
+### Near Match
 
 A folder, or a hidden part of an app, that is probably the app's but is not named exactly for it. It is offered under **Might Also Be Part of It**, and goes in only if you tick it.
 
@@ -278,7 +278,7 @@ A folder, or a hidden part of an app, that is probably the app's but is not name
 
 Two families of Microsoft [runtimes](#runtime) that many apps are written for. .NET Framework 3.5 and 4 are the older family. .NET, numbered 5 and up, is the newer one. See [Runtimes](Runtimes).
 
-### Network share
+### Network Share
 
 A folder on another computer, reached over the network, with a path such as `\\server\folder`. WinAppMigrator does not read from or install to one. It can save [WinAppMigrator Client](#winappmigrator-client) to one, for the old PC to run it from there.
 
@@ -306,15 +306,15 @@ Microsoft's cloud storage, built into Windows. It can keep a file online only, w
 
 What an installer carries: the app's files, settings, and runtimes, with a [manifest](#manifest), in one compressed file.
 
-### Pairing code
+### Pairing Code
 
 The six digits [WinAppMigrator Client](#winappmigrator-client) shows on the old PC, which you type into the app to pair the two PCs. The code itself is never sent over the network. After five wrong codes, the client makes a new one, and after 20 it lets nothing pair until it is started again. See [Moving from a PC over the network](Moving-over-the-Network).
 
-### Path variable
+### Path Variable
 
 The [environment variable](#environment-variable) that lists the folders Windows looks in for a program you name by itself. An installer only ever adds the app's own folders to it.
 
-### Per-user and per-machine
+### Per-User and Per-Machine
 
 A **per-user** app was installed for one Windows account, usually in that account's folders. A **per-machine** app was installed for everyone on the PC, usually in `C:\Program Files`.
 
@@ -354,7 +354,7 @@ Windows' central store of settings, for Windows itself and for apps. It is organ
 
 Putting back what an install changed, when it fails or is cancelled. It goes through the [journal](#journal) in reverse.
 
-### Run value
+### Run Value
 
 A registry value that tells Windows to start a program when someone signs in. One kind of [startup item](#startup-item).
 
@@ -378,11 +378,11 @@ A folder in each profile, such as `C:\Users\You\Saved Games`, where some games k
 
 WinAppMigrator looking at one app to find everything that belongs to it. The screen calls it "looking at" the app.
 
-### Scheduled task
+### Scheduled Task
 
 A job Windows' Task Scheduler runs by itself, at a set time or when something happens, such as signing in.
 
-### Self-extracting installer
+### Self-Extracting Installer
 
 A program that carries its own package inside it, and unpacks and installs it when run. Every installer WinAppMigrator builds is one, except one past 4 GiB, whose package is in a [data file](#data-file) beside it.
 
@@ -390,11 +390,11 @@ A program that carries its own package inside it, and unpacks and installs it wh
 
 A program Windows runs in the background, often from the moment the PC starts, whether or not anyone is signed in.
 
-### Settings entry
+### Settings Entry
 
 An app's line in Settings, under Installed apps, from which it can be uninstalled.
 
-### Shell extension
+### Shell Extension
 
 Code an app adds to File Explorer, for example to put its own items on the right-click menu or icons on files.
 
@@ -418,19 +418,19 @@ A Windows safety check that can warn about a downloaded program it has not seen 
 
 A copy of a whole drive as it was at one moment, which Windows keeps, and calls a **shadow copy**. Reading from it, nothing is locked or changing. [WinAppMigrator Client](#winappmigrator-client) takes one of the old PC's Windows drive when it starts, and removes it when it stops.
 
-### Software renderer
+### Software Renderer
 
 Drawing a window's graphics with the processor instead of a graphics card. GitHub's test machines have no graphics card, so their windows are drawn this way.
 
-### Staging folder
+### Staging Folder
 
 A private, temporary folder where a build keeps its working files, or where an installer unpacks its package. It is removed when done.
 
-### Startup item
+### Startup Item
 
 Something set to run by itself when someone signs in, such as a Run value in the registry or a shortcut in the Startup folder. The screens call these **Starts Automatically**.
 
-### Static C runtime
+### Static C Runtime
 
 Building a program with the C runtime's code inside it, rather than loading `VCRUNTIME140.dll`. Both of this project's programs are built this way, so they start on a PC without the Visual C++ runtime, and no copy of that DLL planted beside them is ever loaded.
 
@@ -438,7 +438,7 @@ Building a program with the C runtime's code inside it, rather than loading `VCR
 
 A name given to one version of the code in git, such as `v0.5.0`. Pushing a `v` tag starts a release.
 
-### Test harness
+### Test Harness
 
 The small program Rust's test tool builds around a crate's tests to run them.
 
@@ -446,19 +446,19 @@ The small program Rust's test tool builds around a crate's tests to run them.
 
 A countersignature from a trusted time server, added when a file is signed. It shows the [signature](#signature) was made while its certificate was valid, so the signature still holds after the certificate expires.
 
-### Trust store
+### Trust Store
 
 See [certificate](#certificate).
 
-### TTK condition
+### TTK Condition
 
 A kind of condition a Windows Firewall rule can carry. WinAppMigrator never moves a rule that has one, because on another PC it could let in more than intended.
 
-### UAC prompt
+### UAC Prompt
 
 The window Windows shows when a program asks for [administrator rights](#administrator-rights), asking whether to allow it. UAC stands for User Account Control.
 
-### Uninstall string
+### Uninstall String
 
 The command an [entry in Settings](#settings-entry) runs to uninstall an app. `UninstallString` opens a window, and `QuietUninstallString` runs with none. For an app installed by WinAppMigrator, both run its [uninstaller](#uninstaller).
 
@@ -466,7 +466,7 @@ The command an [entry in Settings](#settings-entry) runs to uninstall an app. `U
 
 The program that takes an app back off a PC. For an app installed by WinAppMigrator, it is a copy of the [installer stub](#installer-stub), kept in a folder only administrators can change.
 
-### User data
+### User Data
 
 What an app keeps for one person: its settings and history in the registry, and its folders in AppData, Documents, and Saved Games. With the **User Data** option, the app's folders in ProgramData and Public Documents come too, and so does what Windows kept for the app in that person's [VirtualStore](#virtualstore).
 
@@ -478,7 +478,7 @@ Virtual hard disk: a file that Windows can open as if it were a drive. It ends i
 
 Where Windows Vista and later keep, in an account's own profile, what an older 32-bit app believed it wrote to its folder under `Program Files`, or to the PC's part of the registry, where only administrators may write. Files go in the account's `AppData\Local\VirtualStore`, and registry values in its own part of the registry, under `Software\Classes\VirtualStore`. Windows gives them back when the app reads, so the app never knows. Apps made for Windows XP often keep their settings there. **User Data** brings them, and puts them in the app's own folder and registry key. See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-from-windows-7-vista-8-or-81).
 
-### Visual C++ runtime
+### Visual C++ Runtime
 
 A Microsoft [runtime](#runtime) that apps written in C or C++ need. There are several versions, from 2005 to the 2015 and later family, which shares one runtime.
 
@@ -490,7 +490,7 @@ The Web Content Accessibility Guidelines. Their AA level sets how much contrast 
 
 A small program, `WinAppMigrator Client.exe`, that you run on an old PC with Windows 7 or later, so the app on another PC can read it over the network. It captures nothing and builds nothing: it takes a [snapshot](#snapshot) of the Windows drive, and lets the PC that typed its [pairing code](#pairing-code) read from it, encrypted. The app carries it, and saves it for you. It is [signed](#signature), as the app is. See [Moving from a PC over the network](Moving-over-the-Network).
 
-### Windows feature
+### Windows Feature
 
 A part of Windows that is there but turned off until needed, such as .NET Framework 3.5. Turning it on can need internet.
 

@@ -9,7 +9,7 @@
 
 WinAppMigrator turns an app that is installed on one Windows PC into a single installer you can run on another PC. It works backward from what is already on the PC: the app's files, its settings, its background services, and the extra Microsoft pieces it needs to run. So it can help when the original setup file is lost, the company that made the app is gone, or the old PC will not even start.
 
-## Who it is for
+## Who It Is For
 
 - **Anyone moving to a new PC** who wants an app to come along without hunting for its setup file.
 - **Anyone rescuing an app from a dying PC.** You can take the drive out, connect it to a working PC, and build an installer from the app on that drive. If the drive may be failing, make an image of it first and build from the image, since reading a failing drive can finish it off. A real disk from another PC has not been run in the project's tests. See [Moving from a connected drive or a disk image](Moving-from-a-Connected-Drive).
@@ -23,7 +23,7 @@ You do not need to know how Windows works inside. The app shows you, in plain wo
 
 It is only for software you are allowed to move. It does not get around licenses or activation. See [Privacy and security](Privacy-and-Security#licenses).
 
-## The pieces
+## The Pieces
 
 | Piece | Where it runs | What it does |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ It is only for software you are allowed to move. It does not get around licenses
 
 Each installer is one [self-extracting installer](Glossary#self-extracting-installer) file. A very big app comes as two files that must stay together. See [Big apps](Big-Apps).
 
-## Start here
+## Start Here
 
 1. [Getting started](Getting-Started): download it, check it, and open it.
 2. [How it works](How-It-Works): the whole journey on one page, with a picture.
@@ -43,7 +43,7 @@ Each installer is one [self-extracting installer](Glossary#self-extracting-insta
 
 Before you rely on it, especially for a one-way move off a failing PC, read [Limitations](Limitations) and [Privacy and security](Privacy-and-Security). If something goes wrong, see [Troubleshooting](Troubleshooting). Words you do not know are in the [Glossary](Glossary).
 
-## Which version this describes
+## Which Version This Describes
 
 This wiki describes **WinAppMigrator 0.6.0**. Three things in it are new in 0.6.0, and 0.5.0 does not have them:
 

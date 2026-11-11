@@ -1,8 +1,8 @@
-# Project layout
+# Project Layout
 
 *For developers.* WinAppMigrator is a Rust workspace of six [crates](Glossary#crate), for Windows only. This page says what each crate is, how they depend on each other, and the rules that keep them apart. [Code map](Code-Map) goes file by file. The project's own rules are in [CONTRIBUTING.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/CONTRIBUTING.md#the-rules-that-shape-this-project).
 
-## The crates
+## The Crates
 
 | Crate | Builds | What it is |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ The app carries the stub inside itself. Its build script embeds the stub's compi
 
 The app carries the client the same way, built first by `scripts/build-client.ps1`, for a target the rest of the workspace is not built for, and in a release, signed before the app is built around it. Of the project's crates, the client uses only `winappmigrator-link`.
 
-## The strict split
+## The Strict Split
 
 These are the project's rules, and the layout follows from them.
 
@@ -45,11 +45,11 @@ These are the project's rules, and the layout follows from them.
 - **Logs hold paths and key names only.** What a registry value, license file, or environment variable holds must never reach one. A test pins that.
 - **Keep the docs true:** update the README, `docs/`, and `CHANGELOG.md` in the same change as the code.
 
-## Why the executables are thin
+## Why the Executables Are Thin
 
 Both executables embed a manifest that demands administrator rights (`requireAdministrator`), in every build. A test harness linked into such an executable could not start from a normal shell. So each executable's `main.rs` only hardens the process and calls into a library, and all their logic, and its tests, live in `lib.rs` and the modules under it. That is also why `cargo test` is never run with `--all-targets`. See [Building and testing](Building-and-Testing#why-not---all-targets). The client demands administrator rights too, so its tests are in its library, and its program is never built as a test harness (`test = false`).
 
-## The two front ends of the stub
+## The Two Front Ends of the Stub
 
 The installer stub decides what it is by its command line:
 
@@ -61,7 +61,7 @@ The installer stub decides what it is by its command line:
 
 An install keeps a bare copy of the stub in its record folder, as `uninstall.exe`. The app's entry in Settings runs that copy with `--uninstall <id>`.
 
-## Where the logic sits in core
+## Where the Logic Sits in Core
 
 Roughly, by stage. [Code map](Code-Map) lists every file.
 
@@ -80,7 +80,7 @@ Two design points run through all of it:
 - **One review.** `restore_review.rs` applies the rules in `restore_policy.rs` to a whole package. The app's screen, the installer's list, the install itself, and verification all go through that same review, so what a person is shown is what happens.
 - **One place for another PC's paths.** `system_context.rs` is the single way scanners read the registry and known folders, whether from this PC, a connected drive, or a disk image, and `VolumeMap` is the one place a path recorded on another PC becomes a path that can be read here. A PC over the network is read the same way: it gets a root of its own, `\\?\WAMLINK-<id>\`, and `source_fs.rs` sends what is read below that root to its client.
 
-## Other folders
+## Other Folders
 
 | Folder | What is in it |
 | --- | --- |
