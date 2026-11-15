@@ -39,18 +39,27 @@ The first card has the app's name, with the publisher and version under it, such
 | --- | --- |
 | **Captured From** | The name of the PC the app came from. It only appears when the installer was built with the **User Data** option on. |
 | **Installer** | Whether this installer file is [signed](Glossary#signature): "Checking its signature…", then "Not signed: publisher unknown", or "Signed by" and the signer's name. A signature that does not hold up shows a red message instead: "This installer's signature is not valid", with Windows' reason, and "It may have been changed since it was signed." |
-| **Install Location** | The folder the app goes into, with **Browse** to pick one. It starts as the folder the app was in on the old PC. An app from a 32-bit Windows starts in `Program Files (x86)` instead, where 64-bit Windows keeps a 32-bit app. If that cannot be used here, a hint under it says why. |
+| **Install Location** | The folder the app goes into, with **Browse** to pick one. It starts as the folder the app was in on the old PC. An app from a 32-bit Windows starts in `Program Files (x86)` instead, where 64-bit Windows keeps a 32-bit app. If that cannot be used here, a red notice under it says why. |
 | **Room Needed** | How much room the install needs on that drive, and how much is free, such as "up to 824.0 MB on C: (356.0 GB free)". It counts the package unpacked as well as the app's files. |
 
 The publisher name on the first line comes from the package, so anyone could have written it. The **Installer** row comes from Windows, and is the one to trust.
 
 ### When the Location Cannot Be Used
 
-If the folder in **Install Location** cannot be used, a hint under it says "Enter another folder, such as C:\Program Files\App:" and why. **Install** and **Preview Changes** stay greyed out until you choose another. The reasons are:
+If the folder in **Install Location** cannot be used, a red notice under it says why. **Install** and **Preview Changes** stay greyed out until you choose another, and a line beside them says "Install and Preview Changes are off until the Install Location can be used."
+
+The most common reason is that the folder already has files in it. A folder with files in it is used only if an earlier install from WinAppMigrator put them there, so that another app's files are never replaced:
+
+| Notice | What it means | What to do |
+| --- | --- | --- |
+| The app's name, then "is already installed in this folder, so this copy cannot go here." | The app is already installed on this PC, often by its own installer: its main program is in that folder, or Windows' list of installed apps names it there. This happens with apps that many PCs already have, such as a web browser, a media player, or Office. | Uninstall the copy on this PC first, in Windows Settings under **Apps**, and then open the installer again. Or type a new, empty folder into **Install Location** to install this copy beside it. |
+| Another app's name, then "is installed in this folder", and that this app "cannot go here." | Windows' list of installed apps names another app in that folder, such as another edition of Office. | Type a new, empty folder into **Install Location**. Or, if you no longer need the other app, uninstall it first, in Windows Settings under **Apps**, and then open the installer again. |
+| "This folder already has files in it that were not installed by WinAppMigrator." | Something else is in the folder, and no installed app is listed there. It may be another app's. | Type a new, empty folder into **Install Location**. If the files are left over from an app you have uninstalled, you can delete the folder, and then open the installer again. |
+
+For any other reason, the notice says "This folder cannot be used:", the reason, and "Enter another folder above." The reasons are:
 
 | Reason on screen | What to do |
 | --- | --- |
-| "it already has files, and no install is on record here, so use an empty folder" | Choose an empty or new folder. This protects another app's folder from having its files replaced. |
 | "it must be a full path" | Type a path that starts with a drive letter, such as `C:\Program Files\Fabrikam Data Sync`. |
 | "it cannot be a whole drive" | Use a folder on the drive, not the drive itself. |
 | "it cannot be the Windows folder" | Choose a folder outside `C:\Windows`. |
@@ -161,7 +170,7 @@ A preview does not check each file's hash. The whole package's hash was checked 
 
 ## Install
 
-**Install** stays greyed out until the location can be used and the list is for that location. When you click it:
+**Install** stays greyed out until the location can be used and the list is for that location. If the package cannot go to that location at all, a line beside it says "Install is off because this package cannot go to this location," and the reason is in red in **What This Sets Up Beyond Files**. When you click it:
 
 1. It works out the list once more. If what it would do has changed since you looked, it installs nothing, shows the new list, and says "What this would do here has changed, so nothing was installed. Look over the list below, and click Install again if it is what you want."
 2. It checks there is room on every drive it writes to.

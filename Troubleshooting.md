@@ -117,7 +117,7 @@ It waits until all of these are true:
 
 ### The Install Location
 
-The hint under the box starts "Enter another folder, such as C:\Program Files\App:" and gives the reason. The reasons, and what to do, are in [Installing on the new PC](Installing-on-the-New-PC#when-the-location-cannot-be-used). The most common is "it already has files, and no install is on record here, so use an empty folder": pick a new folder.
+When **Install** and **Preview Changes** are greyed out, a red notice under **Install Location** says why. The most common reason is that the app is already installed in that folder on this PC, as a web browser, a media player, or Office often is: uninstall that copy first, in Windows Settings under **Apps**, and open the installer again, or type a new, empty folder. The reasons, and what to do, are in [Installing on the new PC](Installing-on-the-New-PC#when-the-location-cannot-be-used).
 
 ### Before or During the Install
 
