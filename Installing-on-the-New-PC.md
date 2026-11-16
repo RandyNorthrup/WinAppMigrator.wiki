@@ -145,7 +145,7 @@ This card only appears when the installer holds user data or license data. Each 
 | Option | What it says |
 | --- | --- |
 | **User Data** | "On: settings, Documents, and Saved Games go to the usual folders of whoever is signed in. Off: all of it goes under the install folder, and nothing is set up to run from it." If the installer says whose data it holds, a line under it reads "This holds the data of" that account. |
-| **License** | "Activation and license files and keys. Some may need reactivation here." |
+| **License** | "Activation and license files, and the registry values that hold licenses. Some may need reactivation here." |
 
 Changing a box changes the list above to match, straight away.
 

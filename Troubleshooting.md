@@ -60,7 +60,7 @@ The full list, including what the client says on the old PC, is in [Moving from 
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
-| "This app could not be looked at." and a reason | The look failed. One common reason is an entry with no program to it at all, such as a driver package. | Click **Try Again**. If it fails the same way, the entry may not be an app WinAppMigrator can move. |
+| "This app could not be looked at:" and a reason | The look failed. One common reason is an entry with no program to it at all, such as a driver package. | Click **Try Again**. If it fails the same way, the entry may not be an app WinAppMigrator can move. |
 | "Stopped. An installer can be built once this app has been looked at." | You clicked **Stop** | Click **Look Again**. |
 | The look takes a long time | A large app, a slow or failing drive, or many accounts | If the drive may be failing, click **Stop**, make a [disk image](Glossary#disk-image) of it, and pick that instead, since reading a failing drive can finish it off. From 0.6.0, pick it with **Disk Image…**. With 0.5.0, mount it and pick its drive. Otherwise, wait. You can pick another app meanwhile. |
 | A row you want is greyed and ticked | It holds the main program, or what it needs to start | It always goes in. See [the rows you cannot untick](Building-an-Installer#the-groups). |
@@ -131,7 +131,7 @@ When **Install** and **Preview Changes** are greyed out, a red notice under **In
 | A file "has a name that this version of Windows opens as a device and not as a file" | The app has a file named like `aux.h`, which Windows before Windows 11 cannot hold | Install on Windows 11. |
 | "Could not create a staging folder" | There is nowhere private, with room, to unpack the package | Free up space on the install location's drive or the system drive. |
 | A data folder such as `%AppData%` is said to be a link | The installer will not write through a [link](Glossary#link) | Untick **User Data** and **License**, and install without them. |
-| "This PC's ProgramData folder could not be found, so the install could not be undone." | Windows' own record of where ProgramData is could not be read | The installer will not install without somewhere safe to keep its record. |
+| "This PC's ProgramData folder could not be found, so nothing was installed: an install keeps the record it is undone by there." | Windows' own record of where ProgramData is could not be read | The installer will not install without somewhere safe to keep its record. |
 
 ### The Result
 

@@ -65,7 +65,7 @@ Clicking an app starts a [scan](Glossary#scan) straight away, in the background.
 - "Reading what ties it into Windows…"
 - "Finishing up…"
 
-"You can pick another app or change what is included while this runs." Picking another app stops this look and starts one for that app. **Stop** stops it, and the screen says "Stopped. An installer can be built once this app has been looked at.", with **Look Again** to start over. If the look fails, the screen says "This app could not be looked at." with the reason, and **Try Again**.
+"You can pick another app or change what is included while this runs." Picking another app stops this look and starts one for that app. **Stop** stops it, and the screen says "Stopped. An installer can be built once this app has been looked at.", with **Look Again** to start over. If the look fails, the screen says "This app could not be looked at:" and the reason, and **Try Again**.
 
 When you change an option, the app looks again, and what it found last time stays on screen, greyed, until the new look is ready.
 
@@ -153,7 +153,7 @@ Those rows show "Left out too:" and the reason, with a greyed box. Tick the fold
 
 Two more things can appear here:
 
-- "License data in what you left out still goes in, because that goes by the License option", with the file names. A license follows the **License and Activation Data** option only.
+- "License data in what you left out still goes in, because that goes by the License and Activation Data option", with the file names. A license follows the **License and Activation Data** option only.
 - "What is left would not make a package", with the reason. Tick something back in.
 
 The app knows what runs a file, and what is told to use one by its path. It cannot know what a program does by itself. So a program can still need a folder you unticked, without the screen being able to tell. If you are unsure, leave it ticked.
@@ -185,7 +185,7 @@ This group lists, by name, what will not go in. None of it has a box, because a 
 | Sub-heading | What it means |
 | --- | --- |
 | "Not in this installer, because they look like credentials" | Values and files that look like passwords, tokens, or private keys. They are never captured. |
-| "Not in this installer, because the License option is off" | License data that was found, with **License and Activation Data** off |
+| "Not in this installer, because the License and Activation Data option is off" | License data that was found, with **License and Activation Data** off |
 | "Settings and history an account keeps for the app, which only go in with the User Data option" | How much was left out of which app's settings, with **User Data** off |
 | "The app seems to rely on certificates that were trusted on its PC, and they are not installed" | [Certificates](Glossary#certificate) are only ever named, never installed |
 | "These fonts go by the app's name, and nothing says they are its own, so they are not installed" | Fonts that only share the app's name |
