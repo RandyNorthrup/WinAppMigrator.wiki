@@ -102,7 +102,7 @@ What it does not do:
 
 ## What You See on the Old PC
 
-The client's window says what is happening, in its own words:
+The client's window says what is happening, in the old PC's display language if it is one of WinAppMigrator's 24, and in English otherwise. A Windows 7 console cannot show Arabic, Persian, Urdu or Hebrew in the right order, so in those it prints English, with a line that says why. To choose, start it from a command prompt with `--lang` and a language tag, such as `"WinAppMigrator Client.exe" --lang it-IT`. In English, it says:
 
 | What it says | What it means |
 | --- | --- |

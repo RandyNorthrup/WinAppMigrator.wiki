@@ -38,7 +38,7 @@ With arguments that do not say what to do, such as `--force` on its own, it prin
 
 ### What It Prints
 
-In order:
+It prints in English, and writes numbers the English way, whatever language Windows is in, so that a script reads the same words on every PC. In order:
 
 1. `Room:` how much room it needs on each drive, and how much is free.
 2. `Sets up:` how many things it sets up beyond files, then one line for each, as `Kind: name: what it does`, the same as the window's list. Notes follow, as `Note:` lines.
@@ -136,7 +136,7 @@ Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
 
 ### What It Prints
 
-With `--quiet`: `Uninstalling` and the app's name, then `Undone:`, `Could not be undone:`, `Left in place:`, and `Left behind:`, each with a count and one line per item, then `Log:` and the log's path.
+With `--quiet`, in English whatever language Windows is in: `Uninstalling` and the app's name, then `Undone:`, `Could not be undone:`, `Left in place:`, and `Left behind:`, each with a count and one line per item, then `Log:` and the log's path.
 
 ### Exit Codes
 

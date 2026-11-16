@@ -23,6 +23,7 @@
 
 **Reference**
 
+- [Languages and Accessibility](Languages-and-Accessibility)
 - [Files It Keeps on a PC](Files-It-Keeps-on-a-PC)
 - [Requirements and Testing](Requirements-and-Testing)
 - [Limitations](Limitations)

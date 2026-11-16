@@ -31,6 +31,10 @@ All of these are explained in [Troubleshooting](Troubleshooting#installing).
 
 When the check passes, the window's title becomes "Install" and the app's name.
 
+### Its Language
+
+An installer speaks the language of the PC it runs on, not the one it was built on: Windows' display language if it is one of the 24 WinAppMigrator has, and English otherwise. **Language**, at the top right, changes it for this run. What it lists of the app, including the notes the app wrote when it built it, comes in that language too. An installer built with WinAppMigrator 0.6 or older shows those notes in English, as they were written. A [quiet install from a command line](Command-Line) always answers in English, for scripts to read.
+
 ## The App and Where It Goes
 
 The first card has the app's name, with the publisher and version under it, such as "Fabrikam Inc. · 1.7.3". Then:

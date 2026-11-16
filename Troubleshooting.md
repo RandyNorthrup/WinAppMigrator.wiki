@@ -179,6 +179,14 @@ When **Install** and **Preview Changes** are greyed out, a red notice under **In
 | The app "was in" a folder, "and that cannot be used" | Add `--target-root` with another folder. |
 | A folder "cannot be used: it already has files" "Give --force only if you know it is this app's" | Choose an empty folder. Use `--force` only for a folder you know is this app's. |
 
+## Language and Text
+
+- **The wrong language.** Choose another under **Language**, at the top right of the app or of an installer's first screen. The app remembers it; an installer keeps it for that run. With no choice made, each speaks the first of Windows' display languages it has, else English.
+- **A translation reads wrong.** Everything but English was translated by machine. Under **Language**, choose **Report a Translation Problem**, which opens a form with your language filled in. Say what the screen shows and what it should say.
+- **Letters show as empty boxes.** The window uses the fonts Windows comes with for each script, from `C:\Windows\Fonts`. A Windows with some of them removed draws those letters as boxes; the names of other apps in the list can need them too.
+- **Words are cut off.** A label that does not fit ends in `…`; hover over it, or move to it with the Tab key, to see all of it. Report it with the language and the screen, so that the window can be made to fit.
+- **WinAppMigrator Client prints English on a right-to-left Windows.** The console it runs in cannot join or order Arabic or Hebrew letters, so it prints English and says why. `--lang` chooses any language it has.
+
 ## Getting Help
 
 1. Find the [log](Glossary#log). Its path is shown as **Log** on a failure, or printed as `Log:` from a command line. Logs are in `%ProgramData%\WinAppMigrator\logs`. They hold paths and key names, and never what a setting, license file, or environment variable holds. They can still hold your folder names, so read one before you share it.
