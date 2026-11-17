@@ -100,7 +100,7 @@ It lets an install use a folder that already has files, and replace what is ther
 From Settings, like any other app. See [Undoing an install](Undoing-an-Install).
 
 **Will uninstalling delete my documents?**
-No. User data and licenses stay unless you tick **Also Remove User Data and License Data**. Files you added or changed stay too.
+No. User data and licenses stay unless you tick **Also Remove User Data and License Data**, and then only those go, even where using the app has changed them. Files you added stay, and so does any other file of the app's that changed since.
 
 **Will uninstalling remove the Visual C++, .NET, or DirectX runtime it installed?**
 No. Other programs may be using it.

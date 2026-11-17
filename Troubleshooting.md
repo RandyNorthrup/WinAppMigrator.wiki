@@ -106,6 +106,7 @@ It waits until all of these are true:
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
+| "there is nowhere safe to keep the record that would let this install be undone", with "`C:\ProgramData\WinAppMigrator` was not made by WinAppMigrator, and others can change what is in it" | Someone who is not an administrator was given the right to change the folder where installs keep their records, so an install cannot trust it. From 0.7.2, opening that folder in File Explorer and choosing **Continue**, which gives your own account access to it, no longer causes this: the installer takes that access back. | An administrator should look at who was let in to `C:\ProgramData\WinAppMigrator`, in its **Properties**, **Security**, and remove them, or remove the folder. It holds what undoes each install, so removing it means those installs can no longer be uninstalled by WinAppMigrator. |
 | "Checking the installer…" for a long time | It reads the whole package to check its hash | Wait. A big installer takes a while. |
 | "Could not read the installer:" and "this installer is damaged or was changed after it was built, so nothing was read from its package. Copy it again from where it was built." | The file is cut short or changed | Copy it again. |
 | "this installer keeps its package in a file named" a `.wamdata` file, "in the same folder, and that file is not there" | A two-file installer is missing its data file | Copy the `.wamdata` file into the same folder. See [Big apps](Big-Apps). |

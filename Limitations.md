@@ -43,7 +43,7 @@ Please read this before you rely on WinAppMigrator, especially for a one-way mov
 
 ## Uninstalling
 
-- **Files and settings that changed after the install stay,** and it says which. A file one of those replaced goes beside it, as `name.before-install`, and is never lost.
+- **Files and settings that changed after the install stay,** and it says which, unless they are user data or licenses that you asked to remove. A file one of those replaced goes beside it, as `name.before-install`, and is never lost.
 - **Files you added stay,** with the folders they are in, and so do user data and licenses unless you ask for them to go.
 - **A runtime it installed stays,** because other programs may be using it. That includes after a failed install is put back.
 - **A service that ran as a custom account does not get its password back,** because the password was never in the installer.

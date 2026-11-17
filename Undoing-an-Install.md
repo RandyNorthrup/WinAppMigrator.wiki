@@ -71,7 +71,7 @@ The uninstaller undoes only what the install did, and only where it is still as 
 | A service or scheduled task | It is stopped and removed, if it still runs what was installed. A service that will not stop is marked for removal, and Windows removes it when the PC restarts or whatever has it open lets go. The project's tests have not run a restart. |
 | A file that a kept service, task, or value still uses | It stays with it. |
 | A folder | It is removed if it is empty. |
-| User data and license data | They stay, unless you tick **Also Remove User Data and License Data**. If one replaced a file that was there before, and you have not changed it since, the earlier file comes back. If you have changed it, both stay. |
+| User data and license data | They stay, unless you tick **Also Remove User Data and License Data**. If one replaced a file that was there before, and you have not changed it since, the earlier file comes back. If you have changed it, both stay. With the box ticked, they go even if the app has changed them since, which using it does, and a file one of them replaced comes back. |
 | A [runtime](Glossary#runtime) the install added | It stays, because other programs may use it. This is also true after a rollback. |
 | A service that ran as a custom account | It does not get its password back, because the password was never in the installer. |
 
