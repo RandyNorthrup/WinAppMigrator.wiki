@@ -105,7 +105,7 @@ Downloads the app and a fake app's installers, and opens the app, an installer, 
 
 ## The Website
 
-[`.github/workflows/pages.yml`](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/.github/workflows/pages.yml) is a workflow of its own. It builds the [website](https://randynorthrup.github.io/WinAppMigrator/) from the pages of this wiki and the files in `site/`, and publishes it with GitHub Pages. GitHub keeps a wiki out of search engines until its repository has 500 stars, so the website is where a search finds these pages.
+[`.github/workflows/pages.yml`](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/.github/workflows/pages.yml) is a workflow of its own. It builds the [website](https://winappmigrator.com/) from the pages of this wiki and the files in `site/`, and publishes it with GitHub Pages. GitHub keeps a wiki out of search engines until its repository has 500 stars, so the website is where a search finds these pages.
 
 It runs when `site/`, `docs/images/`, the build script, or the workflow changes on `main`, when this wiki is edited, after a release is published, once a day, and when started by hand. So a change to a page here reaches the website by itself, within a day and usually in a minute or two. [`.github/scripts/build-site.py`](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/.github/scripts/build-site.py) sends each page to GitHub's own Markdown renderer, the one this wiki uses, so the website says what the wiki says. After publishing, it tells Bing, and the search engines that share its index, which pages are new or changed, through IndexNow. If that service is down, that is a warning, and the website is still published.
 

@@ -17,7 +17,7 @@ WinAppMigrator turns an app that is installed on one Windows PC into a single in
 - **Anyone whose old PC still runs, on the same network.** Nothing has to be taken out of it. A small program, WinAppMigrator Client, runs on the old PC, Windows 7 or later, and the app reads that PC over your network. See [Moving from a PC over the network](Moving-over-the-Network).
 - **People who look after several PCs** and want to install the same app by script. See [Command line](Command-Line).
 
-These pages are also on the [website](https://randynorthrup.github.io/WinAppMigrator/), where search engines can find them.
+These pages are also on the [website](https://winappmigrator.com/), where search engines can find them.
 
 You do not need to know how Windows works inside. The app shows you, in plain words, what it found and what it will do, before it does anything.
 
