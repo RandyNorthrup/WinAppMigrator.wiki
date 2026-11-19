@@ -100,7 +100,7 @@ The list is worked out for the location in the box. If you change the location, 
 | Label | What it is | Example of the line under it |
 | --- | --- | --- |
 | **Service** | A [service](Glossary#service): a program Windows runs in the background | "Runs FabrikamSync.exe as NT AUTHORITY\LocalService, starts now and each time this PC starts". Others say "starts now and soon after each time this PC starts", "starts only when something asks it to", or "is disabled". |
-| **Driver** | A [driver](Glossary#driver) the app owns | "Loads" a file "into Windows itself". Always amber. No test of the project has loaded a driver. |
+| **Driver** | A [driver](Glossary#driver) the app owns | "Loads" a file "into Windows itself". Always amber. One that starts with Windows is started right after the install. VeraCrypt's was loaded this way on a test PC by hand; CI does not load one. |
 | **Scheduled Task** | A [scheduled task](Glossary#scheduled-task) | "Runs as SYSTEM", or as an account. "with the highest rights it can have" is marked amber. A task that ran as a person on the old PC runs as whoever installs it. |
 | **Starts Automatically** | A [startup item](Glossary#startup-item) | "Runs when you sign in", "Runs for everyone who signs in", or "A shortcut in the Startup folder, for you" |
 | **Shortcut** | A [shortcut](Glossary#shortcut) on the Desktop or in the Start menu | "Opens Fabrikam.exe, for everyone on this PC" or "for you" |

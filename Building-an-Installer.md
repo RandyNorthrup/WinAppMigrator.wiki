@@ -198,7 +198,7 @@ Below it, **Worth Knowing**, with a count, opens a list of other notes from the 
 
 ## Output Folder
 
-At the bottom right, **Output Folder** says where the installer will be written, with **Browse** to pick a folder. It starts as a folder named for the app inside `WinAppMigrator` in your profile folder, such as `C:\Users\You\WinAppMigrator\Fabrikam Data Sync`. You can type any full path. Anything else shows "Enter a full folder path, such as D:\Installers."
+At the bottom right, **Output Folder** says where the installer will be written, with **Browse** to pick a folder. It starts as a folder named for the app inside `WinAppMigrator` in your profile folder, such as `C:\Users\You\WinAppMigrator\Fabrikam Data Sync`. You can type any full path. Once you build an installer in a folder you chose, every app you pick after starts with that folder too, also the next time you open the app. Building in an app's own folder again goes back to a folder for each app. Anything else shows "Enter a full folder path, such as D:\Installers."
 
 The **Free on** tile follows this folder's drive. If the drive is short of room, pick a folder on another drive.
 

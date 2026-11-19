@@ -60,7 +60,10 @@ The full list, including what the client says on the old PC, is in [Moving from 
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
-| "This app could not be looked at:" and a reason | The look failed. One common reason is an entry with no program to it at all, such as a driver package. | Click **Try Again**. If it fails the same way, the entry may not be an app WinAppMigrator can move. |
+| "This app could not be looked at:" and a reason | The look failed. | Click **Try Again**. If it fails the same way, the entry may not be an app WinAppMigrator can move. |
+| "is not there any more, though this app's record names it as the app's program" | The app's entry in the list of apps names a program that was moved or removed | Repair or reinstall the app on this PC, then pick it again. |
+| "No program of its own was found for" an app, "so there is nothing of it to put in an installer" | The entry has no program of its own, as a driver package such as a graphics driver, a runtime, or an add-in often has none | On the new PC, install a driver from its maker or Windows Update, and a runtime or add-in with the app that uses it. |
+| "is a web app that a browser installed from a website" | A website installed as an app, such as Chrome Remote Desktop, with no program of its own | On the new PC, open the website in the same browser and install the app from there. |
 | "Stopped. An installer can be built once this app has been looked at." | You clicked **Stop** | Click **Look Again**. |
 | The look takes a long time | A large app, a slow or failing drive, or many accounts | If the drive may be failing, click **Stop**, make a [disk image](Glossary#disk-image) of it, and pick that instead, since reading a failing drive can finish it off. From 0.6.0, pick it with **Disk Image…**. With 0.5.0, mount it and pick its drive. Otherwise, wait. You can pick another app meanwhile. |
 | A row you want is greyed and ticked | It holds the main program, or what it needs to start | It always goes in. See [the rows you cannot untick](Building-an-Installer#the-groups). |

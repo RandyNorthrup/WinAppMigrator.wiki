@@ -54,7 +54,7 @@ Not as it is. Windows cannot attach a `.vmdk` or a `.vdi`, so save the disk as a
 On Windows 11 on Arm, yes. The app and the installers run through Windows' x64 [emulation](Glossary#emulation). An x64 app installed on an Arm PC runs through emulation too, and the installer says so. The project's tests run on Windows 11 on Arm. Windows 10 on Arm cannot run x64 programs, so the app and installers do not run there.
 
 **Does it work for apps with drivers?**
-Drivers the app itself owns are registered again on the new PC. No test has loaded one. Drivers that belong to Windows or another company are named instead, for you to reinstall from their maker.
+Drivers the app itself owns are registered again on the new PC, and started there. VeraCrypt's was moved and loaded on a test PC by hand; CI does not load one. Drivers that belong to Windows or another company are named instead, for you to reinstall from their maker.
 
 **How big will the installer be?**
 The screen shows **Up To**, the most it could be before compressing. It is usually smaller. Past about 4 GiB, it comes as two files. See [Big apps](Big-Apps).
