@@ -87,9 +87,8 @@ See [Apps from Windows 7, Vista, 8, or 8.1](Moving-from-a-Connected-Drive#apps-f
 
 ## Security Gaps
 
-- **An install location outside a protected folder stays changeable** by other programs on the PC. Choose a location under `C:\Program Files` for anything that installs a service or a driver.
-- **A program already on the PC might, in theory, win a race** against the installer's checks on such a folder, during an install or uninstall. It has not been shown to be impossible.
-- **A program already on the PC could swap an installer's file** in the instant before the installer opens it. The window then shows that file's signature, so read the **Installer** row, not only the UAC prompt.
+- **An install location outside a protected folder stays changeable** by other programs on the PC. Choose a location under `C:\Program Files` for anything that installs a service or a driver. (During an install or uninstall, from 0.7.6 on, subfolders and pin files are opened relative to held parent handles with kernel final-path and single-link verification.)
 - **A file someone else can write to can be held open** to make an undo fail. It is reported and can be tried again. An install that never finished stops the next install until it can be undone.
+- **WinAppMigrator Client's pre-copy window:** on a source PC, the client still resolves its own path before copying itself into `%ProgramFiles%\WinAppMigrator Client`, so avoid starting it from a folder another untrusted program controls. (The installer's post-UAC rename-and-decoy race is closed in 0.7.6.)
 
 Open issues are tracked in the project's [plan](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/docs/PLAN.md#open-issues-most-important-first).

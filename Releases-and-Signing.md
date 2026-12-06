@@ -6,7 +6,7 @@
 
 Versions and tags have **three parts**, as in `v0.5.0`: `vX.Y.Z`. The two four-part tags from before that, `v0.4.2.0` and `v0.4.2.1`, stay as they are.
 
-The version is written in `Cargo.toml` as the workspace `version`, and again in each path dependency under `[workspace.dependencies]`: two in 0.5.0, and four from 0.6.0, which adds `winappmigrator-link` and `winappmigrator-client`. Every crate takes its version from the first.
+The version is written in `Cargo.toml` as the workspace `version`, and again in each path dependency under `[workspace.dependencies]`: two in 0.5.0, four from 0.6.0 (`winappmigrator-link`, `winappmigrator-client`), and five from 0.7.0 (`winappmigrator-i18n`). Every crate takes its version from the first.
 
 ## Cutting a Release
 
@@ -22,30 +22,39 @@ To retry a run that failed before publishing, start the workflow by hand from th
 
 ## What the Release Workflow Does
 
-`release.yml` has five jobs, each on `windows-latest`, and each waits for the one before. Only one release run per tag goes at a time. Building and signing are kept apart: every step of a job that may sign in to Azure could sign anything, so the jobs that build, test, or install anything from crates.io get no secrets and a token that can only read, and the jobs that sign run only pinned actions.
+`release.yml` has seven jobs, each on `windows-latest`. Only one release run per tag goes at a time. Checking, license generation, building, signing, and publishing are kept apart: every step of a job that may sign in to Azure could sign anything, so the jobs that check, build, test, or install anything from crates.io get no secrets and a token that can only read, and the jobs that sign run only pinned actions.
 
 | Job | Name in GitHub | What it does |
 | --- | --- | --- |
-| `client` | Build the client for Windows 7 and later | Runs `scripts/build-client.ps1`, which builds WinAppMigrator Client for Windows 7 and later, and hands the client on, unsigned, for a day. See [Building and Testing](Building-and-Testing#the-client). |
-| `sign-client` | Sign the client | Signs the client with Azure Artifact Signing, and hands it on, signed. It uses the `release` environment, and runs only pinned actions: nothing from the repository or crates.io runs once it can sign, and the client itself is not run. See [why the client may be signed](#why-the-client-may-be-signed). |
-| `build` | Build and check Windows x64 release | Checks, builds, and tests, below, with no secrets and a token that can only read, and hands on the app, unsigned, and the third-party licenses, for a day. |
-| `sign` | Sign the app | Signs `winappmigrator.exe` with Azure Artifact Signing, checks that its signature is `Valid`, the signer is `CN=Randy Northrup`, and it has a timestamp, and hands it on. Like `sign-client`, it uses the `release` environment and runs only pinned actions. It is the only job that signs the app. |
-| `publish` | Publish Windows x64 release | Checks the app's signature again, then stages, checksums, records where the downloads were built, and publishes, below. It is not in the `release` environment, so its sign-in token is not one Azure accepts. |
+| `check` | Check tag, notes, lint, tests, and dependencies | Validates tag/version parity and release notes, then runs `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test`, `cargo audit`, and `cargo deny check` before anything is built or signed. |
+| `licenses` | Generate third-party license attribution | Runs after `check` in an isolated read-only job: installs `cargo-about` (pinned version) and regenerates `THIRD-PARTY-LICENSES.md` so its build scripts never run on the release-build runner. |
+| `client` | Build the client for Windows 7 and later | Runs after `check`: invokes `scripts/build-client.ps1`, building WinAppMigrator Client for Windows 7 and later, and hands it on, unsigned, for a day. See [Building and Testing](Building-and-Testing#the-client). |
+| `sign-client` | Sign the client | Signs the client with Azure Artifact Signing, verifies `Status == Valid`, anchored subject `^CN=Randy Northrup(,|$)`, and timestamp, and hands it on, signed. Uses the `release` environment and runs only pinned actions (no checkout). See [why the client may be signed](#why-the-client-may-be-signed). |
+| `build` | Build Windows x64 release | Runs after `sign-client` with no secrets and a read-only token: builds the unsigned stub, checks the signed client again, builds `winappmigrator.exe` with both embedded, confirms byte-for-byte embedding, and hands on the unsigned app for a day. |
+| `sign` | Sign the app | Signs `winappmigrator.exe` with Azure Artifact Signing, checks that its signature is `Valid`, the signer matches `^CN=Randy Northrup(,|$)`, and it has a timestamp, and hands it on. Like `sign-client`, it uses the `release` environment and runs only pinned actions. It is the only job that signs the app. |
+| `publish` | Publish Windows x64 release | Checks the app's signature again, then stages the exe, zip (with `THIRD-PARTY-LICENSES.md` from `licenses`), and checksums, records build-provenance attestations, and publishes the GitHub Release. It is not in the `release` environment, so its sign-in token is not one Azure accepts. |
 
 Neither signing job restores its signing tools from GitHub's cache, which a job that builds could write to.
 
-The `build` job, in order:
+The `check` job runs first, in order:
 
 | Step | What it checks or does |
 | --- | --- |
 | Check the tag matches the version | Stops unless the tag is `v` followed by the version in `Cargo.toml`. |
 | Check the release notes can be written | Stops unless `CHANGELOG.md` has a section for this version with a paragraph saying what is new. |
+| Format check | `cargo fmt --check` |
 | Lint | `cargo clippy --locked --workspace --all-targets --all-features -- -D warnings` |
 | Test | `cargo test --locked --workspace --all-features` |
-| Generate third-party license attribution | Installs `cargo-about`, at a pinned version, and regenerates `THIRD-PARTY-LICENSES.md` from the dependencies really compiled in. |
+| Security audit | `cargo audit` |
+| Dependency policy | `cargo deny check` |
+
+The `build` job, in order:
+
+| Step | What it checks or does |
+| --- | --- |
 | Build installer stub (release) | `cargo build --locked --release -p winappmigrator-installer` |
 | Check the stub is unsigned | Stops if `Get-AuthenticodeSignature` says the stub is anything but `NotSigned`. |
-| Take the signed client, and check its signature | Takes the client the `sign-client` job signed, and stops unless its signature is `Valid`, the signer is `CN=Randy Northrup`, and it has a timestamp. It is checked here too, as what this job takes from another. |
+| Take the signed client, and check its signature | Takes the client the `sign-client` job signed, and stops unless its signature is `Valid`, the signer matches `^CN=Randy Northrup(,|$)`, and it has a timestamp. It is checked here too, as what this job takes from another. |
 | Build app with embedded stub and client (release) | Builds the app with `WINAPPMIGRATOR_INSTALLER_STUB` pointing at that stub, and `WINAPPMIGRATOR_CLIENT` at the signed client. A release build fails without either. |
 | Check the app embeds the stub, and the signed client | Stops unless the app holds that stub, and that signed client, byte for byte. |
 
@@ -55,7 +64,7 @@ The `publish` job, after checking the signature:
 | --- | --- |
 | Stage release artifacts | Makes the zip, with the signed app, README, changelog, license, and third-party licenses, and a copy of the app named for the version. Checksums are made last, so they describe the signed files. |
 | Record where the downloads were built | Makes a build-provenance [attestation](Glossary#attestation) for the zip and the exe. |
-| Publish GitHub Release | Publishes the zip, the exe, and `SHA256SUMS.txt`. Its notes say what the app is, from `.github/release-notes.md`, what is new, from the paragraph under the version's heading in `CHANGELOG.md`, and which file to download. The `build` job checks first that they can be written, so a version with no such paragraph stops before anything is signed. |
+| Publish GitHub Release | Publishes the zip, the exe, and `SHA256SUMS.txt`. Its notes say what the app is, from `.github/release-notes.md`, what is new, from the paragraph under the version's heading in `CHANGELOG.md`, and which file to download. The `check` job checks first that they can be written, so a version with no such paragraph stops before anything is built or signed. |
 
 The release has three files: `WinAppMigrator-vX.Y.Z.exe`, `WinAppMigrator-vX.Y.Z-windows-x64.zip`, and `SHA256SUMS.txt`. Neither the stub nor the client is published on its own.
 
@@ -88,8 +97,8 @@ Releases before `v0.5.0` were not signed. `v0.5.0` is the first release this pat
 ### Checking a Release
 
 ```powershell
-gh attestation verify .\WinAppMigrator-v0.6.1.exe --repo RandyNorthrup/WinAppMigrator
-(Get-AuthenticodeSignature .\WinAppMigrator-v0.6.1.exe).SignerCertificate.Subject
+gh attestation verify .\WinAppMigrator-v0.7.6.exe --repo RandyNorthrup/WinAppMigrator
+(Get-AuthenticodeSignature .\WinAppMigrator-v0.7.6.exe).SignerCertificate.Subject
 ```
 
 The same `gh attestation verify` works for the zip. See [Getting started](Getting-Started#check-the-download). The client the app saves, `WinAppMigrator Client.exe`, can be checked with `Get-AuthenticodeSignature` the same way. It has no attestation of its own, as it is published only inside the app.
@@ -115,6 +124,7 @@ What a signature does change is that someone could hand out the signed client be
 - **It imports only DLLs Windows always loads from System32:** `kernel32`, `advapi32`, `ws2_32`, and `ntdll`. That matters on Windows 7, which ignores `/DEPENDENTLOADFLAG`. Its randomness for pairing comes through `RtlGenRandom` in `advapi32`, not `bcrypt.dll`, which is not one of them.
 - **It runs from a folder only an administrator can change.** Windows loads some DLLs only when they are first needed, by name, and looks beside the program first, whatever the program asks. On 32-bit Windows 7, `RtlGenRandom` loads `cryptbase.dll` that way, and a copy planted beside the client was loaded into it. So the client first copies itself into `%ProgramFiles%\WinAppMigrator Client`, before it has done anything that loads a DLL, runs the copy in the same window, and removes it when it stops. Its caretaker removes it after a closed window or a kill, and the next run removes any left.
 - **Every Windows tool it starts, PowerShell, `netsh`, and `cmd`, gets an environment of Windows' own,** not the person's.
+- **Its icon and version details (`VS_VERSION_INFO`) are embedded as static `.rsrc` resources,** adding zero runtime DLL imports.
 
 This was tried on Windows 7, 32-bit and 64-bit, with Windows' own DLLs planted beside the client: none were loaded, before the copy or after, through pairing and a whole build. The signed client was run on Windows 7 SP1 virtual machines, 32-bit and 64-bit, with none of its later updates. It worked, and Windows read its signature as untrusted, because they lacked Microsoft's 2020 root certificate. With that root added, the 64-bit one read it as valid. On a Windows 7 without that root, the UAC prompt says the publisher is unknown.
 
@@ -137,6 +147,8 @@ A signed program that runs elevated is a target for loading someone else's code 
 
 - load the DLLs they import only from System32 (`/DEPENDENTLOADFLAG:0x800`), and DLLs loaded later likewise (`SetDefaultDllDirectories`, first thing in `main`);
 - link the C runtime statically, so `VCRUNTIME140.dll` is never searched for;
+- enable Control Flow Guard (`-C control-flow-guard`), Intel CET shadow-stack compatibility (`/CETCOMPAT`), `/DYNAMICBASE`, `/HIGHENTROPYVA`, and `/NXCOMPAT` on x64 binaries (and `/DYNAMICBASE` + `/NXCOMPAT` on the 32-bit Windows 7 client);
+- open and lock the running installer image once (`open_running_executable()`, verified against the mapped image with `NtAreMappedFilesTheSame`), preventing post-UAC executable or parent-directory rename-and-decoy swaps before reading the package or displaying its signature;
 - run Windows' tools by full path, with Windows' folder read from the registry, not from a variable the user controls;
 - find winget by asking Windows where its package is, and check that file's signature;
 - take nothing about how a window is drawn from the environment, except `WGPU_BACKEND`, which can only turn Direct3D 12 off, so `WGPU_DX12_AGILITY_SDK_PATH` cannot make Direct3D load a `D3D12Core.dll` from elsewhere;

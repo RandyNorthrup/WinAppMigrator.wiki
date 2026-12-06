@@ -82,7 +82,7 @@ What it cannot do: make a package safe. A package may run its own files with ful
 
 The installer's window has a row, **Installer**, that says whether that file is signed and by whom, or "Not signed: publisher unknown". Trust that row, not the publisher name the package gives for the app.
 
-**Read the Installer row, not only the UAC prompt.** A program already running on the PC could swap the installer's file in the instant before the installer opens it. The window then shows the signature of the file it really read. A command-line install prints nothing about a signature, so check the file with `Get-AuthenticodeSignature` before running it, and remember the same swap can happen after that check.
+**Read the Installer row as well as the UAC prompt.** From 0.7.6 on, the installer opens and locks its own live executable image once and verifies with Windows (`NtAreMappedFilesTheSame`) that it matches the running image, blocking post-UAC rename-and-decoy swaps for both package loading and signature display. A command-line install prints nothing about a signature, so check the file with `Get-AuthenticodeSignature` before running it (and note that on the command line the file could still be replaced between your manual check and launching it).
 
 ### Signing an Installer You Built
 
@@ -154,10 +154,9 @@ WinAppMigrator Client runs with administrator rights too, started from a USB dri
 
 These matter most when deciding whether to run an installer. The detail is in [SECURITY.md](https://github.com/RandyNorthrup/WinAppMigrator/blob/main/SECURITY.md#known-gaps).
 
-- **An install outside a protected folder stays changeable.** A folder such as `D:\Apps` can be changed later by other programs on the PC. For anything with a service or a driver, install under `C:\Program Files`.
-- **A program already on the PC could, in theory, win a race** against the installer's checks on such a folder, during the install. It has not been shown to be impossible.
+- **An install outside a protected folder stays changeable.** A folder such as `D:\Apps` can be changed later by other programs on the PC. For anything with a service or a driver, install under `C:\Program Files`. During an install or uninstall (from 0.7.6 on), each subfolder and hidden pin file is opened relative to its held parent handle and checked against its kernel final path and link count (`1`).
 - **A file someone else can write to can be held open** to make an undo fail. It is reported, and can be tried again.
-- **The installer's own file could be swapped** in the instant before it opens it. That is why the **Installer** row matters.
+- **WinAppMigrator Client's initial self-copy** resolves its path before copying itself into `%ProgramFiles%\WinAppMigrator Client`, leaving a brief window right after UAC if started from a folder an untrusted process already controls. (The installer's own post-UAC file-swap race is closed in 0.7.6.)
 
 ## Reporting a Vulnerability
 
